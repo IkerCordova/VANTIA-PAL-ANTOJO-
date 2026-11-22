@@ -1,0 +1,13 @@
+{
+  "name": "pal-antojo-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot de WhatsApp con IA para Pal Antojo (Vantia)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "chat": "node chat.js",
+    "test": "node --test"
+  }
+}
