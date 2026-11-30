@@ -5,6 +5,10 @@ Plantilla de propuestas interactivas de **Vantia** (webs, IA y redes para negoci
 - Propuesta en vivo: `https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/pal-antojo/` (se activa con GitHub Pages, ver abajo)
 - Portada con todas las propuestas: `https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/`
 
+## Sitios de clientes
+
+- **CHON** (`sitios/chon/`): experiencia digital y carta interactiva a partir de su Carta 2026. Next.js + Three.js; se publica en `docs/chon/` → `https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/`. Ver [sitios/chon/README.md](sitios/chon/README.md).
+
 ## Qué tiene la propuesta
 
 - Portada con el ecosistema del cliente al centro (órbita animada).
@@ -36,7 +40,8 @@ clientes/pal-antojo/      Todo lo que es de este cliente
   cuerpo.html             Textos de cada sección de la página
   img/                    Fotos del cliente
 marca/                    Logo de Vantia en SVG y el original
-docs/                     Lo que se publica (se genera con construir.py, no se edita a mano)
+sitios/chon/              Sitio de CHON (Next.js); `npm run publicar` escribe docs/chon/
+docs/                     Lo que se publica (se genera con construir.py y los scripts de sitios/, no se edita a mano)
 ```
 
 ## Construir

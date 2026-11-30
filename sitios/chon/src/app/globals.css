@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+/* ───────────────────────── Sistema CHON ─────────────────────────
+   Paleta derivada de la identidad real:
+   rojo de la carta #C92A2A · naranja del camarón en llamas #F25A1A
+   ámbar de los combos #FFAD17 · papel de la carta #EBEBE3
+   llevados a un registro más sobrio y profundo. */
+
+@theme {
+  --color-carbon: #0b0a08;
+  --color-carbon-2: #12100d;
+  --color-carbon-3: #1b1814;
+  --color-humo: #2b2621;
+  --color-sal: #f3ede3;
+  --color-sal-2: #cfc6b8;
+  --color-ceniza: #8e857a;
+  --color-papel: #ece6db;
+  --color-papel-2: #e1d9cb;
+  --color-tinta: #16120e;
+  --color-tinta-2: #4a423a;
+  --color-brasa: #c42b22;
+  --color-llama: #e8571f;
+  --color-ambar: #e9a23b;
+  --color-mar: #7fa6b8;
+
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+
+  --ease-lujo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cine: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  color-scheme: dark;
+  --gutter: clamp(16px, 4vw, 56px);
+  --header-h: 68px;
+  --nav-top: var(--header-h);
+}
+
+html[data-cabecera='oculta'] {
+  --nav-top: 0px;
+}
+
+html {
+  background: var(--color-carbon);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  background: var(--color-carbon);
+  color: var(--color-sal);
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-llama);
+  color: var(--color-carbon);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 1520px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Etiqueta editorial en mono */
+  .rotulo {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+
+  /* Texto con brasa: degradado de la paleta */
+  .texto-brasa {
+    background: linear-gradient(100deg, var(--color-ambar) 0%, var(--color-llama) 45%, var(--color-brasa) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .linea {
+    height: 1px;
+    background: currentColor;
+    opacity: 0.16;
+  }
+
+  /* Cifras de precio: tabulares y elegantes */
+  .cifra {
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Grano fotográfico muy sutil sobre toda la página */
+.grano::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grano 1.2s steps(6) infinite;
+}
+
+@keyframes grano {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes marquesina {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes brillo {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* Foco visible, accesible y con carácter */
+:focus-visible {
+  outline: 1.5px solid var(--color-llama);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Cursor personalizado: solo en dispositivos con puntero fino */
+@media (hover: hover) and (pointer: fine) {
+  html.con-cursor,
+  html.con-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Barras de desplazamiento discretas en carruseles */
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
+}
+
+/* Campos de formulario */
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.2);
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grano::after {
+    animation: none;
+  }
+}
+
+@keyframes desliza {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
