@@ -5,6 +5,19 @@ Sitio de CHON construido a partir de su **Carta 2026** (`material/menu-chon-2026
 - En vivo (GitHub Pages): `https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/`
 - Stack: Next.js 15 (exportación estática) · React 19 · TypeScript · Tailwind CSS 4 · Motion · Three.js / React Three Fiber · Lenis · Radix Dialog
 
+## Versión artefacto (diciembre 2026)
+
+`artefacto/` genera una versión ligera de la misma carta, sin frameworks, como un solo HTML más sus fotos. Es la que se comparte como artefacto de Claude y la que se publica en `docs/chon/` (GitHub Pages). La versión Next.js con escena 3D sigue en `src/` y se puede publicar con `npm run publicar`.
+
+- **Entrada:** el logo del camarón en llamas y la palabra CHON, a pantalla completa, antes de mostrar la página.
+- **Tipografía:** una sola familia, Archivo, en sus tres anchos. Expandida y negra para los títulos y la marca, como los encabezados de la carta impresa; condensada para los nombres de los platillos; normal para el texto.
+- **Fotografía real:** cada platillo lleva una foto real de Wikimedia Commons con licencia libre (CC0, dominio público, CC BY o CC BY-SA). Las fotos se eligieron una por una para que correspondan al platillo; los créditos están en el pie de página y en `fotos/creditos.json`. Son fotos de referencia: cuando CHON tenga las suyas, basta reemplazar `fotos/web/<id>.webp` y su entrada en `creditos.json`.
+
+```bash
+python3 fotos/procesar.py <carpeta-con-<id>.jpg> [recortes.json]   # ajusta y exporta fotos/web/
+node --no-warnings artefacto/construir.mjs --docs                   # escribe artefacto/dist/ y docs/chon/
+```
+
 ## Qué salió de la carta y qué falta
 
 **Todo lo que se muestra de la carta es real**: 58 platillos y combos en 12 secciones, 15 extras, 11 salsas, gramajes, precios, notas de acompañamiento y los 10 platillos que la carta marca con flama. Se verificó cada precio contra el PDF a alta resolución. Solo se corrigió ortografía (embueltos → envueltos, mozarella → mozzarella, champiñados → champiñones, Fetuccini → Fettuccine…). Los nombres de los platillos se respetaron tal cual (Giny, Milaness, Tostada de Nada).
