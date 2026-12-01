@@ -9,6 +9,7 @@
 <meta property="og:description" content="La carta 2026 de CHON: aguachiles, ceviches, botanas de camarón, cortes, pizza y snacks.">
 <meta property="og:image" content="fotos/portada.webp">
 <title>Carta de CHON</title>
+<link rel="artifact-thumbnail" href="miniatura.jpg">
 <meta name="description" content="Carta 2026 de CHON: aguachiles, ceviches, botanas de camarón, especialidades del mar, cortes, pizza, hamburguesas, alitas y combos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,13 +37,36 @@ h1,h2,h3,h4,p{margin:0}
 .flama{width:.62em;height:.62em;fill:var(--rojo);display:inline-block;vertical-align:.08em;margin-left:.3em}
 .pend{color:var(--tinta2);font-style:italic}
 
-/* Entrada: CHON y su logo */
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--papel);transition:clip-path .9s cubic-bezier(.7,0,.2,1),visibility 0s .9s;clip-path:inset(0 0 0 0)}
-.intro.fuera{clip-path:inset(0 0 100% 0);visibility:hidden}
+/* Entrada: papel con CHON y su logo, luego una historia de redes con la foto del lugar que se abre en la portada */
+.intro{position:fixed;inset:0;z-index:100;background:#0d0a08;overflow:hidden;cursor:pointer}
+.intro-papel{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:var(--papel);clip-path:inset(0 0 0 0)}
 .intro-in{display:grid;justify-items:center;gap:6px}
-.intro img{width:min(42vw,220px);height:auto;animation:sube 1s cubic-bezier(.2,.8,.2,1) both}
-.intro-marca{font:900 clamp(72px,17vw,190px)/.86 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--tinta);animation:sube 1s .15s cubic-bezier(.2,.8,.2,1) both}
-.intro-sub{font-weight:600;font-size:16px;color:var(--tinta2);animation:sube 1s .3s cubic-bezier(.2,.8,.2,1) both}
+.intro-logo{width:min(40vw,210px);height:auto;animation:enciende 1.1s cubic-bezier(.2,.8,.2,1) both}
+.intro-marca{display:flex;font:900 clamp(72px,17vw,190px)/.86 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--tinta);overflow:hidden;padding-bottom:.04em}
+.intro-marca span{display:inline-block;animation:letra .9s cubic-bezier(.2,.8,.2,1) both}
+.intro-sub{font-weight:600;font-size:16px;color:var(--tinta2);animation:sube .9s .55s cubic-bezier(.2,.8,.2,1) both}
+.intro-saltar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--tinta2);opacity:0;animation:aparece .6s 1.2s both}
+.intro-marco{position:absolute;z-index:2;overflow:hidden;border-radius:22px;background:#1b1512;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0}
+.intro-marco>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.14)}
+.intro-ui{position:absolute;inset:0;padding:14px 14px 20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 58%,rgba(0,0,0,.66));color:#fff}
+.hist-barras{display:flex;gap:4px}
+.hist-barras span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.38);overflow:hidden}
+.hist-barras i{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.hist-perfil{display:flex;align-items:center;gap:9px;margin-top:12px}
+.hist-perfil img{width:34px;height:34px;border-radius:50%;background:var(--papel);padding:3px;box-shadow:0 0 0 2px var(--rojo)}
+.hist-perfil b{font-weight:800;font-size:15px}
+.hist-perfil small{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-pie{font:900 clamp(26px,3vw,34px)/.95 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
+.hist-pie small{display:block;margin-top:8px;font:600 14px/1.3 Archivo,sans-serif;font-stretch:100%;text-transform:none;opacity:.9}
+@keyframes enciende{0%{opacity:0;transform:scale(.6) rotate(-14deg);filter:brightness(1.8) saturate(.4)}55%{opacity:1;transform:scale(1.06) rotate(3deg);filter:brightness(1.25)}100%{transform:none;filter:none}}
+@keyframes letra{from{transform:translateY(105%)}to{transform:none}}
+@keyframes aparece{to{opacity:1}}
+@keyframes baja{from{transform:translateY(-100%)}to{transform:none}}
+body.entra .cab{animation:baja .8s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta{animation:sube 1s .1s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta h1{animation:sube .9s .25s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta p{animation:sube .9s .38s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta .acciones{animation:sube .9s .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
 /* Cabecera */
@@ -247,10 +271,23 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-in">
-    <img src="marca/logo.webp" alt="" width="220" height="220">
-    <div class="intro-marca">CHON</div>
-    <div class="intro-sub">Mariscos y botanas de camarón</div>
+  <div class="intro-marco" id="intro-marco">
+    <img src="fotos/portada.webp" srcset="fotos/portada-m.webp 900w, fotos/portada.webp 1600w" sizes="100vw" alt="" fetchpriority="high">
+    <div class="intro-ui" id="intro-ui">
+      <div>
+        <div class="hist-barras"><span><i id="hist-barra"></i></span><span></span><span></span></div>
+        <div class="hist-perfil"><img src="marca/logo.webp" alt=""><b>CHON</b><small>Mariscos y botanas</small></div>
+      </div>
+      <p class="hist-pie">Carta 2026<small>58 platillos y combos, con foto y precio</small></p>
+    </div>
+  </div>
+  <div class="intro-papel" id="intro-papel">
+    <div class="intro-in">
+      <img class="intro-logo" src="marca/logo.webp" alt="" width="210" height="210">
+      <div class="intro-marca"><span style="animation-delay:0.25s">C</span><span style="animation-delay:0.32s">H</span><span style="animation-delay:0.39s">O</span><span style="animation-delay:0.46s">N</span></div>
+      <div class="intro-sub">Mariscos y botanas de camarón</div>
+    </div>
+    <p class="intro-saltar">Toca para entrar</p>
   </div>
 </div>
 
@@ -264,7 +301,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 
 <main>
 <section class="portada" id="inicio">
-  <img class="portada-foto" src="fotos/portada.webp" srcset="fotos/portada-m.webp 600w, fotos/portada.webp 1200w" sizes="100vw" alt="Aguachile rojo con aguacate y cebolla morada" fetchpriority="high">
+  <img class="portada-foto" id="portada-foto" src="fotos/portada.webp" srcset="fotos/portada-m.webp 900w, fotos/portada.webp 1600w" sizes="100vw" alt="Aguachile rojo con aguacate, rábano y cebolla morada" fetchpriority="high">
   <div class="portada-tarjeta">
     <h1>Mariscos para compartir la mesa</h1>
     <p>Aguachiles, ceviches y botanas de camarón. Especialidades del mar, cortes, pizza y snacks. La carta 2026 completa, con sus 58 platillos y combos.</p>
@@ -280,34 +317,34 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </div>
   <div class="carrusel" id="carrusel" tabindex="0" aria-label="Platillos con flama">
     <a class="destacado" href="#platillo-chicharron-de-rib-eye" data-id="chicharron-de-rib-eye">
-      <span class="destacado-foto"><img class="" src="fotos/chicharron-de-rib-eye-m.webp" srcset="fotos/chicharron-de-rib-eye-s.webp 280w, fotos/chicharron-de-rib-eye-m.webp 600w, fotos/chicharron-de-rib-eye.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Chicharrón de rib eye" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/chicharron-de-rib-eye-m.webp" srcset="fotos/chicharron-de-rib-eye-s.webp 420w, fotos/chicharron-de-rib-eye-m.webp 900w, fotos/chicharron-de-rib-eye.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Chicharrón de rib eye" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Chicharrón de rib eye</span><span class="destacado-cat">Para empezar</span></span><span class="destacado-precio">$169</span></span>
     </a><a class="destacado" href="#platillo-camaron-champinon-pulpo-al-ajillo" data-id="camaron-champinon-pulpo-al-ajillo">
-      <span class="destacado-foto"><img class="" src="fotos/camaron-champinon-pulpo-al-ajillo-m.webp" srcset="fotos/camaron-champinon-pulpo-al-ajillo-s.webp 280w, fotos/camaron-champinon-pulpo-al-ajillo-m.webp 600w, fotos/camaron-champinon-pulpo-al-ajillo.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Camarón, champiñón y pulpo al ajillo" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/camaron-champinon-pulpo-al-ajillo-m.webp" srcset="fotos/camaron-champinon-pulpo-al-ajillo-s.webp 420w, fotos/camaron-champinon-pulpo-al-ajillo-m.webp 900w, fotos/camaron-champinon-pulpo-al-ajillo.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Camarón, champiñón y pulpo al ajillo" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Camarón, champiñón y pulpo al ajillo</span><span class="destacado-cat">Para empezar</span></span><span class="destacado-precio">$195</span></span>
     </a><a class="destacado" href="#platillo-ceviche-chon" data-id="ceviche-chon">
-      <span class="destacado-foto"><img class="" src="fotos/ceviche-chon-m.webp" srcset="fotos/ceviche-chon-s.webp 280w, fotos/ceviche-chon-m.webp 600w, fotos/ceviche-chon.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Ceviche CHON" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/ceviche-chon-m.webp" srcset="fotos/ceviche-chon-s.webp 420w, fotos/ceviche-chon-m.webp 900w, fotos/ceviche-chon.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Ceviche CHON" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Ceviche CHON</span><span class="destacado-cat">Ceviches y tostadas</span></span><span class="destacado-precio">$229</span></span>
     </a><a class="destacado" href="#platillo-tostada-de-nada" data-id="tostada-de-nada">
-      <span class="destacado-foto"><img class="" src="fotos/tostada-de-nada-m.webp" srcset="fotos/tostada-de-nada-s.webp 280w, fotos/tostada-de-nada-m.webp 600w, fotos/tostada-de-nada.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Tostada de Nada" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/tostada-de-nada-m.webp" srcset="fotos/tostada-de-nada-s.webp 420w, fotos/tostada-de-nada-m.webp 900w, fotos/tostada-de-nada.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Tostada de Nada" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Tostada de Nada</span><span class="destacado-cat">Ceviches y tostadas</span></span><span class="destacado-precio">$195</span></span>
     </a><a class="destacado" href="#platillo-acaponeta" data-id="acaponeta">
-      <span class="destacado-foto"><img class="" src="fotos/acaponeta-m.webp" srcset="fotos/acaponeta-s.webp 280w, fotos/acaponeta-m.webp 600w, fotos/acaponeta.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Acaponeta" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/acaponeta-m.webp" srcset="fotos/acaponeta-s.webp 420w, fotos/acaponeta-m.webp 900w, fotos/acaponeta.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Acaponeta" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Acaponeta</span><span class="destacado-cat">Botana de camarón</span></span><span class="destacado-precio">$235</span></span>
     </a><a class="destacado" href="#platillo-giny" data-id="giny">
-      <span class="destacado-foto"><img class="" src="fotos/giny-m.webp" srcset="fotos/giny-s.webp 280w, fotos/giny-m.webp 600w, fotos/giny.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Giny" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/giny-m.webp" srcset="fotos/giny-s.webp 420w, fotos/giny-m.webp 900w, fotos/giny.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Giny" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Giny</span><span class="destacado-cat">Botana de camarón</span></span><span class="destacado-precio">$265</span></span>
     </a><a class="destacado" href="#platillo-al-ajillo" data-id="al-ajillo">
-      <span class="destacado-foto"><img class="" src="fotos/al-ajillo-m.webp" srcset="fotos/al-ajillo-s.webp 280w, fotos/al-ajillo-m.webp 600w, fotos/al-ajillo.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Al ajillo" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/al-ajillo-m.webp" srcset="fotos/al-ajillo-s.webp 420w, fotos/al-ajillo-m.webp 900w, fotos/al-ajillo.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Al ajillo" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Al ajillo</span><span class="destacado-cat">Botana de camarón</span></span><span class="destacado-precio">$235</span></span>
     </a><a class="destacado" href="#platillo-pizza-al-ajillo" data-id="pizza-al-ajillo">
-      <span class="destacado-foto"><img class="" src="fotos/pizza-al-ajillo-m.webp" srcset="fotos/pizza-al-ajillo-s.webp 280w, fotos/pizza-al-ajillo-m.webp 600w, fotos/pizza-al-ajillo.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Al ajillo" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/pizza-al-ajillo-m.webp" srcset="fotos/pizza-al-ajillo-s.webp 420w, fotos/pizza-al-ajillo-m.webp 900w, fotos/pizza-al-ajillo.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Al ajillo" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Al ajillo</span><span class="destacado-cat">Pizza</span></span><span class="destacado-precio">$249</span></span>
     </a><a class="destacado" href="#platillo-pizza-mexa" data-id="pizza-mexa">
-      <span class="destacado-foto"><img class="" src="fotos/pizza-mexa-m.webp" srcset="fotos/pizza-mexa-s.webp 280w, fotos/pizza-mexa-m.webp 600w, fotos/pizza-mexa.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Mexa" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/pizza-mexa-m.webp" srcset="fotos/pizza-mexa-s.webp 420w, fotos/pizza-mexa-m.webp 900w, fotos/pizza-mexa.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Mexa" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Mexa</span><span class="destacado-cat">Pizza</span></span><span class="destacado-precio">$239</span></span>
     </a><a class="destacado" href="#platillo-pizza-boneless" data-id="pizza-boneless">
-      <span class="destacado-foto"><img class="" src="fotos/pizza-boneless-m.webp" srcset="fotos/pizza-boneless-s.webp 280w, fotos/pizza-boneless-m.webp 600w, fotos/pizza-boneless.webp 1200w" sizes="(min-width: 900px) 340px, 70vw" alt="Boneless" loading="lazy" decoding="async"></span>
+      <span class="destacado-foto"><img class="" src="fotos/pizza-boneless-m.webp" srcset="fotos/pizza-boneless-s.webp 420w, fotos/pizza-boneless-m.webp 900w, fotos/pizza-boneless.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Boneless" loading="lazy" decoding="async"></span>
       <span class="destacado-txt"><span><span class="destacado-nom">Boneless</span><span class="destacado-cat">Pizza</span></span><span class="destacado-precio">$239</span></span>
     </a>
   </div>
@@ -329,7 +366,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Queso fundido Entradas">
   <a class="plato" href="#platillo-queso-fundido" data-id="queso-fundido">
-    <img class="plato-foto" src="fotos/queso-fundido-m.webp" srcset="fotos/queso-fundido-s.webp 280w, fotos/queso-fundido-m.webp 600w, fotos/queso-fundido.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Queso fundido" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/queso-fundido-m.webp" srcset="fotos/queso-fundido-s.webp 420w, fotos/queso-fundido-m.webp 900w, fotos/queso-fundido.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Queso fundido" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Queso fundido</span>
       
@@ -340,7 +377,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Guacamole Entradas">
   <a class="plato" href="#platillo-guacamole" data-id="guacamole">
-    <img class="plato-foto" src="fotos/guacamole-m.webp" srcset="fotos/guacamole-s.webp 280w, fotos/guacamole-m.webp 600w, fotos/guacamole.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Guacamole" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/guacamole-m.webp" srcset="fotos/guacamole-s.webp 420w, fotos/guacamole-m.webp 900w, fotos/guacamole.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Guacamole" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Guacamole</span>
       
@@ -351,7 +388,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Jugo Mendigo Entradas">
   <a class="plato" href="#platillo-jugo-mendigo" data-id="jugo-mendigo">
-    <img class="plato-foto" src="fotos/jugo-mendigo-m.webp" srcset="fotos/jugo-mendigo-s.webp 280w, fotos/jugo-mendigo-m.webp 600w, fotos/jugo-mendigo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Jugo Mendigo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/jugo-mendigo-m.webp" srcset="fotos/jugo-mendigo-s.webp 420w, fotos/jugo-mendigo-m.webp 900w, fotos/jugo-mendigo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Jugo Mendigo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Jugo Mendigo</span>
       
@@ -368,7 +405,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Chicharrón de rib eye Chicharrón de rib eye sobre una cama de guacamole y pepinos frescos. Se acompaña con tortillas. Para empezar Rib eye Guacamole Pepino fresco Tortillas">
   <a class="plato" href="#platillo-chicharron-de-rib-eye" data-id="chicharron-de-rib-eye">
-    <img class="plato-foto" src="fotos/chicharron-de-rib-eye-m.webp" srcset="fotos/chicharron-de-rib-eye-s.webp 280w, fotos/chicharron-de-rib-eye-m.webp 600w, fotos/chicharron-de-rib-eye.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Chicharrón de rib eye" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/chicharron-de-rib-eye-m.webp" srcset="fotos/chicharron-de-rib-eye-s.webp 420w, fotos/chicharron-de-rib-eye-m.webp 900w, fotos/chicharron-de-rib-eye.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Chicharrón de rib eye" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Chicharrón de rib eye<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -379,7 +416,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Camarón, champiñón y pulpo al ajillo Camarones, pulpo y champiñones guisados al ajillo con un toque de limón. Acompañados de pan y mantequilla. Para empezar Camarón Pulpo Champiñón Ajillo Limón Pan Mantequilla">
   <a class="plato" href="#platillo-camaron-champinon-pulpo-al-ajillo" data-id="camaron-champinon-pulpo-al-ajillo">
-    <img class="plato-foto" src="fotos/camaron-champinon-pulpo-al-ajillo-m.webp" srcset="fotos/camaron-champinon-pulpo-al-ajillo-s.webp 280w, fotos/camaron-champinon-pulpo-al-ajillo-m.webp 600w, fotos/camaron-champinon-pulpo-al-ajillo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Camarón, champiñón y pulpo al ajillo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/camaron-champinon-pulpo-al-ajillo-m.webp" srcset="fotos/camaron-champinon-pulpo-al-ajillo-s.webp 420w, fotos/camaron-champinon-pulpo-al-ajillo-m.webp 900w, fotos/camaron-champinon-pulpo-al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarón, champiñón y pulpo al ajillo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Camarón, champiñón y pulpo al ajillo<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -390,7 +427,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Tacos Gobernador Tacos rellenos de camarón en guiso de jitomate, cebolla y chile serrano, con queso fundido. Para empezar Camarón Jitomate Cebolla Chile serrano Queso fundido">
   <a class="plato" href="#platillo-tacos-gobernador" data-id="tacos-gobernador">
-    <img class="plato-foto" src="fotos/tacos-gobernador-m.webp" srcset="fotos/tacos-gobernador-s.webp 280w, fotos/tacos-gobernador-m.webp 600w, fotos/tacos-gobernador.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Tacos Gobernador" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/tacos-gobernador-m.webp" srcset="fotos/tacos-gobernador-s.webp 420w, fotos/tacos-gobernador-m.webp 900w, fotos/tacos-gobernador.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tacos Gobernador" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Tacos Gobernador</span>
       
@@ -401,7 +438,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Empanadas De camarón o de pulpo, naturales o con queso. También solo de queso. Para empezar Camarón Pulpo Queso Camarón Natural Camarón Con queso Pulpo Natural Pulpo Con queso Solo queso ">
   <a class="plato" href="#platillo-empanadas" data-id="empanadas">
-    <img class="plato-foto" src="fotos/empanadas-m.webp" srcset="fotos/empanadas-s.webp 280w, fotos/empanadas-m.webp 600w, fotos/empanadas.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Empanadas" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/empanadas-m.webp" srcset="fotos/empanadas-s.webp 420w, fotos/empanadas-m.webp 900w, fotos/empanadas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Empanadas" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Empanadas</span>
       
@@ -412,7 +449,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Flautas de camarón Tortillas doradas rellenas de camarón, con ralladura de pepino y zanahoria, bañadas en salsa y guacamole. Para empezar Camarón Tortilla dorada Pepino Zanahoria Salsa Guacamole">
   <a class="plato" href="#platillo-flautas-de-camaron" data-id="flautas-de-camaron">
-    <img class="plato-foto" src="fotos/flautas-de-camaron-m.webp" srcset="fotos/flautas-de-camaron-s.webp 280w, fotos/flautas-de-camaron-m.webp 600w, fotos/flautas-de-camaron.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Flautas de camarón" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/flautas-de-camaron-m.webp" srcset="fotos/flautas-de-camaron-s.webp 420w, fotos/flautas-de-camaron-m.webp 900w, fotos/flautas-de-camaron.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Flautas de camarón" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Flautas de camarón</span>
       
@@ -423,7 +460,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Carnes frías Jamón, salchicha, queso manchego y aceitunas. Para empezar Jamón Salchicha Queso manchego Aceitunas">
   <a class="plato" href="#platillo-carnes-frias" data-id="carnes-frias">
-    <img class="plato-foto" src="fotos/carnes-frias-m.webp" srcset="fotos/carnes-frias-s.webp 280w, fotos/carnes-frias-m.webp 600w, fotos/carnes-frias.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Carnes frías" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/carnes-frias-m.webp" srcset="fotos/carnes-frias-s.webp 420w, fotos/carnes-frias-m.webp 900w, fotos/carnes-frias.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Carnes frías" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Carnes frías</span>
       
@@ -440,7 +477,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Ceviche CHON Camarón cocido, crudo y frito, pulpo y atún, bañados en salsa de la casa con cebolla y pepino. Ceviches y tostadas Camarón cocido Camarón crudo Camarón frito Pulpo Atún Salsa de la casa Cebolla Pepino">
   <a class="plato" href="#platillo-ceviche-chon" data-id="ceviche-chon">
-    <img class="plato-foto" src="fotos/ceviche-chon-m.webp" srcset="fotos/ceviche-chon-s.webp 280w, fotos/ceviche-chon-m.webp 600w, fotos/ceviche-chon.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche CHON" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/ceviche-chon-m.webp" srcset="fotos/ceviche-chon-s.webp 420w, fotos/ceviche-chon-m.webp 900w, fotos/ceviche-chon.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche CHON" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Ceviche CHON<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -451,7 +488,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Ceviche de pescado molido Molido de sierra con zanahoria, cebolla y cilantro. Ceviches y tostadas Sierra Zanahoria Cebolla Cilantro">
   <a class="plato" href="#platillo-ceviche-de-pescado-molido" data-id="ceviche-de-pescado-molido">
-    <img class="plato-foto" src="fotos/ceviche-de-pescado-molido-m.webp" srcset="fotos/ceviche-de-pescado-molido-s.webp 280w, fotos/ceviche-de-pescado-molido-m.webp 600w, fotos/ceviche-de-pescado-molido.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche de pescado molido" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/ceviche-de-pescado-molido-m.webp" srcset="fotos/ceviche-de-pescado-molido-s.webp 420w, fotos/ceviche-de-pescado-molido-m.webp 900w, fotos/ceviche-de-pescado-molido.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche de pescado molido" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Ceviche de pescado molido</span>
       
@@ -462,7 +499,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Ceviche de camarón seco Camarón seco molido con zanahoria, cebolla y pepino. Ceviches y tostadas Camarón seco Zanahoria Cebolla Pepino">
   <a class="plato" href="#platillo-ceviche-de-camaron-seco" data-id="ceviche-de-camaron-seco">
-    <img class="plato-foto" src="fotos/ceviche-de-camaron-seco-m.webp" srcset="fotos/ceviche-de-camaron-seco-s.webp 280w, fotos/ceviche-de-camaron-seco-m.webp 600w, fotos/ceviche-de-camaron-seco.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche de camarón seco" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/ceviche-de-camaron-seco-m.webp" srcset="fotos/ceviche-de-camaron-seco-s.webp 420w, fotos/ceviche-de-camaron-seco-m.webp 900w, fotos/ceviche-de-camaron-seco.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche de camarón seco" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Ceviche de camarón seco</span>
       
@@ -473,7 +510,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Tostada de Nada Cama de ceviche de pescado con camarón frito, cocido y crudo, pulpo y atún, con cebolla, pepino y aguacate. Ceviches y tostadas Ceviche de pescado Camarón Pulpo Atún Cebolla Pepino Aguacate">
   <a class="plato" href="#platillo-tostada-de-nada" data-id="tostada-de-nada">
-    <img class="plato-foto" src="fotos/tostada-de-nada-m.webp" srcset="fotos/tostada-de-nada-s.webp 280w, fotos/tostada-de-nada-m.webp 600w, fotos/tostada-de-nada.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Tostada de Nada" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/tostada-de-nada-m.webp" srcset="fotos/tostada-de-nada-s.webp 420w, fotos/tostada-de-nada-m.webp 900w, fotos/tostada-de-nada.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tostada de Nada" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Tostada de Nada<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -484,7 +521,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Tostada al gusto Arma tu tostada con la proteína que prefieras. Ceviches y tostadas Camarón  Ceviche de pescado molido  Pulpo  Atún ">
   <a class="plato" href="#platillo-tostada-al-gusto" data-id="tostada-al-gusto">
-    <img class="plato-foto" src="fotos/tostada-al-gusto-m.webp" srcset="fotos/tostada-al-gusto-s.webp 280w, fotos/tostada-al-gusto-m.webp 600w, fotos/tostada-al-gusto.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Tostada al gusto" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/tostada-al-gusto-m.webp" srcset="fotos/tostada-al-gusto-s.webp 420w, fotos/tostada-al-gusto-m.webp 900w, fotos/tostada-al-gusto.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tostada al gusto" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Tostada al gusto</span>
       
@@ -501,7 +538,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Aguachile En cuatro versiones: verde, negro, rojo y mango habanero. Aguachiles Verde Negro Rojo Mango habanero">
   <a class="plato" href="#platillo-aguachile" data-id="aguachile">
-    <img class="plato-foto" src="fotos/aguachile-m.webp" srcset="fotos/aguachile-s.webp 280w, fotos/aguachile-m.webp 600w, fotos/aguachile.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Aguachile" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/aguachile-m.webp" srcset="fotos/aguachile-s.webp 420w, fotos/aguachile-m.webp 900w, fotos/aguachile.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Aguachile" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Aguachile</span>
       
@@ -518,7 +555,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Acaponeta Un clásico para botanear. Camarones enharinados y fritos. Botana de camarón Camarón Harina">
   <a class="plato" href="#platillo-acaponeta" data-id="acaponeta">
-    <img class="plato-foto" src="fotos/acaponeta-m.webp" srcset="fotos/acaponeta-s.webp 280w, fotos/acaponeta-m.webp 600w, fotos/acaponeta.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Acaponeta" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/acaponeta-m.webp" srcset="fotos/acaponeta-s.webp 420w, fotos/acaponeta-m.webp 900w, fotos/acaponeta.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Acaponeta" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Acaponeta<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -529,7 +566,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Cucaracha Camarones fritos a punto de chicharrón con chile seco. Botana de camarón Camarón Chile seco">
   <a class="plato" href="#platillo-cucaracha" data-id="cucaracha">
-    <img class="plato-foto" src="fotos/cucaracha-m.webp" srcset="fotos/cucaracha-s.webp 280w, fotos/cucaracha-m.webp 600w, fotos/cucaracha.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Cucaracha" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/cucaracha-m.webp" srcset="fotos/cucaracha-s.webp 420w, fotos/cucaracha-m.webp 900w, fotos/cucaracha.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Cucaracha" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Cucaracha</span>
       
@@ -540,7 +577,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Giny Nuestra versión de zarandeados. Camarones adobados en salsa, con un toque de mayonesa y mezcla de chiles. Botana de camarón Camarón Salsa Mayonesa Mezcla de chiles">
   <a class="plato" href="#platillo-giny" data-id="giny">
-    <img class="plato-foto" src="fotos/giny-m.webp" srcset="fotos/giny-s.webp 280w, fotos/giny-m.webp 600w, fotos/giny.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Giny" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/giny-m.webp" srcset="fotos/giny-s.webp 420w, fotos/giny-m.webp 900w, fotos/giny.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Giny" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Giny<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -551,7 +588,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Al ajo Los que no pueden faltar. Camarones guisados con mucho ajo y mantequilla. Botana de camarón Camarón Ajo Mantequilla">
   <a class="plato" href="#platillo-al-ajo" data-id="al-ajo">
-    <img class="plato-foto" src="fotos/al-ajo-m.webp" srcset="fotos/al-ajo-s.webp 280w, fotos/al-ajo-m.webp 600w, fotos/al-ajo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/al-ajo-m.webp" srcset="fotos/al-ajo-s.webp 420w, fotos/al-ajo-m.webp 900w, fotos/al-ajo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Al ajo</span>
       
@@ -562,7 +599,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Al ajillo Los favoritos. Camarones guisados al ajillo con un toque de limón. Botana de camarón Camarón Ajillo Limón">
   <a class="plato" href="#platillo-al-ajillo" data-id="al-ajillo">
-    <img class="plato-foto" src="fotos/al-ajillo-m.webp" srcset="fotos/al-ajillo-s.webp 280w, fotos/al-ajillo-m.webp 600w, fotos/al-ajillo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajillo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/al-ajillo-m.webp" srcset="fotos/al-ajillo-s.webp 420w, fotos/al-ajillo-m.webp 900w, fotos/al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajillo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Al ajillo<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -573,7 +610,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Cajún Camarones guisados en salsa tipo cajún con elote y papa. Botana de camarón Camarón Salsa tipo cajún Elote Papa">
   <a class="plato" href="#platillo-cajun" data-id="cajun">
-    <img class="plato-foto" src="fotos/cajun-m.webp" srcset="fotos/cajun-s.webp 280w, fotos/cajun-m.webp 600w, fotos/cajun.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Cajún" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/cajun-m.webp" srcset="fotos/cajun-s.webp 420w, fotos/cajun-m.webp 900w, fotos/cajun.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Cajún" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Cajún</span>
       
@@ -584,7 +621,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Al vapor No necesitan presentación… Pide tu salsa aguachile favorita para acompañar. Botana de camarón Camarón Verde Negro Rojo Mango habanero">
   <a class="plato" href="#platillo-al-vapor" data-id="al-vapor">
-    <img class="plato-foto" src="fotos/al-vapor-m.webp" srcset="fotos/al-vapor-s.webp 280w, fotos/al-vapor-m.webp 600w, fotos/al-vapor.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Al vapor" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/al-vapor-m.webp" srcset="fotos/al-vapor-s.webp 420w, fotos/al-vapor-m.webp 900w, fotos/al-vapor.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al vapor" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Al vapor</span>
       
@@ -595,7 +632,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li></ul>
   <div class="item charola" data-buscar="Charola CHON 3 botanas de camarón a elegir 3 flautas de camarón 3 empanadas de camarón 1 orden de arroz 1 orden de papas cambray"><a href="#platillo-charola-chon" data-id="charola-chon" class="charola-in">
-      <img class="charola-foto" src="fotos/charola-chon-m.webp" srcset="fotos/charola-chon-s.webp 280w, fotos/charola-chon-m.webp 600w, fotos/charola-chon.webp 1200w" sizes="(min-width: 900px) 40vw, 92vw" alt="Charola CHON" loading="lazy" decoding="async">
+      <img class="charola-foto" src="fotos/charola-chon-m.webp" srcset="fotos/charola-chon-s.webp 420w, fotos/charola-chon-m.webp 900w, fotos/charola-chon.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" alt="Charola CHON" loading="lazy" decoding="async">
       <span class="charola-txt"><span class="charola-nom">Charola CHON</span>
       <span class="charola-lista"><span>3 botanas de camarón a elegir</span><span>3 flautas de camarón</span><span>3 empanadas de camarón</span><span>1 orden de arroz</span><span>1 orden de papas cambray</span></span>
       <span class="charola-nota">Las botanas Cajún y Giny no aplican en la charola.</span></span>
@@ -606,7 +643,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   <p class="cat-nota">Acompañadas de arroz blanco, papas cambray con mantequilla o ensalada.</p>
   <ul class="platos"><li class="item" data-buscar="Camarones Momia Camarones envueltos en tocino, rellenos de queso mozzarella. Especialidades del mar Camarón Tocino Queso mozzarella">
   <a class="plato" href="#platillo-camarones-momia" data-id="camarones-momia">
-    <img class="plato-foto" src="fotos/camarones-momia-m.webp" srcset="fotos/camarones-momia-s.webp 280w, fotos/camarones-momia-m.webp 600w, fotos/camarones-momia.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones Momia" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/camarones-momia-m.webp" srcset="fotos/camarones-momia-s.webp 420w, fotos/camarones-momia-m.webp 900w, fotos/camarones-momia.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones Momia" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Camarones Momia</span>
       
@@ -617,7 +654,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Camarones CHON Camarones en crema de ajo, gratinados. Especialidades del mar Camarón Crema de ajo">
   <a class="plato" href="#platillo-camarones-chon" data-id="camarones-chon">
-    <img class="plato-foto" src="fotos/camarones-chon-m.webp" srcset="fotos/camarones-chon-s.webp 280w, fotos/camarones-chon-m.webp 600w, fotos/camarones-chon.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones CHON" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/camarones-chon-m.webp" srcset="fotos/camarones-chon-s.webp 420w, fotos/camarones-chon-m.webp 900w, fotos/camarones-chon.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones CHON" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Camarones CHON</span>
       
@@ -628,7 +665,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Empanizados Camarones en corte mariposa cubiertos de pan y fritos. Especialidades del mar Camarón en corte mariposa Pan">
   <a class="plato" href="#platillo-empanizados" data-id="empanizados">
-    <img class="plato-foto" src="fotos/empanizados-m.webp" srcset="fotos/empanizados-s.webp 280w, fotos/empanizados-m.webp 600w, fotos/empanizados.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Empanizados" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/empanizados-m.webp" srcset="fotos/empanizados-s.webp 420w, fotos/empanizados-m.webp 900w, fotos/empanizados.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Empanizados" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Empanizados</span>
       
@@ -639,7 +676,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Camarones y pulpo al ajillo Camarones y pulpo guisados al ajillo con un toque de limón. Especialidades del mar Camarón Pulpo Ajillo Limón">
   <a class="plato" href="#platillo-camarones-y-pulpo-al-ajillo" data-id="camarones-y-pulpo-al-ajillo">
-    <img class="plato-foto" src="fotos/camarones-y-pulpo-al-ajillo-m.webp" srcset="fotos/camarones-y-pulpo-al-ajillo-s.webp 280w, fotos/camarones-y-pulpo-al-ajillo-m.webp 600w, fotos/camarones-y-pulpo-al-ajillo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones y pulpo al ajillo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/camarones-y-pulpo-al-ajillo-m.webp" srcset="fotos/camarones-y-pulpo-al-ajillo-s.webp 420w, fotos/camarones-y-pulpo-al-ajillo-m.webp 900w, fotos/camarones-y-pulpo-al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones y pulpo al ajillo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Camarones y pulpo al ajillo</span>
       
@@ -650,7 +687,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="A la Diabla Camarones pelados guisados en chile y salsa de tomate con un toque de mantequilla. Especialidades del mar Camarón Chile Salsa de tomate Mantequilla">
   <a class="plato" href="#platillo-a-la-diabla" data-id="a-la-diabla">
-    <img class="plato-foto" src="fotos/a-la-diabla-m.webp" srcset="fotos/a-la-diabla-s.webp 280w, fotos/a-la-diabla-m.webp 600w, fotos/a-la-diabla.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="A la Diabla" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/a-la-diabla-m.webp" srcset="fotos/a-la-diabla-s.webp 420w, fotos/a-la-diabla-m.webp 900w, fotos/a-la-diabla.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="A la Diabla" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">A la Diabla</span>
       
@@ -667,7 +704,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <h4 class="grupo">Las de camarón</h4><ul class="platos"><li class="item" data-buscar="Al ajillo Camarón, pulpo y champiñón al ajillo. Pizza Las de camarón Camarón Pulpo Champiñón Ajillo">
   <a class="plato" href="#platillo-pizza-al-ajillo" data-id="pizza-al-ajillo">
-    <img class="plato-foto" src="fotos/pizza-al-ajillo-m.webp" srcset="fotos/pizza-al-ajillo-s.webp 280w, fotos/pizza-al-ajillo-m.webp 600w, fotos/pizza-al-ajillo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajillo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-al-ajillo-m.webp" srcset="fotos/pizza-al-ajillo-s.webp 420w, fotos/pizza-al-ajillo-m.webp 900w, fotos/pizza-al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajillo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Al ajillo<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -678,7 +715,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Tropical Camarón, tocino y piña. Pizza Las de camarón Camarón Tocino Piña">
   <a class="plato" href="#platillo-pizza-tropical" data-id="pizza-tropical">
-    <img class="plato-foto" src="fotos/pizza-tropical-m.webp" srcset="fotos/pizza-tropical-s.webp 280w, fotos/pizza-tropical-m.webp 600w, fotos/pizza-tropical.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Tropical" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-tropical-m.webp" srcset="fotos/pizza-tropical-s.webp 420w, fotos/pizza-tropical-m.webp 900w, fotos/pizza-tropical.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tropical" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Tropical</span>
       
@@ -689,7 +726,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li></ul><h4 class="grupo">Especialidades</h4><ul class="platos"><li class="item" data-buscar="Mexa Arrachera, chorizo, cebolla morada, jalapeños y aderezo de cilantro. Pizza Especialidades Arrachera Chorizo Cebolla morada Jalapeño Aderezo de cilantro">
   <a class="plato" href="#platillo-pizza-mexa" data-id="pizza-mexa">
-    <img class="plato-foto" src="fotos/pizza-mexa-m.webp" srcset="fotos/pizza-mexa-s.webp 280w, fotos/pizza-mexa-m.webp 600w, fotos/pizza-mexa.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Mexa" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-mexa-m.webp" srcset="fotos/pizza-mexa-s.webp 420w, fotos/pizza-mexa-m.webp 900w, fotos/pizza-mexa.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Mexa" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Mexa<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -700,7 +737,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Toscana Jamón serrano, queso Philadelphia y arúgula. Pizza Especialidades Jamón serrano Queso Philadelphia Arúgula">
   <a class="plato" href="#platillo-pizza-toscana" data-id="pizza-toscana">
-    <img class="plato-foto" src="fotos/pizza-toscana-m.webp" srcset="fotos/pizza-toscana-s.webp 280w, fotos/pizza-toscana-m.webp 600w, fotos/pizza-toscana.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Toscana" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-toscana-m.webp" srcset="fotos/pizza-toscana-s.webp 420w, fotos/pizza-toscana-m.webp 900w, fotos/pizza-toscana.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Toscana" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Toscana</span>
       
@@ -711,7 +748,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Carnívora Pepperoni, salami y carne molida. Pizza Especialidades Pepperoni Salami Carne molida">
   <a class="plato" href="#platillo-pizza-carnivora" data-id="pizza-carnivora">
-    <img class="plato-foto" src="fotos/pizza-carnivora-m.webp" srcset="fotos/pizza-carnivora-s.webp 280w, fotos/pizza-carnivora-m.webp 600w, fotos/pizza-carnivora.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Carnívora" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-carnivora-m.webp" srcset="fotos/pizza-carnivora-s.webp 420w, fotos/pizza-carnivora-m.webp 900w, fotos/pizza-carnivora.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Carnívora" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Carnívora</span>
       
@@ -722,7 +759,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Boneless Boneless bañados en salsa BBQ con aderezo de la casa. Pizza Especialidades Boneless Salsa BBQ Aderezo de la casa">
   <a class="plato" href="#platillo-pizza-boneless" data-id="pizza-boneless">
-    <img class="plato-foto" src="fotos/pizza-boneless-m.webp" srcset="fotos/pizza-boneless-s.webp 280w, fotos/pizza-boneless-m.webp 600w, fotos/pizza-boneless.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Boneless" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-boneless-m.webp" srcset="fotos/pizza-boneless-s.webp 420w, fotos/pizza-boneless-m.webp 900w, fotos/pizza-boneless.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Boneless" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Boneless<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
       
@@ -733,7 +770,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li></ul><h4 class="grupo">Clásicas</h4><ul class="platos"><li class="item" data-buscar="Pepperoni Clásica de pepperoni y mozzarella. Pizza Clásicas Pepperoni Mozzarella">
   <a class="plato" href="#platillo-pizza-pepperoni" data-id="pizza-pepperoni">
-    <img class="plato-foto" src="fotos/pizza-pepperoni-m.webp" srcset="fotos/pizza-pepperoni-s.webp 280w, fotos/pizza-pepperoni-m.webp 600w, fotos/pizza-pepperoni.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Pepperoni" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-pepperoni-m.webp" srcset="fotos/pizza-pepperoni-s.webp 420w, fotos/pizza-pepperoni-m.webp 900w, fotos/pizza-pepperoni.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Pepperoni" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Pepperoni</span>
       
@@ -744,7 +781,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Hawaiana Jamón y piña. Pizza Clásicas Jamón Piña">
   <a class="plato" href="#platillo-pizza-hawaiana" data-id="pizza-hawaiana">
-    <img class="plato-foto" src="fotos/pizza-hawaiana-m.webp" srcset="fotos/pizza-hawaiana-s.webp 280w, fotos/pizza-hawaiana-m.webp 600w, fotos/pizza-hawaiana.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Hawaiana" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-hawaiana-m.webp" srcset="fotos/pizza-hawaiana-s.webp 420w, fotos/pizza-hawaiana-m.webp 900w, fotos/pizza-hawaiana.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hawaiana" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Hawaiana</span>
       
@@ -755,7 +792,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Vegetariana Champiñones, elote, cebolla y chile morrón. Pizza Clásicas Champiñón Elote Cebolla Chile morrón">
   <a class="plato" href="#platillo-pizza-vegetariana" data-id="pizza-vegetariana">
-    <img class="plato-foto" src="fotos/pizza-vegetariana-m.webp" srcset="fotos/pizza-vegetariana-s.webp 280w, fotos/pizza-vegetariana-m.webp 600w, fotos/pizza-vegetariana.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Vegetariana" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pizza-vegetariana-m.webp" srcset="fotos/pizza-vegetariana-s.webp 420w, fotos/pizza-vegetariana-m.webp 900w, fotos/pizza-vegetariana.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Vegetariana" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Vegetariana</span>
       
@@ -772,7 +809,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Costillar BBQ Costillar de cerdo corte St. Louis, acompañado de papas a la francesa y elote amarillo. De carne Costillar de cerdo St. Louis BBQ Papas a la francesa Elote amarillo">
   <a class="plato" href="#platillo-costillar-bbq" data-id="costillar-bbq">
-    <img class="plato-foto" src="fotos/costillar-bbq-m.webp" srcset="fotos/costillar-bbq-s.webp 280w, fotos/costillar-bbq-m.webp 600w, fotos/costillar-bbq.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Costillar BBQ" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/costillar-bbq-m.webp" srcset="fotos/costillar-bbq-s.webp 420w, fotos/costillar-bbq-m.webp 900w, fotos/costillar-bbq.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Costillar BBQ" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Costillar BBQ</span>
       
@@ -783,7 +820,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Gaoneras de rib eye Tortilla con gaonera de rib eye, acompañada de salsa y guacamole. De carne Rib eye Tortilla Salsa Guacamole">
   <a class="plato" href="#platillo-gaoneras-de-rib-eye" data-id="gaoneras-de-rib-eye">
-    <img class="plato-foto" src="fotos/gaoneras-de-rib-eye-m.webp" srcset="fotos/gaoneras-de-rib-eye-s.webp 280w, fotos/gaoneras-de-rib-eye-m.webp 600w, fotos/gaoneras-de-rib-eye.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Gaoneras de rib eye" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/gaoneras-de-rib-eye-m.webp" srcset="fotos/gaoneras-de-rib-eye-s.webp 420w, fotos/gaoneras-de-rib-eye-m.webp 900w, fotos/gaoneras-de-rib-eye.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Gaoneras de rib eye" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Gaoneras de rib eye</span>
       
@@ -794,7 +831,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Arrachera CHON Carne de arrachera servida con una quesadilla de harina y papas a la francesa. De carne Arrachera Quesadilla de harina Papas a la francesa">
   <a class="plato" href="#platillo-arrachera-chon" data-id="arrachera-chon">
-    <img class="plato-foto" src="fotos/arrachera-chon-m.webp" srcset="fotos/arrachera-chon-s.webp 280w, fotos/arrachera-chon-m.webp 600w, fotos/arrachera-chon.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Arrachera CHON" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/arrachera-chon-m.webp" srcset="fotos/arrachera-chon-s.webp 420w, fotos/arrachera-chon-m.webp 900w, fotos/arrachera-chon.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Arrachera CHON" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Arrachera CHON</span>
       
@@ -805,7 +842,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Fajitas mixtas Mezcla de carne, pollo y camarón salteados con pimientos y cebolla. Se acompaña con frijoles aguaditos. De carne Carne Pollo Camarón Pimiento Cebolla Frijoles aguaditos">
   <a class="plato" href="#platillo-fajitas-mixtas" data-id="fajitas-mixtas">
-    <img class="plato-foto" src="fotos/fajitas-mixtas-m.webp" srcset="fotos/fajitas-mixtas-s.webp 280w, fotos/fajitas-mixtas-m.webp 600w, fotos/fajitas-mixtas.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Fajitas mixtas" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/fajitas-mixtas-m.webp" srcset="fotos/fajitas-mixtas-s.webp 420w, fotos/fajitas-mixtas-m.webp 900w, fotos/fajitas-mixtas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Fajitas mixtas" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Fajitas mixtas</span>
       
@@ -816,7 +853,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Quesadillas con carne Quesadilla gigante de harina, rellena de jugosa carne de res. Se acompaña de salsa y guacamole. De carne Tortilla de harina Carne de res Salsa Guacamole">
   <a class="plato" href="#platillo-quesadillas-con-carne" data-id="quesadillas-con-carne">
-    <img class="plato-foto" src="fotos/quesadillas-con-carne-m.webp" srcset="fotos/quesadillas-con-carne-s.webp 280w, fotos/quesadillas-con-carne-m.webp 600w, fotos/quesadillas-con-carne.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Quesadillas con carne" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/quesadillas-con-carne-m.webp" srcset="fotos/quesadillas-con-carne-s.webp 420w, fotos/quesadillas-con-carne-m.webp 900w, fotos/quesadillas-con-carne.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Quesadillas con carne" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Quesadillas con carne</span>
       
@@ -827,7 +864,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Pepito de asada o pollo Pan pepito aderezado, relleno de carne gratinada con queso manchego. Se acompaña de papas a la francesa. De carne Pan pepito Queso manchego Papas a la francesa Asada Pollo">
   <a class="plato" href="#platillo-pepito-de-asada-o-pollo" data-id="pepito-de-asada-o-pollo">
-    <img class="plato-foto" src="fotos/pepito-de-asada-o-pollo-m.webp" srcset="fotos/pepito-de-asada-o-pollo-s.webp 280w, fotos/pepito-de-asada-o-pollo-m.webp 600w, fotos/pepito-de-asada-o-pollo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Pepito de asada o pollo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pepito-de-asada-o-pollo-m.webp" srcset="fotos/pepito-de-asada-o-pollo-s.webp 420w, fotos/pepito-de-asada-o-pollo-m.webp 900w, fotos/pepito-de-asada-o-pollo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Pepito de asada o pollo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Pepito de asada o pollo</span>
       
@@ -844,7 +881,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Alfredo Fettuccine en salsa Alfredo. Pasta Fettuccine Salsa Alfredo Camarón  Pollo ">
   <a class="plato" href="#platillo-pasta-alfredo" data-id="pasta-alfredo">
-    <img class="plato-foto" src="fotos/pasta-alfredo-m.webp" srcset="fotos/pasta-alfredo-s.webp 280w, fotos/pasta-alfredo-m.webp 600w, fotos/pasta-alfredo.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Alfredo" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pasta-alfredo-m.webp" srcset="fotos/pasta-alfredo-s.webp 420w, fotos/pasta-alfredo-m.webp 900w, fotos/pasta-alfredo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Alfredo" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Alfredo</span>
       
@@ -855,7 +892,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Bolognesa Espagueti en salsa bolognesa: carne molida con salsa de tomate y especias. Pasta Espagueti Carne molida Salsa de tomate Especias">
   <a class="plato" href="#platillo-pasta-bolognesa" data-id="pasta-bolognesa">
-    <img class="plato-foto" src="fotos/pasta-bolognesa-m.webp" srcset="fotos/pasta-bolognesa-s.webp 280w, fotos/pasta-bolognesa-m.webp 600w, fotos/pasta-bolognesa.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Bolognesa" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pasta-bolognesa-m.webp" srcset="fotos/pasta-bolognesa-s.webp 420w, fotos/pasta-bolognesa-m.webp 900w, fotos/pasta-bolognesa.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Bolognesa" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Bolognesa</span>
       
@@ -866,7 +903,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Milaness Espagueti cremoso de tocino con milanesa de pollo y un toque de hojuelas de chile. Pasta Espagueti Tocino Milanesa de pollo Hojuelas de chile">
   <a class="plato" href="#platillo-pasta-milaness" data-id="pasta-milaness">
-    <img class="plato-foto" src="fotos/pasta-milaness-m.webp" srcset="fotos/pasta-milaness-s.webp 280w, fotos/pasta-milaness-m.webp 600w, fotos/pasta-milaness.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Milaness" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/pasta-milaness-m.webp" srcset="fotos/pasta-milaness-s.webp 420w, fotos/pasta-milaness-m.webp 900w, fotos/pasta-milaness.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Milaness" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Milaness</span>
       
@@ -883,7 +920,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Hamburguesa de camarón 100 g de camarón, queso manchego, pimiento verde, tocino y cebolla. Con papas. Hamburguesas Camarón Queso manchego Pimiento verde Tocino Cebolla Papas">
   <a class="plato" href="#platillo-hamburguesa-de-camaron" data-id="hamburguesa-de-camaron">
-    <img class="plato-foto" src="fotos/hamburguesa-de-camaron-m.webp" srcset="fotos/hamburguesa-de-camaron-s.webp 280w, fotos/hamburguesa-de-camaron-m.webp 600w, fotos/hamburguesa-de-camaron.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa de camarón" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/hamburguesa-de-camaron-m.webp" srcset="fotos/hamburguesa-de-camaron-s.webp 420w, fotos/hamburguesa-de-camaron-m.webp 900w, fotos/hamburguesa-de-camaron.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa de camarón" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Hamburguesa de camarón</span>
       
@@ -894,7 +931,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Hamburguesa especial 150 g de carne al grill con champiñones, tocino y queso gratinado, con cebolla, aguacate, jitomate y lechuga. Elige las papas de tu preferencia. Hamburguesas Carne al grill Champiñón Tocino Queso gratinado Cebolla Aguacate Jitomate Lechuga">
   <a class="plato" href="#platillo-hamburguesa-especial" data-id="hamburguesa-especial">
-    <img class="plato-foto" src="fotos/hamburguesa-especial-m.webp" srcset="fotos/hamburguesa-especial-s.webp 280w, fotos/hamburguesa-especial-m.webp 600w, fotos/hamburguesa-especial.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa especial" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/hamburguesa-especial-m.webp" srcset="fotos/hamburguesa-especial-s.webp 420w, fotos/hamburguesa-especial-m.webp 900w, fotos/hamburguesa-especial.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa especial" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Hamburguesa especial</span>
       <span class="plato-etq">¡La favorita!</span>
@@ -905,7 +942,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Hamburguesa de pollo empanizado Pechuga empanizada natural o con salsa BBQ. Con papas. Hamburguesas Pechuga empanizada Papas Natural Con salsa BBQ">
   <a class="plato" href="#platillo-hamburguesa-de-pollo-empanizado" data-id="hamburguesa-de-pollo-empanizado">
-    <img class="plato-foto" src="fotos/hamburguesa-de-pollo-empanizado-m.webp" srcset="fotos/hamburguesa-de-pollo-empanizado-s.webp 280w, fotos/hamburguesa-de-pollo-empanizado-m.webp 600w, fotos/hamburguesa-de-pollo-empanizado.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa de pollo empanizado" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/hamburguesa-de-pollo-empanizado-m.webp" srcset="fotos/hamburguesa-de-pollo-empanizado-s.webp 420w, fotos/hamburguesa-de-pollo-empanizado-m.webp 900w, fotos/hamburguesa-de-pollo-empanizado.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa de pollo empanizado" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Hamburguesa de pollo empanizado</span>
       
@@ -922,7 +959,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   
   <ul class="platos"><li class="item" data-buscar="Alitas Snacks Alitas 8 piezas  ½ kg  1 kg ">
   <a class="plato" href="#platillo-alitas" data-id="alitas">
-    <img class="plato-foto" src="fotos/alitas-m.webp" srcset="fotos/alitas-s.webp 280w, fotos/alitas-m.webp 600w, fotos/alitas.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Alitas" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/alitas-m.webp" srcset="fotos/alitas-s.webp 420w, fotos/alitas-m.webp 900w, fotos/alitas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Alitas" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Alitas</span>
       
@@ -933,7 +970,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Boneless Snacks Boneless Orden  ½ kg  1 kg ">
   <a class="plato" href="#platillo-boneless" data-id="boneless">
-    <img class="plato-foto" src="fotos/boneless-m.webp" srcset="fotos/boneless-s.webp 280w, fotos/boneless-m.webp 600w, fotos/boneless.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Boneless" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/boneless-m.webp" srcset="fotos/boneless-s.webp 420w, fotos/boneless-m.webp 900w, fotos/boneless.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Boneless" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Boneless</span>
       
@@ -944,7 +981,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Papas Snacks Francesa  Gajo ">
   <a class="plato" href="#platillo-papas" data-id="papas">
-    <img class="plato-foto" src="fotos/papas-m.webp" srcset="fotos/papas-s.webp 280w, fotos/papas-m.webp 600w, fotos/papas.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Papas" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/papas-m.webp" srcset="fotos/papas-s.webp 420w, fotos/papas-m.webp 900w, fotos/papas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Papas" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Papas</span>
       
@@ -955,7 +992,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Dedos de queso Snacks">
   <a class="plato" href="#platillo-dedos-de-queso" data-id="dedos-de-queso">
-    <img class="plato-foto" src="fotos/dedos-de-queso-m.webp" srcset="fotos/dedos-de-queso-s.webp 280w, fotos/dedos-de-queso-m.webp 600w, fotos/dedos-de-queso.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Dedos de queso" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/dedos-de-queso-m.webp" srcset="fotos/dedos-de-queso-s.webp 420w, fotos/dedos-de-queso-m.webp 900w, fotos/dedos-de-queso.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Dedos de queso" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Dedos de queso</span>
       
@@ -966,7 +1003,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Aros de cebolla Snacks">
   <a class="plato" href="#platillo-aros-de-cebolla" data-id="aros-de-cebolla">
-    <img class="plato-foto" src="fotos/aros-de-cebolla-m.webp" srcset="fotos/aros-de-cebolla-s.webp 280w, fotos/aros-de-cebolla-m.webp 600w, fotos/aros-de-cebolla.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Aros de cebolla" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/aros-de-cebolla-m.webp" srcset="fotos/aros-de-cebolla-s.webp 420w, fotos/aros-de-cebolla-m.webp 900w, fotos/aros-de-cebolla.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Aros de cebolla" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Aros de cebolla</span>
       
@@ -977,7 +1014,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   </a>
 </li><li class="item" data-buscar="Nachos Snacks Frijol y queso  Mixtos Carne, frijol y chorizo">
   <a class="plato" href="#platillo-nachos" data-id="nachos">
-    <img class="plato-foto" src="fotos/nachos-m.webp" srcset="fotos/nachos-s.webp 280w, fotos/nachos-m.webp 600w, fotos/nachos.webp 1200w" sizes="(min-width: 900px) 160px, 96px" alt="Nachos" loading="lazy" decoding="async">
+    <img class="plato-foto" src="fotos/nachos-m.webp" srcset="fotos/nachos-s.webp 420w, fotos/nachos-m.webp 900w, fotos/nachos.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Nachos" loading="lazy" decoding="async">
     <span class="plato-txt">
       <span class="plato-nom">Nachos</span>
       
@@ -993,15 +1030,15 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   <h3 class="cat-tit">Combos</h3>
   <p class="cat-nota">Cada combo incluye una Ballena Pacífico.</p>
   <ul class="combos"><li class="item" data-buscar="Combo 1 8 alitas 1 orden de boneless ½ orden de dedos de queso 1 Ballena Pacífico"><a class="combo" href="#platillo-combo-1" data-id="combo-1">
-      <img class="combo-foto" src="fotos/combo-1-m.webp" srcset="fotos/combo-1-s.webp 280w, fotos/combo-1-m.webp 600w, fotos/combo-1.webp 1200w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo 1" loading="lazy" decoding="async">
+      <img class="combo-foto" src="fotos/combo-1-m.webp" srcset="fotos/combo-1-s.webp 420w, fotos/combo-1-m.webp 900w, fotos/combo-1.webp 1600w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo 1" loading="lazy" decoding="async">
       <span class="combo-nom">Combo 1</span>
       <span class="combo-lista"><span>8 alitas</span><span>1 orden de boneless</span><span>½ orden de dedos de queso</span><span>1 Ballena Pacífico</span></span>
       <span class="combo-precio">$429</span></a></li><li class="item" data-buscar="Combo CHON 8 alitas 1 orden de boneless ½ orden de aros de cebolla ½ orden de dedos de queso ½ orden de papas gajo 1 Ballena Pacífico"><a class="combo" href="#platillo-combo-chon" data-id="combo-chon">
-      <img class="combo-foto" src="fotos/combo-chon-m.webp" srcset="fotos/combo-chon-s.webp 280w, fotos/combo-chon-m.webp 600w, fotos/combo-chon.webp 1200w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo CHON" loading="lazy" decoding="async">
+      <img class="combo-foto" src="fotos/combo-chon-m.webp" srcset="fotos/combo-chon-s.webp 420w, fotos/combo-chon-m.webp 900w, fotos/combo-chon.webp 1600w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo CHON" loading="lazy" decoding="async">
       <span class="combo-nom">Combo CHON</span>
       <span class="combo-lista"><span>8 alitas</span><span>1 orden de boneless</span><span>½ orden de aros de cebolla</span><span>½ orden de dedos de queso</span><span>½ orden de papas gajo</span><span>1 Ballena Pacífico</span></span>
       <span class="combo-precio">$545</span></a></li><li class="item" data-buscar="Combo 2 1 kg de alitas 1 orden de nachos sencillos 1 orden de boneless 1 orden de dedos de queso 1 orden de papas a la francesa 1 Ballena Pacífico"><a class="combo" href="#platillo-combo-2" data-id="combo-2">
-      <img class="combo-foto" src="fotos/combo-2-m.webp" srcset="fotos/combo-2-s.webp 280w, fotos/combo-2-m.webp 600w, fotos/combo-2.webp 1200w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo 2" loading="lazy" decoding="async">
+      <img class="combo-foto" src="fotos/combo-2-m.webp" srcset="fotos/combo-2-s.webp 420w, fotos/combo-2-m.webp 900w, fotos/combo-2.webp 1600w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo 2" loading="lazy" decoding="async">
       <span class="combo-nom">Combo 2</span>
       <span class="combo-lista"><span>1 kg de alitas</span><span>1 orden de nachos sencillos</span><span>1 orden de boneless</span><span>1 orden de dedos de queso</span><span>1 orden de papas a la francesa</span><span>1 Ballena Pacífico</span></span>
       <span class="combo-precio">$895</span></a></li></ul>
@@ -1034,7 +1071,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 </section>
 
 <section class="reservar" id="reservar" aria-labelledby="res-t">
-  <img class="reservar-foto" src="fotos/mesa-m.webp" srcset="fotos/mesa-m.webp 600w, fotos/mesa.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" alt="Mesa servida con aguachile, chicharrón de rib eye y tostadas" loading="lazy">
+  <img class="reservar-foto" src="fotos/mesa-m.webp" srcset="fotos/mesa-m.webp 900w, fotos/mesa.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Mesa servida con aguachile, chicharrón de rib eye y tostadas" loading="lazy">
   <div class="reservar-form">
     <h2 id="res-t">Reserva tu mesa</h2>
     <p class="lead">Llena la solicitud y CHON te confirma la mesa. Hasta que te respondan, la mesa no queda apartada.</p>
@@ -1090,11 +1127,56 @@ const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // El visor de artefactos puede restringir el historial: nunca debe romper la página.
 const url = (h) => { try { history.replaceState(null, '', h); } catch (x) {} };
 
-/* Entrada: CHON y su logo */
-const intro = q('#intro');
-const quitar = () => intro.classList.add('fuera');
-setTimeout(quitar, reducir ? 500 : 1900);
-intro.addEventListener('click', quitar);
+/* Entrada: papel con CHON y su logo, luego la historia de redes que se abre en la portada.
+   Se salta con un toque o una tecla; con "reducir movimiento" solo aparece y se desvanece. */
+const intro = q('#intro'), papel = q('#intro-papel'), marco = q('#intro-marco'), ui = q('#intro-ui'), barra = q('#hist-barra');
+const fotoMarco = marco.querySelector('img'), portada = q('#portada-foto');
+const E1 = 'cubic-bezier(.7,0,.2,1)', E2 = 'cubic-bezier(.76,0,.18,1)';
+let terminado = false;
+const timers = [];
+const luego = (ms, fn) => timers.push(setTimeout(fn, ms));
+const caja = (r) => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+function tarjeta() {
+  const W = innerWidth, H = innerHeight;
+  let h = Math.min(H * 0.7, 600), w = h * 9 / 16;
+  if (w > W * 0.78) { w = W * 0.78; h = w * 16 / 9; }
+  return { left: (W - w) / 2, top: (H - h) / 2, width: w, height: h };
+}
+function terminar() {
+  if (terminado) return;
+  terminado = true;
+  timers.forEach(clearTimeout);
+  document.documentElement.style.overflow = '';
+  document.body.classList.add('entra');
+  intro.remove();
+}
+function entrada() {
+  document.documentElement.style.overflow = 'hidden';
+  intro.addEventListener('click', terminar);
+  addEventListener('keydown', terminar, { once: true });
+  if (reducir || scrollY > 10 || location.hash.startsWith('#platillo-')) {
+    luego(reducir ? 700 : 300, () => { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = terminar; });
+    return;
+  }
+  // 1. Papel con logo y CHON (en CSS). 2. El papel se levanta y aparece la historia.
+  Object.assign(marco.style, caja(tarjeta()));
+  luego(1450, () => {
+    papel.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 850, easing: E1, fill: 'forwards' });
+    marco.animate([{ opacity: 0, transform: 'translateY(70px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 220, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+    barra.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1500, delay: 450, easing: 'linear', fill: 'forwards' });
+  });
+  // 3. La historia se abre hasta convertirse en la foto de portada.
+  luego(3050, () => {
+    const destino = portada.getBoundingClientRect();
+    ui.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+    fotoMarco.animate([{ transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 1050, easing: E2, fill: 'forwards' });
+    marco.animate([{ ...caja(tarjeta()), borderRadius: '22px', boxShadow: '0 30px 80px rgba(0,0,0,.55)' }, { ...caja(destino), borderRadius: '0px', boxShadow: '0 0 0 rgba(0,0,0,0)' }], { duration: 1050, easing: E2, fill: 'forwards' });
+    intro.animate([{ backgroundColor: '#0d0a08' }, { backgroundColor: 'rgba(13,10,8,0)' }], { duration: 700, delay: 450, fill: 'forwards' });
+    luego(500, () => document.body.classList.add('entra'));
+    luego(1120, terminar);
+  });
+}
+entrada();
 
 /* Carrusel con flechas */
 const car = q('#carrusel');
@@ -1133,7 +1215,7 @@ const fichas = (xs) => '<div class="fichas">' + xs.map((x) => '<span>' + esc(x) 
 function pintar(id) {
   const p = D.P[id]; if (!p) return;
   actual = id;
-  if (p.foto) { dimg.src = 'fotos/' + id + '.webp'; dimg.alt = p.n; dimg.hidden = false; cred.textContent = 'Foto de referencia: ' + p.cr; }
+  if (p.foto) { dimg.sizes = '(min-width: 760px) 55vw, 100vw'; dimg.srcset = 'fotos/' + id + '-m.webp 900w, fotos/' + id + '.webp 1600w'; dimg.src = 'fotos/' + id + '.webp'; dimg.alt = p.n; dimg.hidden = false; cred.textContent = 'Foto de referencia: ' + p.cr; }
   else { dimg.hidden = true; cred.textContent = ''; }
   let h = '<p class="det-cat">' + esc(p.c) + (p.g ? ' · ' + esc(p.g) : '') + '</p>';
   h += '<h2 class="det-nom" id="det-nom">' + esc(p.n) + '</h2>';

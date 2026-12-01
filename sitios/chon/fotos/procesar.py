@@ -5,10 +5,11 @@ Uso: python3 fotos/procesar.py <carpeta-de-originales> [recortes.json]
 - Corrige niveles y color con mano ligera, para que todas parezcan de una misma producción.
 - Aplica recortes por platillo cuando la foto original muestra más de lo necesario
   (recortes.json: {"id": [izq, arriba, der, abajo]} en fracciones 0-1).
-- Escribe fotos/web/<id>.webp (1200 px), <id>-m.webp (600 px) y <id>-s.webp (280 px).
+- Escribe fotos/web/<id>.webp (1600 px), <id>-m.webp (900 px) y <id>-s.webp (420 px),
+  con un enfoque ligero después de reducir y calidad alta (sin agrandar nunca la original).
 """
 import json, os, sys
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 origen = sys.argv[1]
 recortes = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else {}
@@ -31,9 +32,11 @@ for nombre in sorted(os.listdir(origen)):
     im = ImageOps.autocontrast(im, cutoff=0.4, preserve_tone=True)
     im = ImageEnhance.Contrast(im).enhance(1.04)
     im = ImageEnhance.Color(im).enhance(1.06)
-    for sufijo, ancho, calidad in (('', 1200, 68), ('-m', 600, 66), ('-s', 280, 66)):
+    for sufijo, ancho, calidad in (('', 1600, 86), ('-m', 900, 84), ('-s', 420, 82)):
         copia = im.copy()
         if copia.width > ancho:
             copia = copia.resize((ancho, round(copia.height * ancho / copia.width)), Image.LANCZOS)
-        copia.save(os.path.join(destino, f'{id_}{sufijo}.webp'), 'WEBP', quality=calidad, method=6)
+            # Recupera la nitidez que se pierde al reducir.
+            copia = copia.filter(ImageFilter.UnsharpMask(radius=0.8, percent=55, threshold=2))
+        copia.save(os.path.join(destino, f'{id_}{sufijo}.webp'), 'WEBP', quality=calidad, method=6, use_sharp_yuv=True)
     print(id_, im.size)

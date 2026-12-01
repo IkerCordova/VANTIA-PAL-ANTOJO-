@@ -9,7 +9,8 @@ Sitio de CHON construido a partir de su **Carta 2026** (`material/menu-chon-2026
 
 `artefacto/` genera una versión ligera de la misma carta, sin frameworks, como un solo HTML más sus fotos. Es la que se comparte como artefacto de Claude y la que se publica en `docs/chon/` (GitHub Pages). La versión Next.js con escena 3D sigue en `src/` y se puede publicar con `npm run publicar`.
 
-- **Entrada:** el logo del camarón en llamas y la palabra CHON, a pantalla completa, antes de mostrar la página.
+- **Entrada:** el logo del camarón en llamas y CHON sobre papel; el papel se levanta y aparece una historia estilo redes sociales con la foto del lugar, que se abre hasta convertirse en la foto de portada. Se salta con un toque. Con "reducir movimiento" solo aparece y se desvanece.
+- **Foto de redes:** para usar una foto de las redes de CHON en la entrada y la portada, guárdala como `redes.jpg` junto a las demás originales, corre `fotos/procesar.py` y vuelve a construir: el script la detecta solo (`fotos/web/redes.webp`). Si se captura `RESTAURANTE.redes.instagram`, la historia muestra su @usuario.
 - **Tipografía:** una sola familia, Archivo, en sus tres anchos. Expandida y negra para los títulos y la marca, como los encabezados de la carta impresa; condensada para los nombres de los platillos; normal para el texto.
 - **Fotografía real:** cada platillo lleva una foto real de Wikimedia Commons con licencia libre (CC0, dominio público, CC BY o CC BY-SA). Las fotos se eligieron una por una para que correspondan al platillo; los créditos están en el pie de página y en `fotos/creditos.json`. Son fotos de referencia: cuando CHON tenga las suyas, basta reemplazar `fotos/web/<id>.webp` y su entrada en `creditos.json`.
 
