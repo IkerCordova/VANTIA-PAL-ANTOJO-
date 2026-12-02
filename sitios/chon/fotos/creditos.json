@@ -384,13 +384,6 @@
   "licenciaUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
   "fuente": "https://commons.wikimedia.org/wiki/File:Gfp-sampler-platter.jpg"
  },
- "portada": {
-  "archivo": "Aguachile- local yellowtail, watermelon, avocado, serrano, macadamia (15624470148).jpg",
-  "autor": "T.Tseng",
-  "licencia": "CC BY 2.0",
-  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Aguachile-_local_yellowtail,_watermelon,_avocado,_serrano,_macadamia_(15624470148).jpg"
- },
  "mesa": {
   "archivo": "Aguachile y chicharron con rib eye.jpg",
   "autor": "Photo.MarioVG",
@@ -418,5 +411,12 @@
   "licencia": "CC0",
   "licenciaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "fuente": "https://commons.wikimedia.org/wiki/File:Dinner_in_Brewhouse_%26_Kitchen,_Worthing_2025-11-11.jpg"
+ },
+ "reservar": {
+  "archivo": "Aguachile - Tulum QR.jpg",
+  "autor": "Erik Cleves Kristensen",
+  "licencia": "CC BY 2.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Aguachile_-_Tulum_QR.jpg"
  }
 }

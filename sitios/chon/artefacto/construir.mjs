@@ -164,15 +164,12 @@ const sucursalesHTML = suc
   })
   .join('');
 
-/* ───────── foto de entrada ─────────
-   Si existe fotos/web/redes.webp (una foto de las redes de CHON), se usa en la historia
-   de la entrada y en la portada. Mientras no exista, se usa la foto de portada. */
-const FOTO_ENTRADA = existsSync(path.join(raiz, 'fotos/web/redes.webp')) ? 'redes' : 'portada';
-const ALT_ENTRADA = FOTO_ENTRADA === 'redes' ? R.nombre : 'Aguachile rojo con aguacate, rábano y cebolla morada';
-const srcsetPortada = `fotos/${FOTO_ENTRADA}-m.webp 900w, fotos/${FOTO_ENTRADA}.webp 1600w`;
-const handleRed = R.redes.instagram
-  ? '@' + String(R.redes.instagram).replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '')
-  : null;
+/* ───────── foto de portada ─────────
+   Si existe fotos/web/redes.webp (una foto de las redes de CHON), va en la portada.
+   Mientras no exista, se usa una mesa servida con bebidas. */
+const FOTO_PORTADA = existsSync(path.join(raiz, 'fotos/web/redes.webp')) ? 'redes' : 'mesa';
+const ALT_PORTADA = FOTO_PORTADA === 'redes' ? R.nombre : 'Mesa servida con aguachile, chicharrón de rib eye, tostadas y bebidas';
+const srcsetPortada = `fotos/${FOTO_PORTADA}-m.webp 900w, fotos/${FOTO_PORTADA}.webp 1600w`;
 
 /* ───────── página ───────── */
 const navCats = [...CATEGORIAS.map((c) => [c.id, c.nombre]), ['extras', 'Extras']];
@@ -208,36 +205,25 @@ h1,h2,h3,h4,p{margin:0}
 .flama{width:.62em;height:.62em;fill:var(--rojo);display:inline-block;vertical-align:.08em;margin-left:.3em}
 .pend{color:var(--tinta2);font-style:italic}
 
-/* Entrada: papel con CHON y su logo, luego una historia de redes con la foto del lugar que se abre en la portada */
-.intro{position:fixed;inset:0;z-index:100;background:#0d0a08;overflow:hidden;cursor:pointer}
-.intro-papel{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:var(--papel);clip-path:inset(0 0 0 0)}
+/* Entrada: CHON y su logo sobre papel; el papel se levanta y deja la portada */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--papel);clip-path:inset(0 0 0 0);cursor:pointer}
 .intro-in{display:grid;justify-items:center;gap:6px}
 .intro-logo{width:min(40vw,210px);height:auto;animation:enciende 1.1s cubic-bezier(.2,.8,.2,1) both}
 .intro-marca{display:flex;font:900 clamp(72px,17vw,190px)/.86 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--tinta);overflow:hidden;padding-bottom:.04em}
 .intro-marca span{display:inline-block;animation:letra .9s cubic-bezier(.2,.8,.2,1) both}
 .intro-sub{font-weight:600;font-size:16px;color:var(--tinta2);animation:sube .9s .55s cubic-bezier(.2,.8,.2,1) both}
 .intro-saltar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--tinta2);opacity:0;animation:aparece .6s 1.2s both}
-.intro-marco{position:absolute;z-index:2;overflow:hidden;border-radius:22px;background:#1b1512;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0}
-.intro-marco>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.14)}
-.intro-ui{position:absolute;inset:0;padding:14px 14px 20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 58%,rgba(0,0,0,.66));color:#fff}
-.hist-barras{display:flex;gap:4px}
-.hist-barras span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.38);overflow:hidden}
-.hist-barras i{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
-.hist-perfil{display:flex;align-items:center;gap:9px;margin-top:12px}
-.hist-perfil img{width:34px;height:34px;border-radius:50%;background:var(--papel);padding:3px;box-shadow:0 0 0 2px var(--rojo)}
-.hist-perfil b{font-weight:800;font-size:15px}
-.hist-perfil small{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hist-pie{font:900 clamp(26px,3vw,34px)/.95 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em}
-.hist-pie small{display:block;margin-top:8px;font:600 14px/1.3 Archivo,sans-serif;font-stretch:100%;text-transform:none;opacity:.9}
 @keyframes enciende{0%{opacity:0;transform:scale(.6) rotate(-14deg);filter:brightness(1.8) saturate(.4)}55%{opacity:1;transform:scale(1.06) rotate(3deg);filter:brightness(1.25)}100%{transform:none;filter:none}}
 @keyframes letra{from{transform:translateY(105%)}to{transform:none}}
 @keyframes aparece{to{opacity:1}}
 @keyframes baja{from{transform:translateY(-100%)}to{transform:none}}
-body.entra .cab{animation:baja .8s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta{animation:sube 1s .1s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta h1{animation:sube .9s .25s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta p{animation:sube .9s .38s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta .acciones{animation:sube .9s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes asienta{from{transform:scale(1.08)}to{transform:none}}
+body.entra .cab{animation:baja .8s .15s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-foto{animation:asienta 1.6s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta{animation:sube 1s .3s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta h1{animation:sube .9s .45s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta p{animation:sube .9s .58s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta .acciones{animation:sube .9s .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
 /* Cabecera */
@@ -252,8 +238,8 @@ body.entra .portada-tarjeta .acciones{animation:sube .9s .5s cubic-bezier(.2,.8,
 .cab .btn{min-height:40px;padding:0 18px}
 
 /* Portada */
-.portada{position:relative;display:grid}
-.portada-foto{width:100%;height:min(86svh,820px);object-fit:cover;object-position:50% 55%}
+.portada{position:relative;display:grid;overflow:hidden}
+.portada-foto{width:100%;height:min(86svh,820px);object-fit:cover;object-position:50% 42%}
 .portada-tarjeta{position:absolute;left:var(--g);bottom:clamp(24px,4vw,48px);width:min(620px,calc(100% - 32px));background:var(--papel);padding:clamp(24px,3vw,40px);border-top:6px solid var(--rojo)}
 .portada h1{font:850 clamp(40px,5vw,68px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.025em}
 .portada p{margin-top:16px;color:var(--tinta2);max-width:46ch}
@@ -348,7 +334,7 @@ body.entra .portada-tarjeta .acciones{animation:sube .9s .5s cubic-bezier(.2,.8,
 .franja .pend{color:#a99f93}
 .franja .btn.borde{color:var(--papel)}
 .reservar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px}
-.reservar-foto{width:100%;height:100%;object-fit:cover}
+.reservar-foto{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 .reservar-form{padding:clamp(32px,5vw,72px) var(--gd) clamp(32px,5vw,72px) clamp(24px,4vw,64px)}
 .reservar-form p.lead{margin-top:14px;color:var(--tinta2);max-width:44ch}
 .campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -414,7 +400,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 @media (max-width:1000px){.platos{grid-template-columns:minmax(0,1fr)}.extras-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cab nav{display:none}}
 @media (max-width:760px){
   :root{--cab:58px}
-  .portada-foto{height:56svh}
+  .portada-foto{height:56svh;object-position:35% 22%}
   .portada-tarjeta{position:relative;left:auto;bottom:auto;width:auto;margin:-40px 16px 0}
   .portada-credito{bottom:auto;top:calc(56svh - 26px)}
   .plato{grid-template-columns:84px minmax(0,1fr) auto;gap:14px}
@@ -440,24 +426,12 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 </style>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-marco" id="intro-marco">
-    <img src="fotos/${FOTO_ENTRADA}.webp" srcset="${srcsetPortada}" sizes="100vw" alt="" fetchpriority="high">
-    <div class="intro-ui" id="intro-ui">
-      <div>
-        <div class="hist-barras"><span><i id="hist-barra"></i></span><span></span><span></span></div>
-        <div class="hist-perfil"><img src="marca/logo.webp" alt=""><b>${esc(R.nombre)}</b><small>${esc(handleRed ?? 'Mariscos y botanas')}</small></div>
-      </div>
-      <p class="hist-pie">Carta 2026<small>${totalPlatos} platillos y combos, con foto y precio</small></p>
-    </div>
+  <div class="intro-in">
+    <img class="intro-logo" src="marca/logo.webp" alt="" width="210" height="210">
+    <div class="intro-marca">${[...R.nombre].map((l, i) => `<span style="animation-delay:${(0.25 + i * 0.07).toFixed(2)}s">${esc(l)}</span>`).join('')}</div>
+    <div class="intro-sub">Mariscos y botanas de camarón</div>
   </div>
-  <div class="intro-papel" id="intro-papel">
-    <div class="intro-in">
-      <img class="intro-logo" src="marca/logo.webp" alt="" width="210" height="210">
-      <div class="intro-marca">${[...R.nombre].map((l, i) => `<span style="animation-delay:${(0.25 + i * 0.07).toFixed(2)}s">${esc(l)}</span>`).join('')}</div>
-      <div class="intro-sub">Mariscos y botanas de camarón</div>
-    </div>
-    <p class="intro-saltar">Toca para entrar</p>
-  </div>
+  <p class="intro-saltar">Toca para entrar</p>
 </div>
 
 <header class="cab">
@@ -470,7 +444,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 
 <main>
 <section class="portada" id="inicio">
-  <img class="portada-foto" id="portada-foto" src="fotos/${FOTO_ENTRADA}.webp" srcset="${srcsetPortada}" sizes="100vw" alt="${esc(ALT_ENTRADA)}" fetchpriority="high">
+  <img class="portada-foto" id="portada-foto" src="fotos/${FOTO_PORTADA}.webp" srcset="${srcsetPortada}" sizes="100vw" alt="${esc(ALT_PORTADA)}" fetchpriority="high">
   <div class="portada-tarjeta">
     <h1>Mariscos para compartir la mesa</h1>
     <p>Aguachiles, ceviches y botanas de camarón. Especialidades del mar, cortes, pizza y snacks. La carta 2026 completa, con sus ${totalPlatos} platillos y combos.</p>
@@ -527,7 +501,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 </section>
 
 <section class="reservar" id="reservar" aria-labelledby="res-t">
-  <img class="reservar-foto" src="fotos/mesa-m.webp" srcset="fotos/mesa-m.webp 900w, fotos/mesa.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Mesa servida con aguachile, chicharrón de rib eye y tostadas" loading="lazy">
+  <img class="reservar-foto" src="fotos/reservar-m.webp" srcset="fotos/reservar-m.webp 900w, fotos/reservar.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Aguachile con totopos y una cerveza en una mesa de madera" loading="lazy">
   <div class="reservar-form">
     <h2 id="res-t">Reserva tu mesa</h2>
     <p class="lead">Llena la solicitud y ${esc(R.nombre)} te confirma la mesa. Hasta que te respondan, la mesa no queda apartada.</p>
@@ -563,7 +537,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
       <ul class="creditos">${Object.entries(CREDITOS)
         .map(([id, c]) => {
           const p = PLATOS.find((x) => x.id === id);
-          const nom = p ? p.nombre : id === 'portada' ? 'Portada' : 'Reservaciones';
+          const nom = p ? p.nombre : id === 'mesa' ? 'Portada' : id === 'reservar' ? 'Reservaciones' : id === 'redes' ? 'Portada' : id;
           return `<li>${esc(nom)}: <a href="${esc(c.fuente)}" target="_blank" rel="noopener">${esc(c.autor)}</a>, ${c.licenciaUrl ? `<a href="${esc(c.licenciaUrl)}" target="_blank" rel="noopener">${esc(c.licencia)}</a>` : esc(c.licencia)}</li>`;
         })
         .join('')}</ul>
@@ -591,21 +565,12 @@ const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // El visor de artefactos puede restringir el historial: nunca debe romper la página.
 const url = (h) => { try { history.replaceState(null, '', h); } catch (x) {} };
 
-/* Entrada: papel con CHON y su logo, luego la historia de redes que se abre en la portada.
+/* Entrada: CHON y su logo sobre papel; el papel se levanta y entra la página.
    Se salta con un toque o una tecla; con "reducir movimiento" solo aparece y se desvanece. */
-const intro = q('#intro'), papel = q('#intro-papel'), marco = q('#intro-marco'), ui = q('#intro-ui'), barra = q('#hist-barra');
-const fotoMarco = marco.querySelector('img'), portada = q('#portada-foto');
-const E1 = 'cubic-bezier(.7,0,.2,1)', E2 = 'cubic-bezier(.76,0,.18,1)';
+const intro = q('#intro');
 let terminado = false;
 const timers = [];
 const luego = (ms, fn) => timers.push(setTimeout(fn, ms));
-const caja = (r) => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-function tarjeta() {
-  const W = innerWidth, H = innerHeight;
-  let h = Math.min(H * 0.7, 600), w = h * 9 / 16;
-  if (w > W * 0.78) { w = W * 0.78; h = w * 16 / 9; }
-  return { left: (W - w) / 2, top: (H - h) / 2, width: w, height: h };
-}
 function terminar() {
   if (terminado) return;
   terminado = true;
@@ -622,22 +587,9 @@ function entrada() {
     luego(reducir ? 700 : 300, () => { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = terminar; });
     return;
   }
-  // 1. Papel con logo y CHON (en CSS). 2. El papel se levanta y aparece la historia.
-  Object.assign(marco.style, caja(tarjeta()));
-  luego(1450, () => {
-    papel.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 850, easing: E1, fill: 'forwards' });
-    marco.animate([{ opacity: 0, transform: 'translateY(70px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 220, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
-    barra.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1500, delay: 450, easing: 'linear', fill: 'forwards' });
-  });
-  // 3. La historia se abre hasta convertirse en la foto de portada.
-  luego(3050, () => {
-    const destino = portada.getBoundingClientRect();
-    ui.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-    fotoMarco.animate([{ transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 1050, easing: E2, fill: 'forwards' });
-    marco.animate([{ ...caja(tarjeta()), borderRadius: '22px', boxShadow: '0 30px 80px rgba(0,0,0,.55)' }, { ...caja(destino), borderRadius: '0px', boxShadow: '0 0 0 rgba(0,0,0,0)' }], { duration: 1050, easing: E2, fill: 'forwards' });
-    intro.animate([{ backgroundColor: '#0d0a08' }, { backgroundColor: 'rgba(13,10,8,0)' }], { duration: 700, delay: 450, fill: 'forwards' });
-    luego(500, () => document.body.classList.add('entra'));
-    luego(1120, terminar);
+  luego(1500, () => {
+    document.body.classList.add('entra');
+    intro.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 950, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = terminar;
   });
 }
 entrada();
@@ -775,7 +727,7 @@ const pagina = `<!doctype html>
 <link rel="icon" href="marca/logo.webp" type="image/webp">
 <meta property="og:title" content="${esc(R.nombre)}: mariscos y botanas de camarón">
 <meta property="og:description" content="La carta 2026 de ${esc(R.nombre)}: aguachiles, ceviches, botanas de camarón, cortes, pizza y snacks.">
-<meta property="og:image" content="fotos/${FOTO_ENTRADA}.webp">
+<meta property="og:image" content="fotos/${FOTO_PORTADA}.webp">
 ${cabeza}</head>
 <body>
 ${cuerpo}
