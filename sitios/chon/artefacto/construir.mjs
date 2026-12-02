@@ -29,7 +29,18 @@ const $ = (n) => `$${mx.format(n)}`;
 const minimo = (p) => (p.variantes ? Math.min(...p.variantes.opciones.map((o) => o.precio)) : p.precio);
 const varios = (p) => new Set(p.variantes?.opciones.map((o) => o.precio)).size > 1;
 const etiquetaPrecio = (p) => (minimo(p) === undefined ? '' : `${varios(p) ? 'desde ' : ''}${$(minimo(p))}`);
-const foto = (id) => (CREDITOS[id] ? id : null);
+const ALIAS = { 'box-personal': 'chon-box', 'box-pareja': 'chon-box', 'box-mix': 'chon-box', 'box-amigos': 'chon-box' };
+/** Id del archivo de foto de un platillo (propio, compartido o de referencia), o null. */
+const foto = (id) => (CREDITOS[id] ? id : CREDITOS[ALIAS[id]] ? ALIAS[id] : null);
+const propia = (id) => !!CREDITOS[foto(id)]?.propia;
+const creditoDe = (id) => {
+  const c = CREDITOS[foto(id)];
+  if (!c) return '';
+  return c.propia ? `Foto: ${c.autor}` : `Foto de referencia: ${c.autor} · ${c.licencia}`;
+};
+/** 523112031030 → 311 203 1030 */
+const telVisible = (n) => String(n).replace(/\D/g, '').slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+const enlaceWa = (n) => `https://wa.me/${String(n).replace(/\D/g, '')}`;
 const R = RESTAURANTE;
 const pendiente = (campo) => `<span class="pend">${esc(campo)} por confirmar</span>`;
 
@@ -40,8 +51,9 @@ const DESTACADOS = PLATOS.filter((p) => p.destacado);
 
 /* ───────── piezas de la carta ───────── */
 function img(id, alt, clase, tam = '(min-width: 900px) 160px, 96px') {
-  if (!foto(id)) return `<span class="${clase} sin-foto" aria-hidden="true"></span>`;
-  return `<img class="${clase}" src="fotos/${id}-m.webp" srcset="fotos/${id}-s.webp 420w, fotos/${id}-m.webp 900w, fotos/${id}.webp 1600w" sizes="${tam}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  const f = foto(id);
+  if (!f) return `<span class="${clase} sin-foto" aria-hidden="true"></span>`;
+  return `<img class="${clase}" src="fotos/${f}-m.webp" srcset="fotos/${f}-s.webp 420w, fotos/${f}-m.webp 900w, fotos/${f}.webp 1600w" sizes="${tam}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 }
 
 function filaPlato(p) {
@@ -78,6 +90,24 @@ function bloqueCategoria(c) {
       <span class="combo-precio">${$(p.precio)}</span></a></li>`,
     )
     .join('')}</ul>
+</section>`;
+  }
+  if (c.id === 'chon-box') {
+    return `<section class="cat" id="${c.id}" data-cat="${c.id}">
+  <h3 class="cat-tit">${esc(c.nombre)}</h3>
+  ${c.bajada ? `<p class="cat-nota">${esc(c.bajada)}</p>` : ''}
+  <div class="box-wrap">
+  <div class="box-foto">${img('chon-box', 'CHON Box con hamburguesas, boneless y papas a la francesa', 'box-img', '(min-width: 1000px) 38vw, 92vw')}</div>
+  <ul class="combos boxes">${c.platillos
+    .map(
+      (p) => `<li class="item" data-buscar="${esc([p.nombre, 'box para llevar', ...(p.incluye ?? [])].join(' '))}"><a class="combo" href="#platillo-${p.id}" data-id="${p.id}">
+      <span class="combo-nom">${esc(p.nombre.replace('Box ', ''))}</span>
+      <span class="box-pers">${esc(p.presentacion ?? '')}</span>
+      <span class="combo-lista">${(p.incluye ?? []).map((x) => `<span>${esc(x)}</span>`).join('')}</span>
+      <span class="combo-precio">${$(p.precio)}</span></a></li>`,
+    )
+    .join('')}</ul>
+  </div>
 </section>`;
   }
   const grupos = [];
@@ -136,8 +166,8 @@ const DETALLE = Object.fromEntries(
       no: [p.catNota, p.nota].filter(Boolean),
       f: !!p.destacado,
       et: p.etiqueta ?? '',
-      foto: !!foto(p.id),
-      cr: CREDITOS[p.id] ? `${CREDITOS[p.id].autor} · ${CREDITOS[p.id].licencia}` : '',
+      foto: foto(p.id),
+      cr: creditoDe(p.id),
       gr: /\d\s?(g|kg)\b/.test(p.presentacion ?? '') || !!p.variantes?.opciones.some((o) => /kg/.test(o.nombre)),
     },
   ]),
@@ -157,7 +187,8 @@ const sucursalesHTML = suc
     <div><dt>Dirección</dt><dd>${s.direccion ? esc([s.direccion, s.ciudad].filter(Boolean).join(', ')) : pendiente('Dirección')}</dd></div>
     <div><dt>Horario</dt><dd>${s.horarios?.length ? s.horarios.map((h) => `${esc(h.dias)}: ${esc(h.abre)} a ${esc(h.cierra)}`).join('<br>') : pendiente('Horario')}</dd></div>
     <div><dt>Teléfono</dt><dd>${tel ? `<a href="tel:${esc(tel.replace(/[^\d+]/g, ''))}">${esc(tel)}</a>` : pendiente('Teléfono')}</dd></div>
-    <div><dt>WhatsApp</dt><dd>${s.whatsapp ?? wa ? esc(s.whatsapp ?? wa) : pendiente('WhatsApp')}</dd></div>
+    <div><dt>WhatsApp</dt><dd>${s.whatsapp ?? wa ? `<a href="${esc(enlaceWa(s.whatsapp ?? wa))}" target="_blank" rel="noopener">${esc(telVisible(s.whatsapp ?? wa))}</a>` : pendiente('WhatsApp')}</dd></div>
+    ${s.notas ? `<div class="suc-ancho"><dt>El lugar</dt><dd>${esc(s.notas)}</dd></div>` : ''}
   </dl>
   ${maps ? `<a class="btn borde" href="${esc(maps)}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}
 </article>`;
@@ -168,10 +199,15 @@ const sucursalesHTML = suc
    Si existe fotos/web/redes.webp (una foto de las redes de CHON), va en la portada.
    Mientras no exista, se usa una mesa servida con bebidas. */
 const FOTO_PORTADA = existsSync(path.join(raiz, 'fotos/web/redes.webp')) ? 'redes' : 'mesa';
-const ALT_PORTADA = FOTO_PORTADA === 'redes' ? R.nombre : 'Mesa servida con aguachile, chicharrón de rib eye, tostadas y bebidas';
+const ALT_PORTADA = FOTO_PORTADA === 'redes' ? `Mesa de ${R.nombre} con camarones, tostada, fajitas, tacos y cervezas` : 'Mesa servida con aguachile, chicharrón de rib eye, tostadas y bebidas';
 const srcsetPortada = `fotos/${FOTO_PORTADA}-m.webp 900w, fotos/${FOTO_PORTADA}.webp 1600w`;
 
 /* ───────── página ───────── */
+const REALES = ['cucaracha', 'fajitas-mixtas', 'tostada-de-nada', 'costillar-bbq', 'alitas', 'cajun', 'boneless'].filter((id) => propia(id));
+const redesLinks = [
+  R.redes.instagram ? `<a href="${esc(R.redes.instagram)}" target="_blank" rel="noopener">Instagram</a>` : '',
+  R.redes.facebook ? `<a href="${esc(R.redes.facebook)}" target="_blank" rel="noopener">Facebook</a>` : '',
+].filter(Boolean).join('');
 const navCats = [...CATEGORIAS.map((c) => [c.id, c.nombre]), ['extras', 'Extras']];
 const totalPlatos = PLATOS.length;
 
@@ -248,6 +284,26 @@ body.entra .portada-tarjeta .acciones{animation:sube .9s .7s cubic-bezier(.2,.8,
 
 /* Banda: con flama */
 .flama-banda{background:var(--rojo);color:#fff;padding-block:clamp(48px,7vw,96px)}
+.en-chon{background:var(--tinta);color:var(--papel);padding-block:clamp(48px,7vw,96px)}
+.en-chon .banda-cab p{color:#cfc6ba}
+.redes-links{display:flex;gap:10px}
+.redes-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--papel);border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.redes-links a:hover{background:var(--papel);color:var(--tinta)}
+.mosaico{list-style:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.real{display:block;text-decoration:none}
+.real-img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s,filter .6s}
+.real:hover .real-img{transform:scale(1.03);filter:brightness(1.06)}
+.real{overflow:hidden}
+.real-txt{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font:700 19px/1.15 Archivo,sans-serif;font-stretch:80%}
+.real-txt b{white-space:nowrap;font-stretch:87%;font-variant-numeric:tabular-nums}
+.box-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:22px;align-items:start}
+.box-foto{position:sticky;top:calc(var(--cab) + 76px)}
+.box-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%}
+.combos.boxes{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.real-box .real-img{object-position:50% 12%}
+.boxes .combo{background:#fff;border:2px solid var(--rojo)}
+.box-pers{font-weight:700;font-size:14px;color:var(--rojo2);margin-top:4px}
+.suc-ancho{grid-column:1/-1}
 .banda-cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
 .banda-cab h2{font:900 clamp(34px,5vw,64px)/.95 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em}
 .banda-cab p{max-width:40ch;color:#ffe3df}
@@ -397,7 +453,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 .det-nav button:hover{color:var(--rojo)}
 .det-cerrar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--papel);border:1.5px solid var(--tinta);font-size:20px;z-index:2}
 
-@media (max-width:1000px){.platos{grid-template-columns:minmax(0,1fr)}.extras-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cab nav{display:none}}
+@media (max-width:1000px){.box-wrap{grid-template-columns:minmax(0,1fr)}.box-foto{position:static}.platos{grid-template-columns:minmax(0,1fr)}.extras-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cab nav{display:none}}
 @media (max-width:760px){
   :root{--cab:58px}
   .portada-foto{height:56svh;object-position:35% 22%}
@@ -408,7 +464,9 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   .plato-nom{font-size:21px}
   .charola-in{grid-template-columns:minmax(0,1fr)}
   .charola-precio{padding:0}
-  .combos{grid-template-columns:minmax(0,1fr)}
+  .combos,.combos.boxes{grid-template-columns:minmax(0,1fr)}
+  .mosaico{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .real-txt{font-size:16px;flex-direction:column;gap:2px}
   .salsas{grid-template-columns:minmax(0,1fr);gap:8px}
   .extras-wrap{grid-template-columns:minmax(0,1fr)}
   .franja-in,.reservar{grid-template-columns:minmax(0,1fr)}
@@ -437,7 +495,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 <header class="cab">
   <div class="cab-in ancho">
     <a class="marca" href="#inicio" aria-label="${esc(R.nombre)}, inicio"><img src="marca/logo.webp" alt="" width="40" height="40"><span>${esc(R.nombre)}</span></a>
-    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#flama">Con flama</a><a href="#sucursales">Sucursales</a><a href="#reservar">Reservaciones</a></nav>
+    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#flama">Con flama</a><a href="#sucursales">${suc.length > 1 ? 'Sucursales' : 'Ubicación'}</a><a href="#reservar">Reservaciones</a></nav>
     <a class="btn rojo" href="#reservar">Reservar</a>
   </div>
 </header>
@@ -447,9 +505,24 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   <img class="portada-foto" id="portada-foto" src="fotos/${FOTO_PORTADA}.webp" srcset="${srcsetPortada}" sizes="100vw" alt="${esc(ALT_PORTADA)}" fetchpriority="high">
   <div class="portada-tarjeta">
     <h1>Mariscos para compartir la mesa</h1>
-    <p>Aguachiles, ceviches y botanas de camarón. Especialidades del mar, cortes, pizza y snacks. La carta 2026 completa, con sus ${totalPlatos} platillos y combos.</p>
+    <p>Botanas de camarón, aguachiles, cortes y alitas, con cerveza fría y 12 pantallas para el partido. La carta completa, con sus ${totalPlatos} platillos, combos y boxes.</p>
     <div class="acciones"><a class="btn rojo" href="#carta">Ver la carta</a><a class="btn borde" href="#reservar">Reservar mesa</a></div>
   </div>
+</section>
+
+<section class="en-chon" id="en-chon" aria-labelledby="en-chon-t">
+  <div class="banda-cab ancho">
+    <h2 id="en-chon-t">Así se sirve en ${esc(R.nombre)}</h2>
+    <p>Fotos de nuestras redes. Toca un platillo para ver su precio y lo que lleva.</p>
+    ${redesLinks ? `<div class="redes-links">${redesLinks}</div>` : ''}
+  </div>
+  <ul class="mosaico ancho">
+    ${REALES.map((id) => {
+      const p = PLATOS.find((x) => x.id === id);
+      return `<li><a class="real" href="#platillo-${id}" data-id="${id}">${img(id, p.nombre, 'real-img', '(min-width: 1000px) 24vw, 46vw')}<span class="real-txt"><span>${esc(p.nombre)}</span><b>${esc(etiquetaPrecio(p))}</b></span></a></li>`;
+    }).join('')}
+    ${propia('box-personal') ? `<li><a class="real real-box" href="#chon-box">${img('chon-box', 'CHON Box para llevar', 'real-img', '(min-width: 1000px) 24vw, 46vw')}<span class="real-txt"><span>CHON Box, para llevar</span><b>desde ${$(205)}</b></span></a></li>` : ''}
+  </ul>
 </section>
 
 <section class="flama-banda" id="flama" aria-labelledby="flama-t">
@@ -493,15 +566,15 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 </section>
 
 <section class="franja" id="sucursales" aria-labelledby="suc-t">
-  <div class="ancho"><h2 id="suc-t">Sucursales</h2></div>
+  <div class="ancho"><h2 id="suc-t">${suc.length > 1 ? 'Sucursales' : 'Visítanos'}</h2></div>
   <div class="franja-in ancho">
-    <div><p class="intro-suc">Dirección, horario y teléfono de cada sucursal. Los datos marcados están pendientes de confirmar con ${esc(R.nombre)}.</p></div>
+    <div><p class="intro-suc">Para comer ahí, al aire libre o para llevar.${suc.some((x) => !x.horarios?.length) ? ` El horario está pendiente de confirmar con ${esc(R.nombre)}.` : ''}</p></div>
     <div>${sucursalesHTML}</div>
   </div>
 </section>
 
 <section class="reservar" id="reservar" aria-labelledby="res-t">
-  <img class="reservar-foto" src="fotos/reservar-m.webp" srcset="fotos/reservar-m.webp 900w, fotos/reservar.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Aguachile con totopos y una cerveza en una mesa de madera" loading="lazy">
+  <img class="reservar-foto" src="fotos/reservar-m.webp" srcset="fotos/reservar-m.webp 900w, fotos/reservar.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Margarita frappé con limón y hierbabuena en CHON" loading="lazy">
   <div class="reservar-form">
     <h2 id="res-t">Reserva tu mesa</h2>
     <p class="lead">Llena la solicitud y ${esc(R.nombre)} te confirma la mesa. Hasta que te respondan, la mesa no queda apartada.</p>
@@ -526,15 +599,16 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
     <div class="pie-marca"><img src="marca/logo.webp" alt="" width="140" height="140"><span>${esc(R.nombre)}</span></div>
     <div class="pie-cols">
       <div><h3>La carta</h3>${navCats.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('<br>')}</div>
-      <div><h3>Contacto</h3>${R.contacto.telefono ? esc(R.contacto.telefono) : pendiente('Teléfono')}<br>${wa ? esc(wa) : pendiente('WhatsApp')}<br>${R.contacto.correo ? esc(R.contacto.correo) : pendiente('Correo')}</div>
+      <div><h3>Contacto</h3>${suc[0]?.direccion ? `${esc(suc[0].direccion)}<br>${esc(suc[0].ciudad ?? '')}<br>` : ''}${R.contacto.telefono ? `Tel. ${esc(R.contacto.telefono)}` : pendiente('Teléfono')}<br>${wa ? `<a href="${esc(enlaceWa(wa))}" target="_blank" rel="noopener">WhatsApp ${esc(telVisible(wa))}</a>` : pendiente('WhatsApp')}<br>${R.contacto.correo ? `<a href="mailto:${esc(R.contacto.correo)}">${esc(R.contacto.correo)}</a>` : pendiente('Correo')}</div>
       <div><h3>Redes</h3>${
-        Object.entries(R.redes).filter(([, v]) => v).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('<br>') || pendiente('Instagram, Facebook y TikTok')
+        Object.entries(R.redes).filter(([, v]) => v).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc({ instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' }[k] ?? k)}</a>`).join('<br>') || pendiente('Instagram, Facebook y TikTok')
       }</div>
     </div>
     <details>
       <summary>Créditos de fotografía</summary>
-      <p style="margin-top:10px">Fotografías de referencia de Wikimedia Commons, elegidas por platillo mientras ${esc(R.nombre)} reúne las suyas. Recortadas y ajustadas de color.</p>
+      <p style="margin-top:10px">Las fotos de la portada, de «Así se sirve en ${esc(R.nombre)}» de ${PLATOS.filter((p) => propia(p.id) && !ALIAS[p.id]).length} platillos y del CHON Box son de ${esc(R.nombre)}, tomadas de sus redes. Donde todavía no hay foto propia se usa una foto de referencia de Wikimedia Commons, elegida por platillo:</p>
       <ul class="creditos">${Object.entries(CREDITOS)
+        .filter(([, c]) => !c.propia)
         .map(([id, c]) => {
           const p = PLATOS.find((x) => x.id === id);
           const nom = p ? p.nombre : id === 'mesa' ? 'Portada' : id === 'reservar' ? 'Reservaciones' : id === 'redes' ? 'Portada' : id;
@@ -631,7 +705,7 @@ const fichas = (xs) => '<div class="fichas">' + xs.map((x) => '<span>' + esc(x) 
 function pintar(id) {
   const p = D.P[id]; if (!p) return;
   actual = id;
-  if (p.foto) { dimg.sizes = '(min-width: 760px) 55vw, 100vw'; dimg.srcset = 'fotos/' + id + '-m.webp 900w, fotos/' + id + '.webp 1600w'; dimg.src = 'fotos/' + id + '.webp'; dimg.alt = p.n; dimg.hidden = false; cred.textContent = 'Foto de referencia: ' + p.cr; }
+  if (p.foto) { dimg.sizes = '(min-width: 760px) 55vw, 100vw'; dimg.srcset = 'fotos/' + p.foto + '-m.webp 900w, fotos/' + p.foto + '.webp 1600w'; dimg.src = 'fotos/' + p.foto + '.webp'; dimg.alt = p.n; dimg.hidden = false; cred.textContent = p.cr; }
   else { dimg.hidden = true; cred.textContent = ''; }
   let h = '<p class="det-cat">' + esc(p.c) + (p.g ? ' · ' + esc(p.g) : '') + '</p>';
   h += '<h2 class="det-nom" id="det-nom">' + esc(p.n) + '</h2>';

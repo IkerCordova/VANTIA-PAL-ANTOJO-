@@ -9,7 +9,9 @@ import type { Sucursal } from './tipos';
  *   1. Llenar los campos en `null`.
  *   2. Cambiar `mostrarPendientes` a `false` (lo que siga vacío se oculta).
  *
- * Nada de esta lista se inventó: lo único que vino del restaurante es la carta 2026.
+ * Nada de esta lista se inventó. Fuentes: la carta 2026 (PDF), el pie de su carta de bebidas
+ * y su página de Facebook (facebook.com/chonbbq): dirección, teléfono, WhatsApp, correo,
+ * Instagram, servicios y "mariscos desde la 1:30 p. m.". El horario completo sigue pendiente.
  */
 export const RESTAURANTE = {
   nombre: 'CHON',
@@ -29,20 +31,21 @@ export const RESTAURANTE = {
 
   contacto: {
     /** Teléfono visible, formato libre: "311 000 0000". */
-    telefono: null as string | null,
+    telefono: '311 181 4797' as string | null,
     /** Solo dígitos con lada de país: "5213110000000". Activa pedidos y reservaciones por WhatsApp. */
-    whatsapp: null as string | null,
-    correo: null as string | null,
+    whatsapp: '523112031030' as string | null,
+    correo: 'choncomedorbar@gmail.com' as string | null,
   },
 
   redes: {
-    instagram: null as string | null,
-    facebook: null as string | null,
+    instagram: 'https://www.instagram.com/choncomedorbar/' as string | null,
+    facebook: 'https://www.facebook.com/chonbbq' as string | null,
     tiktok: null as string | null,
   },
 
   /** ¿Toman pedidos por WhatsApp? null = por confirmar (el botón no aparece). */
-  pedidosPorWhatsApp: null as boolean | null,
+  // Su publicación del CHON Box pide hacer el pedido por teléfono o WhatsApp.
+  pedidosPorWhatsApp: true as boolean | null,
 
   reservaciones: {
     /** null = por confirmar. Si el restaurante no reserva, poner false y la sección se convierte en "Visítanos". */
@@ -61,15 +64,15 @@ export const RESTAURANTE = {
     {
       id: 'sucursal-1',
       nombre: null,
-      direccion: null,
-      ciudad: null,
+      direccion: 'Av. Jacarandas 191, Col. Versalles Sur',
+      ciudad: 'Tepic, Nayarit, 63138',
       mapsUrl: null,
       coordenadas: null,
       horarios: null,
-      telefono: null,
-      whatsapp: null,
+      telefono: '311 181 4797',
+      whatsapp: '523112031030',
       foto: null,
-      notas: null,
+      notas: 'Ambiente relajado, 12 pantallas con eventos deportivos, mesas al aire libre y servicio para llevar. Mariscos desde la 1:30 p. m.',
       aceptaReservaciones: null,
     },
   ] satisfies Sucursal[] as Sucursal[],

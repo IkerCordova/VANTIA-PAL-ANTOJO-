@@ -599,6 +599,58 @@ export const CATEGORIAS: Categoria[] = [
       },
     ],
   },
+  {
+    // Fuente: su publicación de Facebook del 7 de octubre de 2026 («¡Un CHON Box para cada plan!»).
+    id: 'chon-box',
+    nombre: 'CHON Box',
+    tono: 'antojo',
+    bajada: 'Solo para llevar. Haz tu pedido y pasa por él.',
+    platillos: [
+      {
+        id: 'box-personal',
+        nombre: 'Box Personal',
+        presentacion: '1 persona',
+        precio: 205,
+        incluye: ['1 hamburguesa o 1 burrito de pierna', '200 g de papas a la francesa', '8 alitas o ½ orden de boneless'],
+      },
+      {
+        id: 'box-pareja',
+        nombre: 'Box Pareja',
+        presentacion: '2 personas',
+        precio: 305,
+        incluye: ['2 hamburguesas clásicas o 2 burritos de pierna', '300 g de papas a la francesa', '8 alitas o 1 orden de boneless'],
+      },
+      {
+        id: 'box-mix',
+        nombre: 'Box Mix',
+        presentacion: '3 a 4 personas',
+        precio: 525,
+        incluye: [
+          '1 hamburguesa',
+          '1 burrito de pierna',
+          '1 orden de boneless',
+          '8 alitas',
+          '400 g de papas a la francesa',
+          '10 aros de cebolla',
+          '5 dedos de queso',
+        ],
+      },
+      {
+        id: 'box-amigos',
+        nombre: 'Box Amigos',
+        presentacion: '6 a 8 personas',
+        precio: 659,
+        incluye: [
+          '4 hamburguesas o 4 burritos de pierna, o mixto',
+          '500 g de papas a la francesa',
+          '½ kg de alitas a 2 salsas',
+          '½ kg de boneless a 2 salsas',
+          '10 aros de cebolla',
+          '5 dedos de queso',
+        ],
+      },
+    ],
+  },
 ];
 
 /** Salsas impresas junto a la sección de Snacks. */
