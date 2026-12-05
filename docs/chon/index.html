@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8261f">
+<link rel="icon" href="marca/icono-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="CHON">
+<link rel="canonical" href="https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/">
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/">
+<meta property="og:title" content="CHON · Mariscos, botanas y bar en Tepic">
+<meta property="og:description" content="Botanas de camarón, aguachiles, cortes, alitas y cerveza fría en Av. Jacarandas, Tepic. La carta completa de CHON, con foto y precio.">
+<meta property="og:image" content="https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/miniatura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>CHON · Mariscos, botanas y bar en Tepic</title>
+<meta name="description" content="Botanas de camarón, aguachiles, cortes, alitas y cerveza fría en Av. Jacarandas, Tepic. La carta completa de CHON, con foto y precio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+/* VOICE  occasion: the website of a coastal marisquería, confident, warm, plain-spoken
+   IDEA   CHON's own printed carta: paper ground, heavy expanded heads with a red rule, condensed dish names, amber combo boxes
+   PICTURE real photography: the aguachile full-bleed on the first screen, and a photo for every dish
+   COLOUR paper #EFEBE3 ground, ink #17110D, chili red #C8261F leading, amber #F6A81C for combos
+   TYPE   Archivo variable only: expanded black for heads and the wordmark, condensed for dish names, normal for text
+   LAYOUT laptop: photo across the screen with the title card in its lower left; phone: photo on top, title card below */
+:root{color-scheme:light;--papel:#efebe3;--papel2:#e5dfd3;--tinta:#17110d;--tinta2:#5d5249;--rojo:#c8261f;--rojo2:#a01b15;--ambar:#f6a81c;--linea:rgba(23,17,13,.15);--g:max(5vw,16px,env(safe-area-inset-left,0px));--gd:max(5vw,16px,env(safe-area-inset-right,0px));--cab:64px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--cab) + 64px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.ancho{padding-left:var(--g);padding-right:var(--gd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px/1 Archivo,sans-serif;font-stretch:100%;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn.rojo{background:var(--rojo);color:#fff}.btn.rojo:hover{background:var(--rojo2)}
+.btn.tinta{background:var(--tinta);color:var(--papel)}.btn.tinta:hover{background:#000}
+.btn.borde{border-color:currentColor;background:transparent}.btn.borde:hover{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:3px}
+.flama{width:.62em;height:.62em;fill:var(--rojo);display:inline-block;vertical-align:.08em;margin-left:.3em}
+.pend{color:var(--tinta2);font-style:italic}
+
+/* Entrada: CHON y su logo sobre papel; el papel se levanta y deja la portada */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--papel);clip-path:inset(0 0 0 0);cursor:pointer}
+.intro-in{display:grid;justify-items:center;gap:6px}
+.intro-logo{width:min(40vw,210px);height:auto;animation:enciende 1.1s cubic-bezier(.2,.8,.2,1) both}
+.intro-marca{display:flex;font:900 clamp(72px,17vw,190px)/.86 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--tinta);overflow:hidden;padding-bottom:.04em}
+.intro-marca span{display:inline-block;animation:letra .9s cubic-bezier(.2,.8,.2,1) both}
+.intro-sub{font-weight:600;font-size:16px;color:var(--tinta2);animation:sube .9s .55s cubic-bezier(.2,.8,.2,1) both}
+.intro-saltar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--tinta2);opacity:0;animation:aparece .6s 1.2s both}
+@keyframes enciende{0%{opacity:0;transform:scale(.6) rotate(-14deg);filter:brightness(1.8) saturate(.4)}55%{opacity:1;transform:scale(1.06) rotate(3deg);filter:brightness(1.25)}100%{transform:none;filter:none}}
+@keyframes letra{from{transform:translateY(105%)}to{transform:none}}
+@keyframes aparece{to{opacity:1}}
+@keyframes baja{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes asienta{from{transform:scale(1.08)}to{transform:none}}
+body.entra .cab{animation:baja .8s .15s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-foto{animation:asienta 1.6s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta{animation:sube 1s .3s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta h1{animation:sube .9s .45s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta p{animation:sube .9s .58s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-tarjeta .acciones{animation:sube .9s .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* Cabecera */
+.cab{position:sticky;top:0;z-index:40;background:var(--papel);border-bottom:1px solid var(--linea)}
+.cab-in{height:var(--cab);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:40px;height:40px}
+.marca span{font:900 26px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.01em}
+.cab nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.cab nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.cab nav a:hover{border-color:var(--rojo)}
+.cab .btn{min-height:40px;padding:0 18px}
+
+/* Portada */
+.portada{position:relative;display:grid;overflow:hidden}
+.portada-foto{width:100%;height:min(86svh,820px);object-fit:cover;object-position:50% 42%}
+.portada-tarjeta{position:absolute;left:var(--g);bottom:clamp(24px,4vw,48px);width:min(620px,calc(100% - 32px));background:var(--papel);padding:clamp(24px,3vw,40px);border-top:6px solid var(--rojo)}
+.portada h1{font:850 clamp(40px,5vw,68px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.025em}
+.portada p{margin-top:16px;color:var(--tinta2);max-width:46ch}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.portada-credito{position:absolute;right:var(--gd);bottom:10px;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* Banda: con flama */
+.flama-banda{background:var(--rojo);color:#fff;padding-block:clamp(48px,7vw,96px)}
+.en-chon{background:var(--tinta);color:var(--papel);padding-block:clamp(48px,7vw,96px)}
+.en-chon .banda-cab p{color:#cfc6ba}
+.redes-links{display:flex;gap:10px}
+.redes-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--papel);border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.redes-links a:hover{background:var(--papel);color:var(--tinta)}
+.mosaico{list-style:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.real{display:block;text-decoration:none}
+.real-img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s,filter .6s}
+.real:hover .real-img{transform:scale(1.03);filter:brightness(1.06)}
+.real{overflow:hidden}
+.real-txt{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font:700 19px/1.15 Archivo,sans-serif;font-stretch:80%}
+.real-txt b{white-space:nowrap;font-stretch:87%;font-variant-numeric:tabular-nums}
+.box-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;margin-top:22px;align-items:start}
+.box-foto{position:sticky;top:calc(var(--cab) + 76px)}
+.box-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%}
+.combos.boxes{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.real-box .real-img{object-position:50% 12%}
+.boxes .combo{background:#fff;border:2px solid var(--rojo)}
+.box-pers{font-weight:700;font-size:14px;color:var(--rojo2);margin-top:4px}
+.suc-ancho{grid-column:1/-1}
+.banda-cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
+.banda-cab h2{font:900 clamp(34px,5vw,64px)/.95 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em}
+.banda-cab p{max-width:40ch;color:#ffe3df}
+.flechas{display:flex;gap:8px}
+.flechas button{width:48px;height:48px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.flechas button:hover{background:#fff;color:var(--rojo)}
+.carrusel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-left:var(--g);padding-right:var(--gd);scroll-padding-left:var(--g);scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.destacado{flex:0 0 clamp(250px,26vw,340px);scroll-snap-align:start;background:var(--papel);color:var(--tinta);text-decoration:none;display:flex;flex-direction:column}
+.destacado img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+.destacado-foto{overflow:hidden}
+.destacado:hover img{transform:scale(1.04)}
+.destacado-txt{display:flex;justify-content:space-between;gap:12px;padding:14px 16px 16px}
+.destacado-nom{font:700 21px/1.1 Archivo,sans-serif;font-stretch:78%}
+.destacado-cat{display:block;font-size:13px;color:var(--tinta2);margin-top:4px}
+.destacado-precio{font:700 20px/1.1 Archivo,sans-serif;font-stretch:87%;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Carta */
+.carta{padding-block:clamp(56px,8vw,112px) 0}
+.carta-cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:28px}
+.carta-cab h2{font:900 clamp(48px,8vw,104px)/.9 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.carta-cab p{max-width:44ch;color:var(--tinta2)}
+.barra{position:sticky;top:var(--cab);z-index:30;background:var(--papel);border-block:1px solid var(--linea);display:flex;align-items:center;gap:14px;padding-block:10px}
+.buscar{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1.5px solid var(--tinta);border-radius:999px;padding:0 14px;height:42px;width:min(280px,42vw)}
+.buscar svg{width:16px;height:16px;flex:none}
+.buscar input{border:0;background:transparent;font:500 16px Archivo,sans-serif;width:100%;outline:none;color:var(--tinta)}
+.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 13px;border-radius:999px;color:var(--tinta2);white-space:nowrap}
+.cats a:hover{color:var(--tinta)}
+.cats a.activa{background:var(--tinta);color:var(--papel)}
+.resultado{padding-block:18px 0;font-weight:600;color:var(--tinta2)}
+.cat{padding-block:clamp(44px,6vw,80px) 0}
+.cat-tit{font:900 clamp(30px,4.2vw,52px)/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em;padding-bottom:14px;border-bottom:5px solid var(--rojo);display:inline-block}
+.cat-nota{margin-top:14px;color:var(--tinta2);max-width:60ch}
+.grupo{font:800 18px/1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;color:var(--rojo);margin:30px 0 4px}
+.platos{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.plato{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:18px;align-items:start;padding:18px 0;border-bottom:1px solid var(--linea);text-decoration:none}
+.plato-foto{width:112px;height:112px;object-fit:cover;background:var(--papel2)}
+.sin-foto{display:block;width:112px;height:112px;background:var(--papel2)}
+.plato-nom{display:block;font:700 23px/1.1 Archivo,sans-serif;font-stretch:76%;letter-spacing:-.005em}
+.plato:hover .plato-nom{color:var(--rojo)}
+.plato-etq{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--rojo)}
+.plato-desc{display:block;margin-top:6px;font-size:15.5px;line-height:1.45;color:var(--tinta2)}
+.plato-meta{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--tinta)}
+.plato-precio{font:700 22px/1.1 Archivo,sans-serif;font-stretch:87%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.plato-precio small{display:block;font-size:12px;font-weight:600;color:var(--tinta2);font-stretch:100%}
+.charola{margin-top:28px}
+.charola-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:28px;align-items:center;border:5px solid var(--rojo);padding:18px;text-decoration:none;background:#f6f3ec}
+.charola-foto{width:100%;aspect-ratio:4/3;object-fit:cover}
+.charola-nom{display:block;font:900 clamp(30px,3.4vw,44px)/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
+.charola-lista{display:grid;gap:4px;margin-top:14px;font-size:16px}
+.charola-nota{display:block;margin-top:12px;font-size:14px;color:var(--tinta2)}
+.charola-precio{font:800 40px/1 Archivo,sans-serif;font-stretch:87%;padding-right:12px}
+.combos{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.combo{display:flex;flex-direction:column;height:100%;background:var(--ambar);text-decoration:none;padding:14px 14px 18px}
+.combo-foto{width:100%;aspect-ratio:3/2;object-fit:cover}
+.combo-nom{font:900 34px/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;color:var(--rojo2);margin-top:16px}
+.combo-lista{display:grid;align-content:start;gap:3px;margin-top:10px;font-size:15.5px;flex:1}
+.combo-precio{align-self:flex-start;margin-top:16px;background:var(--tinta);color:#fff;font:800 24px/1 Archivo,sans-serif;font-stretch:87%;padding:10px 16px;border-radius:10px}
+.salsas{margin-top:28px;border-top:5px solid var(--rojo);padding-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:baseline}
+.salsas-tit{font:900 22px/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;color:var(--rojo)}
+.salsas-lista{display:flex;flex-wrap:wrap;gap:8px 22px;font:700 19px/1.2 Archivo,sans-serif;font-stretch:80%}
+.extras{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+.extras-wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.extra{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.extra b{font-weight:600}.extra small{color:var(--tinta2);font-size:14px;margin-left:8px}
+.extra span:last-child{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pie-carta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:40px;font-size:14px;color:var(--tinta2)}
+.vacio{padding-block:40px;font-size:19px}
+.item[hidden],.cat[hidden]{display:none!important}
+
+/* Sucursales y reservación */
+.franja{background:var(--tinta);color:var(--papel);padding-block:clamp(56px,8vw,104px)}
+.franja h2{font:900 clamp(40px,6.4vw,92px)/.92 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:clamp(24px,3vw,40px)}
+.reservar h2{font:900 clamp(36px,4.2vw,60px)/.95 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.franja-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
+.franja p.intro-suc{color:#cfc6ba;max-width:34ch}
+.suc{border-top:5px solid var(--rojo);padding-top:18px}
+.suc-nom{font:800 32px/1 Archivo,sans-serif;font-stretch:112%}
+.suc-datos{margin:18px 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.suc-datos dt{font-size:14px;font-weight:700;color:#cfc6ba}
+.suc-datos dd{margin:4px 0 0;font-size:17px}
+.franja .pend{color:#a99f93}
+.franja .btn.borde{color:var(--papel)}
+.reservar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px}
+.reservar-foto{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.reservar-form{padding:clamp(32px,5vw,72px) var(--gd) clamp(32px,5vw,72px) clamp(24px,4vw,64px)}
+.reservar-form p.lead{margin-top:14px;color:var(--tinta2);max-width:44ch}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.campo{display:grid;gap:6px}
+.campo.ancho2{grid-column:1/-1}
+.campo label{font-size:14px;font-weight:700}
+.campo input,.campo select,.campo textarea{font:500 16px Archivo,sans-serif;color:var(--tinta);background:#f8f5ef;border:1.5px solid rgba(23,17,13,.35);border-radius:10px;padding:12px 14px;width:100%}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--rojo);outline:none}
+.campo .err{font-size:13.5px;color:var(--rojo2);font-weight:600;min-height:1em}
+.personas{display:flex;align-items:center;gap:10px}
+.personas button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tinta);background:transparent;font-size:20px;cursor:pointer}
+.personas output{font-weight:800;font-size:20px;min-width:3.5ch;text-align:center}
+.enviar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+.enviar small{color:var(--tinta2);font-size:14px;max-width:34ch}
+.estado{margin-top:24px;border-left:5px solid var(--rojo);padding:6px 0 6px 18px}
+.estado pre{white-space:pre-wrap;font:500 14.5px/1.5 Archivo,sans-serif;background:#f8f5ef;border:1px solid var(--linea);padding:14px;margin:12px 0 0;overflow-x:auto}
+
+/* Pie */
+.pie{background:var(--rojo);color:#fff;padding-block:clamp(48px,7vw,88px) 28px}
+.pie-marca{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+.pie-marca img{width:clamp(72px,10vw,140px);height:auto}
+.pie-marca span{font:900 clamp(80px,17vw,230px)/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.pie-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.35);font-size:15.5px}
+.pie-cols h3{font-size:14px;font-weight:800;margin-bottom:10px;color:#ffd9d4}
+.pie-cols a{text-decoration:none}.pie-cols a:hover{text-decoration:underline}
+.pie .pend{color:#ffd9d4}
+.pie details{margin-top:28px;font-size:14px;color:#ffe3df}
+.pie summary{cursor:pointer;font-weight:700;color:#fff}
+.creditos{columns:3 260px;column-gap:28px;margin-top:12px;padding:0;list-style:none}
+.creditos li{break-inside:avoid;margin-bottom:6px}
+.creditos a{color:#fff}
+.pie-final{margin-top:28px;font-size:13.5px;color:#ffd9d4;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+/* Detalle de platillo */
+dialog.det{padding:0;border:0;width:min(1100px,calc(100% - 32px));max-height:calc(100svh - 32px);background:var(--papel);color:var(--tinta);overflow:hidden}
+dialog.det::backdrop{background:rgba(23,17,13,.7)}
+.det-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-height:calc(100svh - 32px)}
+.det-foto{position:relative;background:var(--papel2);min-height:300px}
+.det-foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.det-cred{position:absolute;left:12px;bottom:10px;right:12px;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.det-txt{overflow-y:auto;padding:28px clamp(22px,3vw,40px) 24px}
+.det-cat{font-weight:700;font-size:14px;color:var(--rojo)}
+.det-nom{font:800 clamp(32px,3.6vw,48px)/1 Archivo,sans-serif;font-stretch:88%;margin-top:8px;letter-spacing:-.01em}
+.det-precio{font:800 34px/1 Archivo,sans-serif;font-stretch:87%;margin-top:16px;font-variant-numeric:tabular-nums}
+.det-precio small{font-size:15px;font-weight:600;color:var(--tinta2);margin-left:10px;font-stretch:100%}
+.det-desc{margin-top:14px;font-size:17px;color:var(--tinta2)}
+.det-blq{margin-top:20px;border-top:1px solid var(--linea);padding-top:14px}
+.det-blq h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.fichas{display:flex;flex-wrap:wrap;gap:6px}
+.fichas span{border:1.5px solid var(--linea);border-radius:999px;padding:5px 12px;font-size:14.5px;font-weight:500}
+.ops{display:grid}
+.ops div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.ops div:last-child{border:0}
+.ops b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.det-nota{margin-top:16px;font-size:15px;border-left:4px solid var(--rojo);padding-left:12px}
+.det-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.det-gr{margin-top:14px;font-size:13px;color:var(--tinta2)}
+.det-nav{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--linea);margin-top:22px;padding-top:14px}
+.det-nav button,.det-cerrar{font:700 14.5px Archivo,sans-serif;background:transparent;border:0;cursor:pointer;color:var(--tinta);padding:6px 0}
+.det-nav button:hover{color:var(--rojo)}
+.det-cerrar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--papel);border:1.5px solid var(--tinta);font-size:20px;z-index:2}
+
+@media (max-width:1000px){.box-wrap{grid-template-columns:minmax(0,1fr)}.box-foto{position:static}.platos{grid-template-columns:minmax(0,1fr)}.extras-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cab nav{display:none}}
+@media (max-width:760px){
+  :root{--cab:58px}
+  .portada-foto{height:56svh;object-position:35% 22%}
+  .portada-tarjeta{position:relative;left:auto;bottom:auto;width:auto;margin:-40px 16px 0}
+  .portada-credito{bottom:auto;top:calc(56svh - 26px)}
+  .plato{grid-template-columns:84px minmax(0,1fr) auto;gap:14px}
+  .plato-foto,.sin-foto{width:84px;height:84px}
+  .plato-nom{font-size:21px}
+  .charola-in{grid-template-columns:minmax(0,1fr)}
+  .charola-precio{padding:0}
+  .combos,.combos.boxes{grid-template-columns:minmax(0,1fr)}
+  .mosaico{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .real-txt{font-size:16px;flex-direction:column;gap:2px}
+  .salsas{grid-template-columns:minmax(0,1fr);gap:8px}
+  .extras-wrap{grid-template-columns:minmax(0,1fr)}
+  .franja-in,.reservar{grid-template-columns:minmax(0,1fr)}
+  .det-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 32px)}
+  .reservar-foto{height:280px}
+  .reservar-form{padding:32px var(--gd) 48px var(--g)}
+  .campos{grid-template-columns:minmax(0,1fr)}
+  .suc-datos{grid-template-columns:minmax(0,1fr)}
+  .pie-cols{grid-template-columns:minmax(0,1fr)}
+  .det-foto{min-height:0;height:32svh}
+  .buscar{width:44px;padding:0 13px}.buscar.abierta{width:min(240px,60vw)}
+  .marca img{width:34px;height:34px}.marca span{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <img class="intro-logo" src="marca/logo.webp" alt="" width="210" height="210">
+    <div class="intro-marca"><span style="animation-delay:0.25s">C</span><span style="animation-delay:0.32s">H</span><span style="animation-delay:0.39s">O</span><span style="animation-delay:0.46s">N</span></div>
+    <div class="intro-sub">Mariscos y botanas de camarón</div>
+  </div>
+  <p class="intro-saltar">Toca para entrar</p>
+</div>
+
+<header class="cab">
+  <div class="cab-in ancho">
+    <a class="marca" href="#inicio" aria-label="CHON, inicio"><img src="marca/logo.webp" alt="" width="40" height="40"><span>CHON</span></a>
+    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#flama">Con flama</a><a href="#sucursales">Ubicación</a><a href="#reservar">Reservaciones</a></nav>
+    <a class="btn rojo" href="#reservar">Reservar</a>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <img class="portada-foto" id="portada-foto" src="fotos/redes.webp" srcset="fotos/redes-m.webp 900w, fotos/redes.webp 1600w" sizes="100vw" alt="Mesa de CHON con camarones, tostada, fajitas, tacos y cervezas" fetchpriority="high">
+  <div class="portada-tarjeta">
+    <h1>Mariscos para compartir la mesa</h1>
+    <p>Botanas de camarón, aguachiles, cortes y alitas, con cerveza fría y 12 pantallas para el partido. La carta completa, con sus 62 platillos, combos y boxes.</p>
+    <div class="acciones"><a class="btn rojo" href="#carta">Ver la carta</a><a class="btn borde" href="#reservar">Reservar mesa</a></div>
+  </div>
+</section>
+
+<section class="en-chon" id="en-chon" aria-labelledby="en-chon-t">
+  <div class="banda-cab ancho">
+    <h2 id="en-chon-t">Así se sirve en CHON</h2>
+    <p>Fotos de nuestras redes. Toca un platillo para ver su precio y lo que lleva.</p>
+    <div class="redes-links"><a href="https://www.instagram.com/choncomedorbar/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/chonbbq" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <ul class="mosaico ancho">
+    <li><a class="real" href="#platillo-cucaracha" data-id="cucaracha"><img class="real-img" src="fotos/cucaracha-m.webp" srcset="fotos/cucaracha-s.webp 420w, fotos/cucaracha-m.webp 900w, fotos/cucaracha.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="Cucaracha" loading="lazy" decoding="async"><span class="real-txt"><span>Cucaracha</span><b>$235</b></span></a></li><li><a class="real" href="#platillo-fajitas-mixtas" data-id="fajitas-mixtas"><img class="real-img" src="fotos/fajitas-mixtas-m.webp" srcset="fotos/fajitas-mixtas-s.webp 420w, fotos/fajitas-mixtas-m.webp 900w, fotos/fajitas-mixtas.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="Fajitas mixtas" loading="lazy" decoding="async"><span class="real-txt"><span>Fajitas mixtas</span><b>$185</b></span></a></li><li><a class="real" href="#platillo-tostada-de-nada" data-id="tostada-de-nada"><img class="real-img" src="fotos/tostada-de-nada-m.webp" srcset="fotos/tostada-de-nada-s.webp 420w, fotos/tostada-de-nada-m.webp 900w, fotos/tostada-de-nada.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="Tostada de Nada" loading="lazy" decoding="async"><span class="real-txt"><span>Tostada de Nada</span><b>$195</b></span></a></li><li><a class="real" href="#platillo-costillar-bbq" data-id="costillar-bbq"><img class="real-img" src="fotos/costillar-bbq-m.webp" srcset="fotos/costillar-bbq-s.webp 420w, fotos/costillar-bbq-m.webp 900w, fotos/costillar-bbq.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="Costillar BBQ" loading="lazy" decoding="async"><span class="real-txt"><span>Costillar BBQ</span><b>$199</b></span></a></li><li><a class="real" href="#platillo-alitas" data-id="alitas"><img class="real-img" src="fotos/alitas-m.webp" srcset="fotos/alitas-s.webp 420w, fotos/alitas-m.webp 900w, fotos/alitas.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="Alitas" loading="lazy" decoding="async"><span class="real-txt"><span>Alitas</span><b>desde $135</b></span></a></li><li><a class="real" href="#platillo-cajun" data-id="cajun"><img class="real-img" src="fotos/cajun-m.webp" srcset="fotos/cajun-s.webp 420w, fotos/cajun-m.webp 900w, fotos/cajun.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="Cajún" loading="lazy" decoding="async"><span class="real-txt"><span>Cajún</span><b>$265</b></span></a></li><li><a class="real" href="#platillo-boneless" data-id="boneless"><img class="real-img" src="fotos/boneless-m.webp" srcset="fotos/boneless-s.webp 420w, fotos/boneless-m.webp 900w, fotos/boneless.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="Boneless" loading="lazy" decoding="async"><span class="real-txt"><span>Boneless</span><b>desde $159</b></span></a></li>
+    <li><a class="real real-box" href="#chon-box"><img class="real-img" src="fotos/chon-box-m.webp" srcset="fotos/chon-box-s.webp 420w, fotos/chon-box-m.webp 900w, fotos/chon-box.webp 1600w" sizes="(min-width: 1000px) 24vw, 46vw" alt="CHON Box para llevar" loading="lazy" decoding="async"><span class="real-txt"><span>CHON Box, para llevar</span><b>desde $205</b></span></a></li>
+  </ul>
+</section>
+
+<section class="flama-banda" id="flama" aria-labelledby="flama-t">
+  <div class="banda-cab ancho">
+    <div><h2 id="flama-t">Los que llevan flama</h2></div>
+    <p>En la carta impresa, la flama marca estos 10 platillos.</p>
+    <div class="flechas"><button type="button" id="flama-ant" aria-label="Anterior">←</button><button type="button" id="flama-sig" aria-label="Siguiente">→</button></div>
+  </div>
+  <div class="carrusel" id="carrusel" tabindex="0" aria-label="Platillos con flama">
+    <a class="destacado" href="#platillo-chicharron-de-rib-eye" data-id="chicharron-de-rib-eye">
+      <span class="destacado-foto"><img class="" src="fotos/chicharron-de-rib-eye-m.webp" srcset="fotos/chicharron-de-rib-eye-s.webp 420w, fotos/chicharron-de-rib-eye-m.webp 900w, fotos/chicharron-de-rib-eye.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Chicharrón de rib eye" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Chicharrón de rib eye</span><span class="destacado-cat">Para empezar</span></span><span class="destacado-precio">$169</span></span>
+    </a><a class="destacado" href="#platillo-camaron-champinon-pulpo-al-ajillo" data-id="camaron-champinon-pulpo-al-ajillo">
+      <span class="destacado-foto"><img class="" src="fotos/camaron-champinon-pulpo-al-ajillo-m.webp" srcset="fotos/camaron-champinon-pulpo-al-ajillo-s.webp 420w, fotos/camaron-champinon-pulpo-al-ajillo-m.webp 900w, fotos/camaron-champinon-pulpo-al-ajillo.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Camarón, champiñón y pulpo al ajillo" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Camarón, champiñón y pulpo al ajillo</span><span class="destacado-cat">Para empezar</span></span><span class="destacado-precio">$195</span></span>
+    </a><a class="destacado" href="#platillo-ceviche-chon" data-id="ceviche-chon">
+      <span class="destacado-foto"><img class="" src="fotos/ceviche-chon-m.webp" srcset="fotos/ceviche-chon-s.webp 420w, fotos/ceviche-chon-m.webp 900w, fotos/ceviche-chon.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Ceviche CHON" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Ceviche CHON</span><span class="destacado-cat">Ceviches y tostadas</span></span><span class="destacado-precio">$229</span></span>
+    </a><a class="destacado" href="#platillo-tostada-de-nada" data-id="tostada-de-nada">
+      <span class="destacado-foto"><img class="" src="fotos/tostada-de-nada-m.webp" srcset="fotos/tostada-de-nada-s.webp 420w, fotos/tostada-de-nada-m.webp 900w, fotos/tostada-de-nada.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Tostada de Nada" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Tostada de Nada</span><span class="destacado-cat">Ceviches y tostadas</span></span><span class="destacado-precio">$195</span></span>
+    </a><a class="destacado" href="#platillo-acaponeta" data-id="acaponeta">
+      <span class="destacado-foto"><img class="" src="fotos/acaponeta-m.webp" srcset="fotos/acaponeta-s.webp 420w, fotos/acaponeta-m.webp 900w, fotos/acaponeta.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Acaponeta" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Acaponeta</span><span class="destacado-cat">Botana de camarón</span></span><span class="destacado-precio">$235</span></span>
+    </a><a class="destacado" href="#platillo-giny" data-id="giny">
+      <span class="destacado-foto"><img class="" src="fotos/giny-m.webp" srcset="fotos/giny-s.webp 420w, fotos/giny-m.webp 900w, fotos/giny.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Giny" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Giny</span><span class="destacado-cat">Botana de camarón</span></span><span class="destacado-precio">$265</span></span>
+    </a><a class="destacado" href="#platillo-al-ajillo" data-id="al-ajillo">
+      <span class="destacado-foto"><img class="" src="fotos/al-ajillo-m.webp" srcset="fotos/al-ajillo-s.webp 420w, fotos/al-ajillo-m.webp 900w, fotos/al-ajillo.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Al ajillo" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Al ajillo</span><span class="destacado-cat">Botana de camarón</span></span><span class="destacado-precio">$235</span></span>
+    </a><a class="destacado" href="#platillo-pizza-al-ajillo" data-id="pizza-al-ajillo">
+      <span class="destacado-foto"><img class="" src="fotos/pizza-al-ajillo-m.webp" srcset="fotos/pizza-al-ajillo-s.webp 420w, fotos/pizza-al-ajillo-m.webp 900w, fotos/pizza-al-ajillo.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Al ajillo" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Al ajillo</span><span class="destacado-cat">Pizza</span></span><span class="destacado-precio">$249</span></span>
+    </a><a class="destacado" href="#platillo-pizza-mexa" data-id="pizza-mexa">
+      <span class="destacado-foto"><img class="" src="fotos/pizza-mexa-m.webp" srcset="fotos/pizza-mexa-s.webp 420w, fotos/pizza-mexa-m.webp 900w, fotos/pizza-mexa.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Mexa" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Mexa</span><span class="destacado-cat">Pizza</span></span><span class="destacado-precio">$239</span></span>
+    </a><a class="destacado" href="#platillo-pizza-boneless" data-id="pizza-boneless">
+      <span class="destacado-foto"><img class="" src="fotos/pizza-boneless-m.webp" srcset="fotos/pizza-boneless-s.webp 420w, fotos/pizza-boneless-m.webp 900w, fotos/pizza-boneless.webp 1600w" sizes="(min-width: 900px) 340px, 70vw" alt="Boneless" loading="lazy" decoding="async"></span>
+      <span class="destacado-txt"><span><span class="destacado-nom">Boneless</span><span class="destacado-cat">Pizza</span></span><span class="destacado-precio">$239</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="carta" id="carta" aria-labelledby="carta-t">
+  <div class="carta-cab ancho">
+    <h2 id="carta-t">La carta</h2>
+    <p>Precios en pesos mexicanos. Toca un platillo para ver la foto en grande, sus ingredientes y sus opciones.</p>
+  </div>
+  <div class="barra ancho">
+    <label class="buscar" id="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar en la carta</span><input id="q" type="search" placeholder="Buscar: camarón, pulpo…" autocomplete="off"></label>
+    <nav class="cats" id="cats" aria-label="Secciones de la carta"><a href="#entradas" data-ir="entradas">Entradas</a><a href="#para-empezar" data-ir="para-empezar">Para empezar</a><a href="#ceviches-y-tostadas" data-ir="ceviches-y-tostadas">Ceviches y tostadas</a><a href="#aguachiles" data-ir="aguachiles">Aguachiles</a><a href="#botana-de-camaron" data-ir="botana-de-camaron">Botana de camarón</a><a href="#especialidades-del-mar" data-ir="especialidades-del-mar">Especialidades del mar</a><a href="#pizza" data-ir="pizza">Pizza</a><a href="#de-carne" data-ir="de-carne">De carne</a><a href="#pasta" data-ir="pasta">Pasta</a><a href="#hamburguesas" data-ir="hamburguesas">Hamburguesas</a><a href="#snacks" data-ir="snacks">Snacks</a><a href="#combos" data-ir="combos">Combos</a><a href="#chon-box" data-ir="chon-box">CHON Box</a><a href="#extras" data-ir="extras">Extras</a></nav>
+  </div>
+  <div class="ancho">
+    <p class="resultado" id="resultado" hidden></p>
+    <section class="cat" id="entradas" data-cat="entradas">
+  <h3 class="cat-tit">Entradas</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Queso fundido Entradas">
+  <a class="plato" href="#platillo-queso-fundido" data-id="queso-fundido">
+    <img class="plato-foto" src="fotos/queso-fundido-m.webp" srcset="fotos/queso-fundido-s.webp 420w, fotos/queso-fundido-m.webp 900w, fotos/queso-fundido.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Queso fundido" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Queso fundido</span>
+      
+      
+      
+    </span>
+    <span class="plato-precio">$129</span>
+  </a>
+</li><li class="item" data-buscar="Guacamole Entradas">
+  <a class="plato" href="#platillo-guacamole" data-id="guacamole">
+    <img class="plato-foto" src="fotos/guacamole-m.webp" srcset="fotos/guacamole-s.webp 420w, fotos/guacamole-m.webp 900w, fotos/guacamole.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Guacamole" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Guacamole</span>
+      
+      
+      
+    </span>
+    <span class="plato-precio">$65</span>
+  </a>
+</li><li class="item" data-buscar="Jugo Mendigo Entradas">
+  <a class="plato" href="#platillo-jugo-mendigo" data-id="jugo-mendigo">
+    <img class="plato-foto" src="fotos/jugo-mendigo-m.webp" srcset="fotos/jugo-mendigo-s.webp 420w, fotos/jugo-mendigo-m.webp 900w, fotos/jugo-mendigo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Jugo Mendigo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Jugo Mendigo</span>
+      
+      
+      
+    </span>
+    <span class="plato-precio">$35</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="para-empezar" data-cat="para-empezar">
+  <h3 class="cat-tit">Para empezar</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Chicharrón de rib eye Chicharrón de rib eye sobre una cama de guacamole y pepinos frescos. Se acompaña con tortillas. Para empezar Rib eye Guacamole Pepino fresco Tortillas">
+  <a class="plato" href="#platillo-chicharron-de-rib-eye" data-id="chicharron-de-rib-eye">
+    <img class="plato-foto" src="fotos/chicharron-de-rib-eye-m.webp" srcset="fotos/chicharron-de-rib-eye-s.webp 420w, fotos/chicharron-de-rib-eye-m.webp 900w, fotos/chicharron-de-rib-eye.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Chicharrón de rib eye" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Chicharrón de rib eye<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Chicharrón de rib eye sobre una cama de guacamole y pepinos frescos. Se acompaña con tortillas.</span>
+      <span class="plato-meta">200 g</span>
+    </span>
+    <span class="plato-precio">$169</span>
+  </a>
+</li><li class="item" data-buscar="Camarón, champiñón y pulpo al ajillo Camarones, pulpo y champiñones guisados al ajillo con un toque de limón. Acompañados de pan y mantequilla. Para empezar Camarón Pulpo Champiñón Ajillo Limón Pan Mantequilla">
+  <a class="plato" href="#platillo-camaron-champinon-pulpo-al-ajillo" data-id="camaron-champinon-pulpo-al-ajillo">
+    <img class="plato-foto" src="fotos/camaron-champinon-pulpo-al-ajillo-m.webp" srcset="fotos/camaron-champinon-pulpo-al-ajillo-s.webp 420w, fotos/camaron-champinon-pulpo-al-ajillo-m.webp 900w, fotos/camaron-champinon-pulpo-al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarón, champiñón y pulpo al ajillo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Camarón, champiñón y pulpo al ajillo<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Camarones, pulpo y champiñones guisados al ajillo con un toque de limón. Acompañados de pan y mantequilla.</span>
+      <span class="plato-meta">300 g</span>
+    </span>
+    <span class="plato-precio">$195</span>
+  </a>
+</li><li class="item" data-buscar="Tacos Gobernador Tacos rellenos de camarón en guiso de jitomate, cebolla y chile serrano, con queso fundido. Para empezar Camarón Jitomate Cebolla Chile serrano Queso fundido">
+  <a class="plato" href="#platillo-tacos-gobernador" data-id="tacos-gobernador">
+    <img class="plato-foto" src="fotos/tacos-gobernador-m.webp" srcset="fotos/tacos-gobernador-s.webp 420w, fotos/tacos-gobernador-m.webp 900w, fotos/tacos-gobernador.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tacos Gobernador" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Tacos Gobernador</span>
+      
+      <span class="plato-desc">Tacos rellenos de camarón en guiso de jitomate, cebolla y chile serrano, con queso fundido.</span>
+      <span class="plato-meta">3 piezas</span>
+    </span>
+    <span class="plato-precio">$145</span>
+  </a>
+</li><li class="item" data-buscar="Empanadas De camarón o de pulpo, naturales o con queso. También solo de queso. Para empezar Camarón Pulpo Queso Camarón Natural Camarón Con queso Pulpo Natural Pulpo Con queso Solo queso ">
+  <a class="plato" href="#platillo-empanadas" data-id="empanadas">
+    <img class="plato-foto" src="fotos/empanadas-m.webp" srcset="fotos/empanadas-s.webp 420w, fotos/empanadas-m.webp 900w, fotos/empanadas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Empanadas" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Empanadas</span>
+      
+      <span class="plato-desc">De camarón o de pulpo, naturales o con queso. También solo de queso.</span>
+      <span class="plato-meta">1 pieza, 5 opciones</span>
+    </span>
+    <span class="plato-precio"><small>desde</small>$45</span>
+  </a>
+</li><li class="item" data-buscar="Flautas de camarón Tortillas doradas rellenas de camarón, con ralladura de pepino y zanahoria, bañadas en salsa y guacamole. Para empezar Camarón Tortilla dorada Pepino Zanahoria Salsa Guacamole">
+  <a class="plato" href="#platillo-flautas-de-camaron" data-id="flautas-de-camaron">
+    <img class="plato-foto" src="fotos/flautas-de-camaron-m.webp" srcset="fotos/flautas-de-camaron-s.webp 420w, fotos/flautas-de-camaron-m.webp 900w, fotos/flautas-de-camaron.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Flautas de camarón" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Flautas de camarón</span>
+      
+      <span class="plato-desc">Tortillas doradas rellenas de camarón, con ralladura de pepino y zanahoria, bañadas en salsa y guacamole.</span>
+      <span class="plato-meta">3 piezas</span>
+    </span>
+    <span class="plato-precio">$95</span>
+  </a>
+</li><li class="item" data-buscar="Carnes frías Jamón, salchicha, queso manchego y aceitunas. Para empezar Jamón Salchicha Queso manchego Aceitunas">
+  <a class="plato" href="#platillo-carnes-frias" data-id="carnes-frias">
+    <img class="plato-foto" src="fotos/carnes-frias-m.webp" srcset="fotos/carnes-frias-s.webp 420w, fotos/carnes-frias-m.webp 900w, fotos/carnes-frias.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Carnes frías" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Carnes frías</span>
+      
+      <span class="plato-desc">Jamón, salchicha, queso manchego y aceitunas.</span>
+      
+    </span>
+    <span class="plato-precio">$129</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="ceviches-y-tostadas" data-cat="ceviches-y-tostadas">
+  <h3 class="cat-tit">Ceviches y tostadas</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Ceviche CHON Camarón cocido, crudo y frito, pulpo y atún, bañados en salsa de la casa con cebolla y pepino. Ceviches y tostadas Camarón cocido Camarón crudo Camarón frito Pulpo Atún Salsa de la casa Cebolla Pepino">
+  <a class="plato" href="#platillo-ceviche-chon" data-id="ceviche-chon">
+    <img class="plato-foto" src="fotos/ceviche-chon-m.webp" srcset="fotos/ceviche-chon-s.webp 420w, fotos/ceviche-chon-m.webp 900w, fotos/ceviche-chon.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche CHON" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Ceviche CHON<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Camarón cocido, crudo y frito, pulpo y atún, bañados en salsa de la casa con cebolla y pepino.</span>
+      <span class="plato-meta">600 g</span>
+    </span>
+    <span class="plato-precio">$229</span>
+  </a>
+</li><li class="item" data-buscar="Ceviche de pescado molido Molido de sierra con zanahoria, cebolla y cilantro. Ceviches y tostadas Sierra Zanahoria Cebolla Cilantro">
+  <a class="plato" href="#platillo-ceviche-de-pescado-molido" data-id="ceviche-de-pescado-molido">
+    <img class="plato-foto" src="fotos/ceviche-de-pescado-molido-m.webp" srcset="fotos/ceviche-de-pescado-molido-s.webp 420w, fotos/ceviche-de-pescado-molido-m.webp 900w, fotos/ceviche-de-pescado-molido.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche de pescado molido" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Ceviche de pescado molido</span>
+      
+      <span class="plato-desc">Molido de sierra con zanahoria, cebolla y cilantro.</span>
+      <span class="plato-meta">400 g</span>
+    </span>
+    <span class="plato-precio">$155</span>
+  </a>
+</li><li class="item" data-buscar="Ceviche de camarón seco Camarón seco molido con zanahoria, cebolla y pepino. Ceviches y tostadas Camarón seco Zanahoria Cebolla Pepino">
+  <a class="plato" href="#platillo-ceviche-de-camaron-seco" data-id="ceviche-de-camaron-seco">
+    <img class="plato-foto" src="fotos/ceviche-de-camaron-seco-m.webp" srcset="fotos/ceviche-de-camaron-seco-s.webp 420w, fotos/ceviche-de-camaron-seco-m.webp 900w, fotos/ceviche-de-camaron-seco.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Ceviche de camarón seco" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Ceviche de camarón seco</span>
+      
+      <span class="plato-desc">Camarón seco molido con zanahoria, cebolla y pepino.</span>
+      <span class="plato-meta">400 g</span>
+    </span>
+    <span class="plato-precio">$185</span>
+  </a>
+</li><li class="item" data-buscar="Tostada de Nada Cama de ceviche de pescado con camarón frito, cocido y crudo, pulpo y atún, con cebolla, pepino y aguacate. Ceviches y tostadas Ceviche de pescado Camarón Pulpo Atún Cebolla Pepino Aguacate">
+  <a class="plato" href="#platillo-tostada-de-nada" data-id="tostada-de-nada">
+    <img class="plato-foto" src="fotos/tostada-de-nada-m.webp" srcset="fotos/tostada-de-nada-s.webp 420w, fotos/tostada-de-nada-m.webp 900w, fotos/tostada-de-nada.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tostada de Nada" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Tostada de Nada<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Cama de ceviche de pescado con camarón frito, cocido y crudo, pulpo y atún, con cebolla, pepino y aguacate.</span>
+      <span class="plato-meta">450 g</span>
+    </span>
+    <span class="plato-precio">$195</span>
+  </a>
+</li><li class="item" data-buscar="Tostada al gusto Arma tu tostada con la proteína que prefieras. Ceviches y tostadas Camarón  Ceviche de pescado molido  Pulpo  Atún ">
+  <a class="plato" href="#platillo-tostada-al-gusto" data-id="tostada-al-gusto">
+    <img class="plato-foto" src="fotos/tostada-al-gusto-m.webp" srcset="fotos/tostada-al-gusto-s.webp 420w, fotos/tostada-al-gusto-m.webp 900w, fotos/tostada-al-gusto.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tostada al gusto" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Tostada al gusto</span>
+      
+      <span class="plato-desc">Arma tu tostada con la proteína que prefieras.</span>
+      <span class="plato-meta">100 g, 4 opciones</span>
+    </span>
+    <span class="plato-precio"><small>desde</small>$55</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="aguachiles" data-cat="aguachiles">
+  <h3 class="cat-tit">Aguachiles</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Aguachile En cuatro versiones: verde, negro, rojo y mango habanero. Aguachiles Verde Negro Rojo Mango habanero">
+  <a class="plato" href="#platillo-aguachile" data-id="aguachile">
+    <img class="plato-foto" src="fotos/aguachile-m.webp" srcset="fotos/aguachile-s.webp 420w, fotos/aguachile-m.webp 900w, fotos/aguachile.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Aguachile" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Aguachile</span>
+      
+      <span class="plato-desc">En cuatro versiones: verde, negro, rojo y mango habanero.</span>
+      <span class="plato-meta">250 g</span>
+    </span>
+    <span class="plato-precio">$260</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="botana-de-camaron" data-cat="botana-de-camaron">
+  <h3 class="cat-tit">Botana de camarón</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Acaponeta Un clásico para botanear. Camarones enharinados y fritos. Botana de camarón Camarón Harina">
+  <a class="plato" href="#platillo-acaponeta" data-id="acaponeta">
+    <img class="plato-foto" src="fotos/acaponeta-m.webp" srcset="fotos/acaponeta-s.webp 420w, fotos/acaponeta-m.webp 900w, fotos/acaponeta.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Acaponeta" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Acaponeta<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Un clásico para botanear. Camarones enharinados y fritos.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li><li class="item" data-buscar="Cucaracha Camarones fritos a punto de chicharrón con chile seco. Botana de camarón Camarón Chile seco">
+  <a class="plato" href="#platillo-cucaracha" data-id="cucaracha">
+    <img class="plato-foto" src="fotos/cucaracha-m.webp" srcset="fotos/cucaracha-s.webp 420w, fotos/cucaracha-m.webp 900w, fotos/cucaracha.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Cucaracha" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Cucaracha</span>
+      
+      <span class="plato-desc">Camarones fritos a punto de chicharrón con chile seco.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li><li class="item" data-buscar="Giny Nuestra versión de zarandeados. Camarones adobados en salsa, con un toque de mayonesa y mezcla de chiles. Botana de camarón Camarón Salsa Mayonesa Mezcla de chiles">
+  <a class="plato" href="#platillo-giny" data-id="giny">
+    <img class="plato-foto" src="fotos/giny-m.webp" srcset="fotos/giny-s.webp 420w, fotos/giny-m.webp 900w, fotos/giny.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Giny" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Giny<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Nuestra versión de zarandeados. Camarones adobados en salsa, con un toque de mayonesa y mezcla de chiles.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$265</span>
+  </a>
+</li><li class="item" data-buscar="Al ajo Los que no pueden faltar. Camarones guisados con mucho ajo y mantequilla. Botana de camarón Camarón Ajo Mantequilla">
+  <a class="plato" href="#platillo-al-ajo" data-id="al-ajo">
+    <img class="plato-foto" src="fotos/al-ajo-m.webp" srcset="fotos/al-ajo-s.webp 420w, fotos/al-ajo-m.webp 900w, fotos/al-ajo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Al ajo</span>
+      
+      <span class="plato-desc">Los que no pueden faltar. Camarones guisados con mucho ajo y mantequilla.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li><li class="item" data-buscar="Al ajillo Los favoritos. Camarones guisados al ajillo con un toque de limón. Botana de camarón Camarón Ajillo Limón">
+  <a class="plato" href="#platillo-al-ajillo" data-id="al-ajillo">
+    <img class="plato-foto" src="fotos/al-ajillo-m.webp" srcset="fotos/al-ajillo-s.webp 420w, fotos/al-ajillo-m.webp 900w, fotos/al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajillo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Al ajillo<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Los favoritos. Camarones guisados al ajillo con un toque de limón.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li><li class="item" data-buscar="Cajún Camarones guisados en salsa tipo cajún con elote y papa. Botana de camarón Camarón Salsa tipo cajún Elote Papa">
+  <a class="plato" href="#platillo-cajun" data-id="cajun">
+    <img class="plato-foto" src="fotos/cajun-m.webp" srcset="fotos/cajun-s.webp 420w, fotos/cajun-m.webp 900w, fotos/cajun.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Cajún" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Cajún</span>
+      
+      <span class="plato-desc">Camarones guisados en salsa tipo cajún con elote y papa.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$265</span>
+  </a>
+</li><li class="item" data-buscar="Al vapor No necesitan presentación… Pide tu salsa aguachile favorita para acompañar. Botana de camarón Camarón Verde Negro Rojo Mango habanero">
+  <a class="plato" href="#platillo-al-vapor" data-id="al-vapor">
+    <img class="plato-foto" src="fotos/al-vapor-m.webp" srcset="fotos/al-vapor-s.webp 420w, fotos/al-vapor-m.webp 900w, fotos/al-vapor.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al vapor" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Al vapor</span>
+      
+      <span class="plato-desc">No necesitan presentación… Pide tu salsa aguachile favorita para acompañar.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li></ul>
+  <div class="item charola" data-buscar="Charola CHON 3 botanas de camarón a elegir 3 flautas de camarón 3 empanadas de camarón 1 orden de arroz 1 orden de papas cambray"><a href="#platillo-charola-chon" data-id="charola-chon" class="charola-in">
+      <img class="charola-foto" src="fotos/charola-chon-m.webp" srcset="fotos/charola-chon-s.webp 420w, fotos/charola-chon-m.webp 900w, fotos/charola-chon.webp 1600w" sizes="(min-width: 900px) 40vw, 92vw" alt="Charola CHON" loading="lazy" decoding="async">
+      <span class="charola-txt"><span class="charola-nom">Charola CHON</span>
+      <span class="charola-lista"><span>3 botanas de camarón a elegir</span><span>3 flautas de camarón</span><span>3 empanadas de camarón</span><span>1 orden de arroz</span><span>1 orden de papas cambray</span></span>
+      <span class="charola-nota">Las botanas Cajún y Giny no aplican en la charola.</span></span>
+      <span class="charola-precio">$955</span></a></div>
+  
+</section><section class="cat" id="especialidades-del-mar" data-cat="especialidades-del-mar">
+  <h3 class="cat-tit">Especialidades del mar</h3>
+  <p class="cat-nota">Acompañadas de arroz blanco, papas cambray con mantequilla o ensalada.</p>
+  <ul class="platos"><li class="item" data-buscar="Camarones Momia Camarones envueltos en tocino, rellenos de queso mozzarella. Especialidades del mar Camarón Tocino Queso mozzarella">
+  <a class="plato" href="#platillo-camarones-momia" data-id="camarones-momia">
+    <img class="plato-foto" src="fotos/camarones-momia-m.webp" srcset="fotos/camarones-momia-s.webp 420w, fotos/camarones-momia-m.webp 900w, fotos/camarones-momia.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones Momia" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Camarones Momia</span>
+      
+      <span class="plato-desc">Camarones envueltos en tocino, rellenos de queso mozzarella.</span>
+      <span class="plato-meta">250 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li><li class="item" data-buscar="Camarones CHON Camarones en crema de ajo, gratinados. Especialidades del mar Camarón Crema de ajo">
+  <a class="plato" href="#platillo-camarones-chon" data-id="camarones-chon">
+    <img class="plato-foto" src="fotos/camarones-chon-m.webp" srcset="fotos/camarones-chon-s.webp 420w, fotos/camarones-chon-m.webp 900w, fotos/camarones-chon.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones CHON" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Camarones CHON</span>
+      
+      <span class="plato-desc">Camarones en crema de ajo, gratinados.</span>
+      <span class="plato-meta">250 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li><li class="item" data-buscar="Empanizados Camarones en corte mariposa cubiertos de pan y fritos. Especialidades del mar Camarón en corte mariposa Pan">
+  <a class="plato" href="#platillo-empanizados" data-id="empanizados">
+    <img class="plato-foto" src="fotos/empanizados-m.webp" srcset="fotos/empanizados-s.webp 420w, fotos/empanizados-m.webp 900w, fotos/empanizados.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Empanizados" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Empanizados</span>
+      
+      <span class="plato-desc">Camarones en corte mariposa cubiertos de pan y fritos.</span>
+      <span class="plato-meta">250 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li><li class="item" data-buscar="Camarones y pulpo al ajillo Camarones y pulpo guisados al ajillo con un toque de limón. Especialidades del mar Camarón Pulpo Ajillo Limón">
+  <a class="plato" href="#platillo-camarones-y-pulpo-al-ajillo" data-id="camarones-y-pulpo-al-ajillo">
+    <img class="plato-foto" src="fotos/camarones-y-pulpo-al-ajillo-m.webp" srcset="fotos/camarones-y-pulpo-al-ajillo-s.webp 420w, fotos/camarones-y-pulpo-al-ajillo-m.webp 900w, fotos/camarones-y-pulpo-al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Camarones y pulpo al ajillo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Camarones y pulpo al ajillo</span>
+      
+      <span class="plato-desc">Camarones y pulpo guisados al ajillo con un toque de limón.</span>
+      <span class="plato-meta">250 g</span>
+    </span>
+    <span class="plato-precio">$255</span>
+  </a>
+</li><li class="item" data-buscar="A la Diabla Camarones pelados guisados en chile y salsa de tomate con un toque de mantequilla. Especialidades del mar Camarón Chile Salsa de tomate Mantequilla">
+  <a class="plato" href="#platillo-a-la-diabla" data-id="a-la-diabla">
+    <img class="plato-foto" src="fotos/a-la-diabla-m.webp" srcset="fotos/a-la-diabla-s.webp 420w, fotos/a-la-diabla-m.webp 900w, fotos/a-la-diabla.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="A la Diabla" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">A la Diabla</span>
+      
+      <span class="plato-desc">Camarones pelados guisados en chile y salsa de tomate con un toque de mantequilla.</span>
+      <span class="plato-meta">250 g</span>
+    </span>
+    <span class="plato-precio">$235</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="pizza" data-cat="pizza">
+  <h3 class="cat-tit">Pizza</h3>
+  
+  <h4 class="grupo">Las de camarón</h4><ul class="platos"><li class="item" data-buscar="Al ajillo Camarón, pulpo y champiñón al ajillo. Pizza Las de camarón Camarón Pulpo Champiñón Ajillo">
+  <a class="plato" href="#platillo-pizza-al-ajillo" data-id="pizza-al-ajillo">
+    <img class="plato-foto" src="fotos/pizza-al-ajillo-m.webp" srcset="fotos/pizza-al-ajillo-s.webp 420w, fotos/pizza-al-ajillo-m.webp 900w, fotos/pizza-al-ajillo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Al ajillo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Al ajillo<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Camarón, pulpo y champiñón al ajillo.</span>
+      
+    </span>
+    <span class="plato-precio">$249</span>
+  </a>
+</li><li class="item" data-buscar="Tropical Camarón, tocino y piña. Pizza Las de camarón Camarón Tocino Piña">
+  <a class="plato" href="#platillo-pizza-tropical" data-id="pizza-tropical">
+    <img class="plato-foto" src="fotos/pizza-tropical-m.webp" srcset="fotos/pizza-tropical-s.webp 420w, fotos/pizza-tropical-m.webp 900w, fotos/pizza-tropical.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Tropical" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Tropical</span>
+      
+      <span class="plato-desc">Camarón, tocino y piña.</span>
+      
+    </span>
+    <span class="plato-precio">$239</span>
+  </a>
+</li></ul><h4 class="grupo">Especialidades</h4><ul class="platos"><li class="item" data-buscar="Mexa Arrachera, chorizo, cebolla morada, jalapeños y aderezo de cilantro. Pizza Especialidades Arrachera Chorizo Cebolla morada Jalapeño Aderezo de cilantro">
+  <a class="plato" href="#platillo-pizza-mexa" data-id="pizza-mexa">
+    <img class="plato-foto" src="fotos/pizza-mexa-m.webp" srcset="fotos/pizza-mexa-s.webp 420w, fotos/pizza-mexa-m.webp 900w, fotos/pizza-mexa.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Mexa" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Mexa<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Arrachera, chorizo, cebolla morada, jalapeños y aderezo de cilantro.</span>
+      
+    </span>
+    <span class="plato-precio">$239</span>
+  </a>
+</li><li class="item" data-buscar="Toscana Jamón serrano, queso Philadelphia y arúgula. Pizza Especialidades Jamón serrano Queso Philadelphia Arúgula">
+  <a class="plato" href="#platillo-pizza-toscana" data-id="pizza-toscana">
+    <img class="plato-foto" src="fotos/pizza-toscana-m.webp" srcset="fotos/pizza-toscana-s.webp 420w, fotos/pizza-toscana-m.webp 900w, fotos/pizza-toscana.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Toscana" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Toscana</span>
+      
+      <span class="plato-desc">Jamón serrano, queso Philadelphia y arúgula.</span>
+      
+    </span>
+    <span class="plato-precio">$239</span>
+  </a>
+</li><li class="item" data-buscar="Carnívora Pepperoni, salami y carne molida. Pizza Especialidades Pepperoni Salami Carne molida">
+  <a class="plato" href="#platillo-pizza-carnivora" data-id="pizza-carnivora">
+    <img class="plato-foto" src="fotos/pizza-carnivora-m.webp" srcset="fotos/pizza-carnivora-s.webp 420w, fotos/pizza-carnivora-m.webp 900w, fotos/pizza-carnivora.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Carnívora" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Carnívora</span>
+      
+      <span class="plato-desc">Pepperoni, salami y carne molida.</span>
+      
+    </span>
+    <span class="plato-precio">$239</span>
+  </a>
+</li><li class="item" data-buscar="Boneless Boneless bañados en salsa BBQ con aderezo de la casa. Pizza Especialidades Boneless Salsa BBQ Aderezo de la casa">
+  <a class="plato" href="#platillo-pizza-boneless" data-id="pizza-boneless">
+    <img class="plato-foto" src="fotos/pizza-boneless-m.webp" srcset="fotos/pizza-boneless-s.webp 420w, fotos/pizza-boneless-m.webp 900w, fotos/pizza-boneless.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Boneless" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Boneless<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg></span>
+      
+      <span class="plato-desc">Boneless bañados en salsa BBQ con aderezo de la casa.</span>
+      
+    </span>
+    <span class="plato-precio">$239</span>
+  </a>
+</li></ul><h4 class="grupo">Clásicas</h4><ul class="platos"><li class="item" data-buscar="Pepperoni Clásica de pepperoni y mozzarella. Pizza Clásicas Pepperoni Mozzarella">
+  <a class="plato" href="#platillo-pizza-pepperoni" data-id="pizza-pepperoni">
+    <img class="plato-foto" src="fotos/pizza-pepperoni-m.webp" srcset="fotos/pizza-pepperoni-s.webp 420w, fotos/pizza-pepperoni-m.webp 900w, fotos/pizza-pepperoni.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Pepperoni" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Pepperoni</span>
+      
+      <span class="plato-desc">Clásica de pepperoni y mozzarella.</span>
+      
+    </span>
+    <span class="plato-precio">$199</span>
+  </a>
+</li><li class="item" data-buscar="Hawaiana Jamón y piña. Pizza Clásicas Jamón Piña">
+  <a class="plato" href="#platillo-pizza-hawaiana" data-id="pizza-hawaiana">
+    <img class="plato-foto" src="fotos/pizza-hawaiana-m.webp" srcset="fotos/pizza-hawaiana-s.webp 420w, fotos/pizza-hawaiana-m.webp 900w, fotos/pizza-hawaiana.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hawaiana" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Hawaiana</span>
+      
+      <span class="plato-desc">Jamón y piña.</span>
+      
+    </span>
+    <span class="plato-precio">$199</span>
+  </a>
+</li><li class="item" data-buscar="Vegetariana Champiñones, elote, cebolla y chile morrón. Pizza Clásicas Champiñón Elote Cebolla Chile morrón">
+  <a class="plato" href="#platillo-pizza-vegetariana" data-id="pizza-vegetariana">
+    <img class="plato-foto" src="fotos/pizza-vegetariana-m.webp" srcset="fotos/pizza-vegetariana-s.webp 420w, fotos/pizza-vegetariana-m.webp 900w, fotos/pizza-vegetariana.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Vegetariana" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Vegetariana</span>
+      
+      <span class="plato-desc">Champiñones, elote, cebolla y chile morrón.</span>
+      
+    </span>
+    <span class="plato-precio">$189</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="de-carne" data-cat="de-carne">
+  <h3 class="cat-tit">De carne</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Costillar BBQ Costillar de cerdo corte St. Louis, acompañado de papas a la francesa y elote amarillo. De carne Costillar de cerdo St. Louis BBQ Papas a la francesa Elote amarillo">
+  <a class="plato" href="#platillo-costillar-bbq" data-id="costillar-bbq">
+    <img class="plato-foto" src="fotos/costillar-bbq-m.webp" srcset="fotos/costillar-bbq-s.webp 420w, fotos/costillar-bbq-m.webp 900w, fotos/costillar-bbq.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Costillar BBQ" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Costillar BBQ</span>
+      
+      <span class="plato-desc">Costillar de cerdo corte St. Louis, acompañado de papas a la francesa y elote amarillo.</span>
+      <span class="plato-meta">500 g</span>
+    </span>
+    <span class="plato-precio">$199</span>
+  </a>
+</li><li class="item" data-buscar="Gaoneras de rib eye Tortilla con gaonera de rib eye, acompañada de salsa y guacamole. De carne Rib eye Tortilla Salsa Guacamole">
+  <a class="plato" href="#platillo-gaoneras-de-rib-eye" data-id="gaoneras-de-rib-eye">
+    <img class="plato-foto" src="fotos/gaoneras-de-rib-eye-m.webp" srcset="fotos/gaoneras-de-rib-eye-s.webp 420w, fotos/gaoneras-de-rib-eye-m.webp 900w, fotos/gaoneras-de-rib-eye.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Gaoneras de rib eye" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Gaoneras de rib eye</span>
+      
+      <span class="plato-desc">Tortilla con gaonera de rib eye, acompañada de salsa y guacamole.</span>
+      <span class="plato-meta">3 piezas</span>
+    </span>
+    <span class="plato-precio">$155</span>
+  </a>
+</li><li class="item" data-buscar="Arrachera CHON Carne de arrachera servida con una quesadilla de harina y papas a la francesa. De carne Arrachera Quesadilla de harina Papas a la francesa">
+  <a class="plato" href="#platillo-arrachera-chon" data-id="arrachera-chon">
+    <img class="plato-foto" src="fotos/arrachera-chon-m.webp" srcset="fotos/arrachera-chon-s.webp 420w, fotos/arrachera-chon-m.webp 900w, fotos/arrachera-chon.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Arrachera CHON" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Arrachera CHON</span>
+      
+      <span class="plato-desc">Carne de arrachera servida con una quesadilla de harina y papas a la francesa.</span>
+      <span class="plato-meta">200 g</span>
+    </span>
+    <span class="plato-precio">$195</span>
+  </a>
+</li><li class="item" data-buscar="Fajitas mixtas Mezcla de carne, pollo y camarón salteados con pimientos y cebolla. Se acompaña con frijoles aguaditos. De carne Carne Pollo Camarón Pimiento Cebolla Frijoles aguaditos">
+  <a class="plato" href="#platillo-fajitas-mixtas" data-id="fajitas-mixtas">
+    <img class="plato-foto" src="fotos/fajitas-mixtas-m.webp" srcset="fotos/fajitas-mixtas-s.webp 420w, fotos/fajitas-mixtas-m.webp 900w, fotos/fajitas-mixtas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Fajitas mixtas" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Fajitas mixtas</span>
+      
+      <span class="plato-desc">Mezcla de carne, pollo y camarón salteados con pimientos y cebolla. Se acompaña con frijoles aguaditos.</span>
+      <span class="plato-meta">450 g</span>
+    </span>
+    <span class="plato-precio">$185</span>
+  </a>
+</li><li class="item" data-buscar="Quesadillas con carne Quesadilla gigante de harina, rellena de jugosa carne de res. Se acompaña de salsa y guacamole. De carne Tortilla de harina Carne de res Salsa Guacamole">
+  <a class="plato" href="#platillo-quesadillas-con-carne" data-id="quesadillas-con-carne">
+    <img class="plato-foto" src="fotos/quesadillas-con-carne-m.webp" srcset="fotos/quesadillas-con-carne-s.webp 420w, fotos/quesadillas-con-carne-m.webp 900w, fotos/quesadillas-con-carne.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Quesadillas con carne" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Quesadillas con carne</span>
+      
+      <span class="plato-desc">Quesadilla gigante de harina, rellena de jugosa carne de res. Se acompaña de salsa y guacamole.</span>
+      <span class="plato-meta">1 pieza</span>
+    </span>
+    <span class="plato-precio">$149</span>
+  </a>
+</li><li class="item" data-buscar="Pepito de asada o pollo Pan pepito aderezado, relleno de carne gratinada con queso manchego. Se acompaña de papas a la francesa. De carne Pan pepito Queso manchego Papas a la francesa Asada Pollo">
+  <a class="plato" href="#platillo-pepito-de-asada-o-pollo" data-id="pepito-de-asada-o-pollo">
+    <img class="plato-foto" src="fotos/pepito-de-asada-o-pollo-m.webp" srcset="fotos/pepito-de-asada-o-pollo-s.webp 420w, fotos/pepito-de-asada-o-pollo-m.webp 900w, fotos/pepito-de-asada-o-pollo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Pepito de asada o pollo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Pepito de asada o pollo</span>
+      
+      <span class="plato-desc">Pan pepito aderezado, relleno de carne gratinada con queso manchego. Se acompaña de papas a la francesa.</span>
+      
+    </span>
+    <span class="plato-precio">$139</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="pasta" data-cat="pasta">
+  <h3 class="cat-tit">Pasta</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Alfredo Fettuccine en salsa Alfredo. Pasta Fettuccine Salsa Alfredo Camarón  Pollo ">
+  <a class="plato" href="#platillo-pasta-alfredo" data-id="pasta-alfredo">
+    <img class="plato-foto" src="fotos/pasta-alfredo-m.webp" srcset="fotos/pasta-alfredo-s.webp 420w, fotos/pasta-alfredo-m.webp 900w, fotos/pasta-alfredo.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Alfredo" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Alfredo</span>
+      
+      <span class="plato-desc">Fettuccine en salsa Alfredo.</span>
+      <span class="plato-meta">2 opciones</span>
+    </span>
+    <span class="plato-precio"><small>desde</small>$139</span>
+  </a>
+</li><li class="item" data-buscar="Bolognesa Espagueti en salsa bolognesa: carne molida con salsa de tomate y especias. Pasta Espagueti Carne molida Salsa de tomate Especias">
+  <a class="plato" href="#platillo-pasta-bolognesa" data-id="pasta-bolognesa">
+    <img class="plato-foto" src="fotos/pasta-bolognesa-m.webp" srcset="fotos/pasta-bolognesa-s.webp 420w, fotos/pasta-bolognesa-m.webp 900w, fotos/pasta-bolognesa.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Bolognesa" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Bolognesa</span>
+      
+      <span class="plato-desc">Espagueti en salsa bolognesa: carne molida con salsa de tomate y especias.</span>
+      
+    </span>
+    <span class="plato-precio">$139</span>
+  </a>
+</li><li class="item" data-buscar="Milaness Espagueti cremoso de tocino con milanesa de pollo y un toque de hojuelas de chile. Pasta Espagueti Tocino Milanesa de pollo Hojuelas de chile">
+  <a class="plato" href="#platillo-pasta-milaness" data-id="pasta-milaness">
+    <img class="plato-foto" src="fotos/pasta-milaness-m.webp" srcset="fotos/pasta-milaness-s.webp 420w, fotos/pasta-milaness-m.webp 900w, fotos/pasta-milaness.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Milaness" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Milaness</span>
+      
+      <span class="plato-desc">Espagueti cremoso de tocino con milanesa de pollo y un toque de hojuelas de chile.</span>
+      
+    </span>
+    <span class="plato-precio">$169</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="hamburguesas" data-cat="hamburguesas">
+  <h3 class="cat-tit">Hamburguesas</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Hamburguesa de camarón 100 g de camarón, queso manchego, pimiento verde, tocino y cebolla. Con papas. Hamburguesas Camarón Queso manchego Pimiento verde Tocino Cebolla Papas">
+  <a class="plato" href="#platillo-hamburguesa-de-camaron" data-id="hamburguesa-de-camaron">
+    <img class="plato-foto" src="fotos/hamburguesa-de-camaron-m.webp" srcset="fotos/hamburguesa-de-camaron-s.webp 420w, fotos/hamburguesa-de-camaron-m.webp 900w, fotos/hamburguesa-de-camaron.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa de camarón" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Hamburguesa de camarón</span>
+      
+      <span class="plato-desc">100 g de camarón, queso manchego, pimiento verde, tocino y cebolla. Con papas.</span>
+      
+    </span>
+    <span class="plato-precio">$189</span>
+  </a>
+</li><li class="item" data-buscar="Hamburguesa especial 150 g de carne al grill con champiñones, tocino y queso gratinado, con cebolla, aguacate, jitomate y lechuga. Elige las papas de tu preferencia. Hamburguesas Carne al grill Champiñón Tocino Queso gratinado Cebolla Aguacate Jitomate Lechuga">
+  <a class="plato" href="#platillo-hamburguesa-especial" data-id="hamburguesa-especial">
+    <img class="plato-foto" src="fotos/hamburguesa-especial-m.webp" srcset="fotos/hamburguesa-especial-s.webp 420w, fotos/hamburguesa-especial-m.webp 900w, fotos/hamburguesa-especial.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa especial" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Hamburguesa especial</span>
+      <span class="plato-etq">¡La favorita!</span>
+      <span class="plato-desc">150 g de carne al grill con champiñones, tocino y queso gratinado, con cebolla, aguacate, jitomate y lechuga. Elige las papas de tu preferencia.</span>
+      
+    </span>
+    <span class="plato-precio">$179</span>
+  </a>
+</li><li class="item" data-buscar="Hamburguesa de pollo empanizado Pechuga empanizada natural o con salsa BBQ. Con papas. Hamburguesas Pechuga empanizada Papas Natural Con salsa BBQ">
+  <a class="plato" href="#platillo-hamburguesa-de-pollo-empanizado" data-id="hamburguesa-de-pollo-empanizado">
+    <img class="plato-foto" src="fotos/hamburguesa-de-pollo-empanizado-m.webp" srcset="fotos/hamburguesa-de-pollo-empanizado-s.webp 420w, fotos/hamburguesa-de-pollo-empanizado-m.webp 900w, fotos/hamburguesa-de-pollo-empanizado.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Hamburguesa de pollo empanizado" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Hamburguesa de pollo empanizado</span>
+      
+      <span class="plato-desc">Pechuga empanizada natural o con salsa BBQ. Con papas.</span>
+      
+    </span>
+    <span class="plato-precio">$149</span>
+  </a>
+</li></ul>
+  
+  
+</section><section class="cat" id="snacks" data-cat="snacks">
+  <h3 class="cat-tit">Snacks</h3>
+  
+  <ul class="platos"><li class="item" data-buscar="Alitas Snacks Alitas 8 piezas  ½ kg  1 kg ">
+  <a class="plato" href="#platillo-alitas" data-id="alitas">
+    <img class="plato-foto" src="fotos/alitas-m.webp" srcset="fotos/alitas-s.webp 420w, fotos/alitas-m.webp 900w, fotos/alitas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Alitas" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Alitas</span>
+      
+      
+      <span class="plato-meta">3 opciones, 11 salsas</span>
+    </span>
+    <span class="plato-precio"><small>desde</small>$135</span>
+  </a>
+</li><li class="item" data-buscar="Boneless Snacks Boneless Orden  ½ kg  1 kg ">
+  <a class="plato" href="#platillo-boneless" data-id="boneless">
+    <img class="plato-foto" src="fotos/boneless-m.webp" srcset="fotos/boneless-s.webp 420w, fotos/boneless-m.webp 900w, fotos/boneless.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Boneless" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Boneless</span>
+      
+      
+      <span class="plato-meta">3 opciones, 11 salsas</span>
+    </span>
+    <span class="plato-precio"><small>desde</small>$159</span>
+  </a>
+</li><li class="item" data-buscar="Papas Snacks Francesa  Gajo ">
+  <a class="plato" href="#platillo-papas" data-id="papas">
+    <img class="plato-foto" src="fotos/papas-m.webp" srcset="fotos/papas-s.webp 420w, fotos/papas-m.webp 900w, fotos/papas.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Papas" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Papas</span>
+      
+      
+      <span class="plato-meta">300 g, 2 opciones</span>
+    </span>
+    <span class="plato-precio"><small>desde</small>$99</span>
+  </a>
+</li><li class="item" data-buscar="Dedos de queso Snacks">
+  <a class="plato" href="#platillo-dedos-de-queso" data-id="dedos-de-queso">
+    <img class="plato-foto" src="fotos/dedos-de-queso-m.webp" srcset="fotos/dedos-de-queso-s.webp 420w, fotos/dedos-de-queso-m.webp 900w, fotos/dedos-de-queso.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Dedos de queso" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Dedos de queso</span>
+      
+      
+      <span class="plato-meta">8 piezas</span>
+    </span>
+    <span class="plato-precio">$129</span>
+  </a>
+</li><li class="item" data-buscar="Aros de cebolla Snacks">
+  <a class="plato" href="#platillo-aros-de-cebolla" data-id="aros-de-cebolla">
+    <img class="plato-foto" src="fotos/aros-de-cebolla-m.webp" srcset="fotos/aros-de-cebolla-s.webp 420w, fotos/aros-de-cebolla-m.webp 900w, fotos/aros-de-cebolla.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Aros de cebolla" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Aros de cebolla</span>
+      
+      
+      
+    </span>
+    <span class="plato-precio">$99</span>
+  </a>
+</li><li class="item" data-buscar="Nachos Snacks Frijol y queso  Mixtos Carne, frijol y chorizo">
+  <a class="plato" href="#platillo-nachos" data-id="nachos">
+    <img class="plato-foto" src="fotos/nachos-m.webp" srcset="fotos/nachos-s.webp 420w, fotos/nachos-m.webp 900w, fotos/nachos.webp 1600w" sizes="(min-width: 900px) 160px, 96px" alt="Nachos" loading="lazy" decoding="async">
+    <span class="plato-txt">
+      <span class="plato-nom">Nachos</span>
+      
+      
+      <span class="plato-meta">2 opciones</span>
+    </span>
+    <span class="plato-precio"><small>desde</small>$149</span>
+  </a>
+</li></ul>
+  
+  <div class="salsas"><p class="salsas-tit">Salsas</p><p class="salsas-lista"><span>BBQ</span><span>Mango</span><span>Tamarindo</span><span>Lemon pepper</span><span>Parmesano</span><span>BBQ hot</span><span>Mango habanero</span><span>Mango chipotle</span><span>Chipotle</span><span>Buffalo</span><span>Súper hot</span></p></div>
+</section><section class="cat" id="combos" data-cat="combos">
+  <h3 class="cat-tit">Combos</h3>
+  <p class="cat-nota">Cada combo incluye una Ballena Pacífico.</p>
+  <ul class="combos"><li class="item" data-buscar="Combo 1 8 alitas 1 orden de boneless ½ orden de dedos de queso 1 Ballena Pacífico"><a class="combo" href="#platillo-combo-1" data-id="combo-1">
+      <img class="combo-foto" src="fotos/combo-1-m.webp" srcset="fotos/combo-1-s.webp 420w, fotos/combo-1-m.webp 900w, fotos/combo-1.webp 1600w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo 1" loading="lazy" decoding="async">
+      <span class="combo-nom">Combo 1</span>
+      <span class="combo-lista"><span>8 alitas</span><span>1 orden de boneless</span><span>½ orden de dedos de queso</span><span>1 Ballena Pacífico</span></span>
+      <span class="combo-precio">$429</span></a></li><li class="item" data-buscar="Combo CHON 8 alitas 1 orden de boneless ½ orden de aros de cebolla ½ orden de dedos de queso ½ orden de papas gajo 1 Ballena Pacífico"><a class="combo" href="#platillo-combo-chon" data-id="combo-chon">
+      <img class="combo-foto" src="fotos/combo-chon-m.webp" srcset="fotos/combo-chon-s.webp 420w, fotos/combo-chon-m.webp 900w, fotos/combo-chon.webp 1600w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo CHON" loading="lazy" decoding="async">
+      <span class="combo-nom">Combo CHON</span>
+      <span class="combo-lista"><span>8 alitas</span><span>1 orden de boneless</span><span>½ orden de aros de cebolla</span><span>½ orden de dedos de queso</span><span>½ orden de papas gajo</span><span>1 Ballena Pacífico</span></span>
+      <span class="combo-precio">$545</span></a></li><li class="item" data-buscar="Combo 2 1 kg de alitas 1 orden de nachos sencillos 1 orden de boneless 1 orden de dedos de queso 1 orden de papas a la francesa 1 Ballena Pacífico"><a class="combo" href="#platillo-combo-2" data-id="combo-2">
+      <img class="combo-foto" src="fotos/combo-2-m.webp" srcset="fotos/combo-2-s.webp 420w, fotos/combo-2-m.webp 900w, fotos/combo-2.webp 1600w" sizes="(min-width: 900px) 30vw, 92vw" alt="Combo 2" loading="lazy" decoding="async">
+      <span class="combo-nom">Combo 2</span>
+      <span class="combo-lista"><span>1 kg de alitas</span><span>1 orden de nachos sencillos</span><span>1 orden de boneless</span><span>1 orden de dedos de queso</span><span>1 orden de papas a la francesa</span><span>1 Ballena Pacífico</span></span>
+      <span class="combo-precio">$895</span></a></li></ul>
+</section><section class="cat" id="chon-box" data-cat="chon-box">
+  <h3 class="cat-tit">CHON Box</h3>
+  <p class="cat-nota">Solo para llevar. Haz tu pedido y pasa por él.</p>
+  <div class="box-wrap">
+  <div class="box-foto"><img class="box-img" src="fotos/chon-box-m.webp" srcset="fotos/chon-box-s.webp 420w, fotos/chon-box-m.webp 900w, fotos/chon-box.webp 1600w" sizes="(min-width: 1000px) 38vw, 92vw" alt="CHON Box con hamburguesas, boneless y papas a la francesa" loading="lazy" decoding="async"></div>
+  <ul class="combos boxes"><li class="item" data-buscar="Box Personal box para llevar 1 hamburguesa o 1 burrito de pierna 200 g de papas a la francesa 8 alitas o ½ orden de boneless"><a class="combo" href="#platillo-box-personal" data-id="box-personal">
+      <span class="combo-nom">Personal</span>
+      <span class="box-pers">1 persona</span>
+      <span class="combo-lista"><span>1 hamburguesa o 1 burrito de pierna</span><span>200 g de papas a la francesa</span><span>8 alitas o ½ orden de boneless</span></span>
+      <span class="combo-precio">$205</span></a></li><li class="item" data-buscar="Box Pareja box para llevar 2 hamburguesas clásicas o 2 burritos de pierna 300 g de papas a la francesa 8 alitas o 1 orden de boneless"><a class="combo" href="#platillo-box-pareja" data-id="box-pareja">
+      <span class="combo-nom">Pareja</span>
+      <span class="box-pers">2 personas</span>
+      <span class="combo-lista"><span>2 hamburguesas clásicas o 2 burritos de pierna</span><span>300 g de papas a la francesa</span><span>8 alitas o 1 orden de boneless</span></span>
+      <span class="combo-precio">$305</span></a></li><li class="item" data-buscar="Box Mix box para llevar 1 hamburguesa 1 burrito de pierna 1 orden de boneless 8 alitas 400 g de papas a la francesa 10 aros de cebolla 5 dedos de queso"><a class="combo" href="#platillo-box-mix" data-id="box-mix">
+      <span class="combo-nom">Mix</span>
+      <span class="box-pers">3 a 4 personas</span>
+      <span class="combo-lista"><span>1 hamburguesa</span><span>1 burrito de pierna</span><span>1 orden de boneless</span><span>8 alitas</span><span>400 g de papas a la francesa</span><span>10 aros de cebolla</span><span>5 dedos de queso</span></span>
+      <span class="combo-precio">$525</span></a></li><li class="item" data-buscar="Box Amigos box para llevar 4 hamburguesas o 4 burritos de pierna, o mixto 500 g de papas a la francesa ½ kg de alitas a 2 salsas ½ kg de boneless a 2 salsas 10 aros de cebolla 5 dedos de queso"><a class="combo" href="#platillo-box-amigos" data-id="box-amigos">
+      <span class="combo-nom">Amigos</span>
+      <span class="box-pers">6 a 8 personas</span>
+      <span class="combo-lista"><span>4 hamburguesas o 4 burritos de pierna, o mixto</span><span>500 g de papas a la francesa</span><span>½ kg de alitas a 2 salsas</span><span>½ kg de boneless a 2 salsas</span><span>10 aros de cebolla</span><span>5 dedos de queso</span></span>
+      <span class="combo-precio">$659</span></a></li></ul>
+  </div>
+</section>
+    <section class="cat" id="extras" data-cat="extras">
+      <h3 class="cat-tit">Extras</h3>
+      <p class="cat-nota">Para sumar a cualquier platillo.</p>
+      <div class="extras-wrap"><div class="extra item" data-buscar="Pollo extra"><span><b>Pollo</b><small>100 g</small></span><span>$75</span></div><div class="extra item" data-buscar="Camarón extra"><span><b>Camarón</b><small>100 g</small></span><span>$85</span></div><div class="extra item" data-buscar="Pulpo extra"><span><b>Pulpo</b><small>100 g</small></span><span>$105</span></div><div class="extra item" data-buscar="Arroz extra"><span><b>Arroz</b><small>250 g</small></span><span>$35</span></div><div class="extra item" data-buscar="Papa cambray extra"><span><b>Papa cambray</b><small>250 g</small></span><span>$55</span></div><div class="extra item" data-buscar="Elote extra"><span><b>Elote</b><small>1 pieza</small></span><span>$55</span></div><div class="extra item" data-buscar="Jamón o salchicha extra"><span><b>Jamón o salchicha</b><small>100 g</small></span><span>$35</span></div><div class="extra item" data-buscar="Queso manchego extra"><span><b>Queso manchego</b><small>100 g</small></span><span>$55</span></div><div class="extra item" data-buscar="Frijoles extra"><span><b>Frijoles</b><small>4 oz</small></span><span>$25</span></div><div class="extra item" data-buscar="Salsa de snack extra extra"><span><b>Salsa de snack extra</b><small>4 oz</small></span><span>$29</span></div><div class="extra item" data-buscar="Tocino extra"><span><b>Tocino</b><small>50 g</small></span><span>$35</span></div><div class="extra item" data-buscar="Pepperoni extra"><span><b>Pepperoni</b><small>50 g</small></span><span>$35</span></div><div class="extra item" data-buscar="Chorizo Corona extra"><span><b>Chorizo Corona</b><small>1 pieza</small></span><span>$35</span></div><div class="extra item" data-buscar="Arrachera extra"><span><b>Arrachera</b><small>100 g</small></span><span>$85</span></div><div class="extra item" data-buscar="Vegetales extra"><span><b>Vegetales</b><small>Zanahoria y apio</small></span><span>$15</span></div></div>
+    </section>
+    <p class="vacio" id="vacio" hidden>No está en la carta. Prueba con camarón, pulpo, aguachile o boneless.</p>
+    <div class="pie-carta"><p>*Todos nuestros gramajes se muestran en producto terminado; la proteína se calcula en crudo.</p><p>Los platillos con <svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg> llevan flama en la carta impresa.</p></div>
+  </div>
+</section>
+
+<section class="franja" id="sucursales" aria-labelledby="suc-t">
+  <div class="ancho"><h2 id="suc-t">Visítanos</h2></div>
+  <div class="franja-in ancho">
+    <div><p class="intro-suc">Para comer ahí, al aire libre o para llevar.</p></div>
+    <div><article class="suc">
+  <h3 class="suc-nom">CHON</h3>
+  <dl class="suc-datos">
+    <div><dt>Dirección</dt><dd>Av. Jacarandas 191, Col. Versalles Sur, Tepic, Nayarit, 63138</dd></div>
+    
+    <div><dt>Teléfono</dt><dd><a href="tel:3111814797">311 181 4797</a></dd></div>
+    <div><dt>WhatsApp</dt><dd><a href="https://wa.me/523112031030" target="_blank" rel="noopener">311 203 1030</a></dd></div>
+    <div class="suc-ancho"><dt>El lugar</dt><dd>Ambiente relajado, 12 pantallas con eventos deportivos, mesas al aire libre y servicio para llevar. Mariscos desde la 1:30 p. m.</dd></div>
+  </dl>
+  <a class="btn borde" href="https://www.google.com/maps/search/?api=1&amp;query=CHON%2C%20Av.%20Jacarandas%20191%2C%20Col.%20Versalles%20Sur%2C%20Tepic%2C%20Nayarit%2C%2063138" target="_blank" rel="noopener">Cómo llegar</a>
+</article></div>
+  </div>
+</section>
+
+<section class="reservar" id="reservar" aria-labelledby="res-t">
+  <img class="reservar-foto" src="fotos/reservar-m.webp" srcset="fotos/reservar-m.webp 900w, fotos/reservar.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" alt="Margarita frappé con limón y hierbabuena en CHON" loading="lazy">
+  <div class="reservar-form">
+    <h2 id="res-t">Reserva tu mesa</h2>
+    <p class="lead">Llena la solicitud y CHON te confirma la mesa. Hasta que te respondan, la mesa no queda apartada.</p>
+    <form id="form" novalidate>
+      <div class="campos">
+        <div class="campo ancho2"><label for="r-nombre">Nombre</label><input id="r-nombre" autocomplete="name" required><span class="err" id="e-nombre"></span></div>
+        <div class="campo"><label for="r-tel">Teléfono</label><input id="r-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required><span class="err" id="e-tel"></span></div>
+        <div class="campo"><label id="l-personas">Personas</label><div class="personas"><button type="button" id="p-menos" aria-label="Una persona menos">−</button><output id="r-personas" aria-labelledby="l-personas">2</output><button type="button" id="p-mas" aria-label="Una persona más">+</button></div></div>
+        <div class="campo"><label for="r-fecha">Fecha</label><input id="r-fecha" type="date" required><span class="err" id="e-fecha"></span></div>
+        <div class="campo"><label for="r-hora">Hora</label><input id="r-hora" type="time" step="1800" required><span class="err" id="e-hora"></span></div>
+        <div class="campo ancho2"><label for="r-notas">Comentarios</label><textarea id="r-notas" rows="2" placeholder="Cumpleaños, silla para bebé, un platillo que te interesa"></textarea></div>
+      </div>
+      <div class="enviar"><button class="btn rojo" type="submit">Solicitar reservación</button><small>Es una solicitud: la mesa queda confirmada cuando CHON responde.</small></div>
+    </form>
+    <div class="estado" id="estado" hidden></div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-marca"><img src="marca/logo.webp" alt="" width="140" height="140"><span>CHON</span></div>
+    <div class="pie-cols">
+      <div><h3>La carta</h3><a href="#entradas">Entradas</a><br><a href="#para-empezar">Para empezar</a><br><a href="#ceviches-y-tostadas">Ceviches y tostadas</a><br><a href="#aguachiles">Aguachiles</a><br><a href="#botana-de-camaron">Botana de camarón</a><br><a href="#especialidades-del-mar">Especialidades del mar</a><br><a href="#pizza">Pizza</a><br><a href="#de-carne">De carne</a><br><a href="#pasta">Pasta</a><br><a href="#hamburguesas">Hamburguesas</a><br><a href="#snacks">Snacks</a><br><a href="#combos">Combos</a><br><a href="#chon-box">CHON Box</a><br><a href="#extras">Extras</a></div>
+      <div><h3>Contacto</h3>Av. Jacarandas 191, Col. Versalles Sur<br>Tepic, Nayarit, 63138<br>Tel. 311 181 4797<br><a href="https://wa.me/523112031030" target="_blank" rel="noopener">WhatsApp 311 203 1030</a><br><a href="mailto:choncomedorbar@gmail.com">choncomedorbar@gmail.com</a></div>
+      <div><h3>Redes</h3><a href="https://www.instagram.com/choncomedorbar/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/chonbbq" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <details>
+      <summary>Créditos de fotografía</summary>
+      <p style="margin-top:10px">Las fotos de la portada, de «Así se sirve en CHON» de 8 platillos y del CHON Box son de CHON, tomadas de sus redes. Donde todavía no hay foto propia se usa una foto de referencia de Wikimedia Commons, elegida por platillo:</p>
+      <ul class="creditos"><li>Queso fundido: <a href="https://commons.wikimedia.org/wiki/File:Queso_fundido_con_chorizo_-_Puebla.jpg" target="_blank" rel="noopener">MX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Guacamole: <a href="https://commons.wikimedia.org/wiki/File:Los_Molcajetes_Bar_%26_Grill_-_February_2025_-_Sarah_Stierch_02.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Jugo Mendigo: <a href="https://commons.wikimedia.org/wiki/File:Coctel_de_camaron.jpg" target="_blank" rel="noopener">MrXYZ9x</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Chicharrón de rib eye: <a href="https://commons.wikimedia.org/wiki/File:Aguachile_y_chicharron_con_rib_eye.jpg" target="_blank" rel="noopener">Photo.MarioVG</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Camarón, champiñón y pulpo al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Kiremitte_karides.jpg" target="_blank" rel="noopener">E4024</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Empanadas: <a href="https://commons.wikimedia.org/wiki/File:Empanadas_argentinas_de_carne_(fritas).jpg" target="_blank" rel="noopener">Horacio Cambeiro</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li><li>Flautas de camarón: <a href="https://commons.wikimedia.org/wiki/File:Flautas_guacamole_tortillas.jpg" target="_blank" rel="noopener">Jon Sullivan</a>, Public domain</li><li>Carnes frías: <a href="https://commons.wikimedia.org/wiki/File:Charcuterie_board-detail-03.jpg" target="_blank" rel="noopener">Myotus</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Ceviche CHON: <a href="https://commons.wikimedia.org/wiki/File:Ceviche_tostada_de_camarones.jpg" target="_blank" rel="noopener">T.Tseng</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Ceviche de pescado molido: <a href="https://commons.wikimedia.org/wiki/File:Ceviche_yucateco,_Mazatl%C3%A1n,_6_de_diciembre_de_2022_02.jpg" target="_blank" rel="noopener">The New Foxy</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Ceviche de camarón seco: <a href="https://commons.wikimedia.org/wiki/File:Ceviche_de_camar%C3%B3n_con_pepino_y_cebolla_morada.jpg" target="_blank" rel="noopener">Pequeño mar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Tostada al gusto: <a href="https://commons.wikimedia.org/wiki/File:Tostada_de_at%C3%BAn_de_Contramar_(cropped).jpg" target="_blank" rel="noopener">COMMS RedContramar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Aguachile: <a href="https://commons.wikimedia.org/wiki/File:Aguachile_verde.jpg" target="_blank" rel="noopener">Pequeño mar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Acaponeta: <a href="https://commons.wikimedia.org/wiki/File:Fried_shrimp_variations.jpg" target="_blank" rel="noopener">Rachmaninoff</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Giny: <a href="https://commons.wikimedia.org/wiki/File:MC_%E6%BE%B3%E9%96%80_Macau_%E8%B7%AF%E6%B0%B9_Cotai_%E8%90%AC%E8%B1%AA%E9%85%92%E5%BA%97_JW_Marriott_Hotel_Macao_%E5%90%8D%E5%BB%9A%E9%83%BD%E5%8C%AF_Urban_Kitchen_Restaurant_%E8%87%AA%E5%8A%A9%E5%8D%88%E9%A4%90_lunch_buffet_food_seafood_fried_shrimp_prawn_March_2026_N13P_01.jpg" target="_blank" rel="noopener">MCMAZ Lunggma</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Al ajo: <a href="https://commons.wikimedia.org/wiki/File:Rock_shrimp_in_garlic_lemon_butter_sauce,_with_crostini_-_San_Francisco,_CA.jpg" target="_blank" rel="noopener">Daderot</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Gambas_al_ajillo,_2024.jpg" target="_blank" rel="noopener">Juan Emilio Prades Bel</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Al vapor: <a href="https://commons.wikimedia.org/wiki/File:A_bowl_of_boiled_shrimp.jpg" target="_blank" rel="noopener">Jud McCranie</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Charola CHON: <a href="https://commons.wikimedia.org/wiki/File:SnackplatterArista.JPG" target="_blank" rel="noopener">AlejandroLinaresGarcia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>Camarones Momia: <a href="https://commons.wikimedia.org/wiki/File:Bacon_Wrapped_Shrimp_Skewers_at_The_Revel_Patio_Grill.jpg" target="_blank" rel="noopener">Revelpatiogrill</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Camarones CHON: <a href="https://commons.wikimedia.org/wiki/File:Hong_kong_style_cheese_shirmp.jpg" target="_blank" rel="noopener">Peachyeung316</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Empanizados: <a href="https://commons.wikimedia.org/wiki/File:Camarones_empanizados_-_August_2023_-_Sarah_Stierch.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Camarones y pulpo al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Pulpo_cocido_-_Ajo_y_Patatas.JPG" target="_blank" rel="noopener">Tamorlan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>A la Diabla: <a href="https://commons.wikimedia.org/wiki/File:Los_Molcajetes_Bar_%26_Grill_-_March_2023_-_Sarah_Stierch_06.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Shrimp_pizza.jpg" target="_blank" rel="noopener">Jon Sullivan</a>, Public domain</li><li>Tropical: <a href="https://commons.wikimedia.org/wiki/File:Hawaiian_pizza_in_Sapporo,_Japan.jpg" target="_blank" rel="noopener">ノボホショコロトソ</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Mexa: <a href="https://commons.wikimedia.org/wiki/File:Pizza_from_Rooftop_Pizza_restaurant.jpg" target="_blank" rel="noopener">Jeremy Noble from St. Paul, United States</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Toscana: <a href="https://commons.wikimedia.org/wiki/File:Rossa_pizza_23_January_2025_Trattoria_%26_Dolci_Solaire_Resort_NorthC.jpg" target="_blank" rel="noopener">Autor desconocido</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Carnívora: <a href="https://commons.wikimedia.org/wiki/File:Sammy%27s_Pizza_Falher_Alberta_Meat_Lovers_Pizza_(10354092396).jpg" target="_blank" rel="noopener">Elsie Hui</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Boneless: <a href="https://commons.wikimedia.org/wiki/File:Pieology_Hickory_BBQ_Chicken_Pizza_(31965598124).jpg" target="_blank" rel="noopener">Willis Lam</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li>Pepperoni: <a href="https://commons.wikimedia.org/wiki/File:All_Good_pizza_(38501728345).jpg" target="_blank" rel="noopener">Dale Cruse from San Francisco, CA, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Hawaiana: <a href="https://commons.wikimedia.org/wiki/File:Hawaiian_pizza_image.jpg" target="_blank" rel="noopener">Elsie Hui</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Vegetariana: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_pizza_food.jpg" target="_blank" rel="noopener">Waran R Samay</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Arrachera CHON: <a href="https://commons.wikimedia.org/wiki/File:Homemade_Grilled_Skirt_Steak_05-24-2021.jpg" target="_blank" rel="noopener">Gatorfan252525</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Quesadillas con carne: <a href="https://commons.wikimedia.org/wiki/File:At_Long_Island_2023_267.jpg" target="_blank" rel="noopener">Photograph by Mike Peel (www.mikepeel.net).</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Pepito de asada o pollo: <a href="https://commons.wikimedia.org/wiki/File:O%E2%80%99Connor_Steak_Sandwich,_Sorrento_Beach_Club,_2026_(02).jpg" target="_blank" rel="noopener">Bahnfrend</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Alfredo: <a href="https://commons.wikimedia.org/wiki/File:Shrimp_Fettucini_Alfredo.jpg" target="_blank" rel="noopener">Autor desconocido</a>, Public domain</li><li>Bolognesa: <a href="https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim_2.jpg" target="_blank" rel="noopener">Triplec85</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Milaness: <a href="https://commons.wikimedia.org/wiki/File:Milanesas_con_fideos_tallarines_argentinos.jpg" target="_blank" rel="noopener">Horacio Cambeiro</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>Hamburguesa de camarón: <a href="https://commons.wikimedia.org/wiki/File:KFC_Shrimp_Burger_2007.jpg" target="_blank" rel="noopener">Kham Tran - www.khamtran.com</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li><li>Hamburguesa especial: <a href="https://commons.wikimedia.org/wiki/File:2019-02-15_20_51_38_A_bacon_cheeseburger_and_french_fries_at_the_Applebee%27s_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg" target="_blank" rel="noopener">Famartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Hamburguesa de pollo empanizado: <a href="https://commons.wikimedia.org/wiki/File:McDonalds_Buttermilk_Crispy_Chicken_Sandwich.jpg" target="_blank" rel="noopener">Checkingfax</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>Papas: <a href="https://commons.wikimedia.org/wiki/File:Truffle_oil_french_fries_(33024792848).jpg" target="_blank" rel="noopener">Tony Webster from Minneapolis, Minnesota, United States</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li>Dedos de queso: <a href="https://commons.wikimedia.org/wiki/File:Applebee%27s_Mozzarella_Sticks_-_December_2023_-_Sarah_Stierch.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Aros de cebolla: <a href="https://commons.wikimedia.org/wiki/File:Flickr_pancakejess_677476794--Onion_rings.jpg" target="_blank" rel="noopener">Jess Sawrey from Los Angeles, California, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Nachos: <a href="https://commons.wikimedia.org/wiki/File:Nachos_with_sour_cream,_salsa_and_guacamole.jpg" target="_blank" rel="noopener">Wiki.cullin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Combo 1: <a href="https://commons.wikimedia.org/wiki/File:Hot_wings_in_Turku.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Combo CHON: <a href="https://commons.wikimedia.org/wiki/File:Gfp-sampler-platter.jpg" target="_blank" rel="noopener">Yinan Chen</a>, <a href="https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/" target="_blank" rel="noopener">Public Domain</a></li><li>Gaoneras de rib eye: <a href="https://commons.wikimedia.org/wiki/File:Tacos_de_Arrachera.jpg" target="_blank" rel="noopener">T.Tseng</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Combo 2: <a href="https://commons.wikimedia.org/wiki/File:Dinner_in_Brewhouse_%26_Kitchen,_Worthing_2025-11-11.jpg" target="_blank" rel="noopener">Andy Li</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li></ul>
+    </details>
+    <div class="pie-final"><p>© 2026 CHON. Precios en pesos mexicanos según la carta 2026.</p><p>Experiencia digital por Vantia</p></div>
+  </div>
+</footer>
+
+<dialog class="det" id="det" aria-labelledby="det-nom">
+  <button class="det-cerrar" type="button" id="det-cerrar" aria-label="Cerrar">✕</button>
+  <div class="det-in">
+    <div class="det-foto"><img id="det-img" alt=""><span class="det-cred" id="det-cred"></span></div>
+    <div class="det-txt" id="det-txt"></div>
+  </div>
+</dialog>
+
+<script type="application/json" id="datos">{"P":{"queso-fundido":{"n":"Queso fundido","c":"Entradas","g":"","d":"","p":"$129","pr":"","i":[],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"queso-fundido","cr":"Foto de referencia: MX · CC BY-SA 4.0","gr":false},"guacamole":{"n":"Guacamole","c":"Entradas","g":"","d":"","p":"$65","pr":"","i":[],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"guacamole","cr":"Foto de referencia: Missvain · CC0","gr":false},"jugo-mendigo":{"n":"Jugo Mendigo","c":"Entradas","g":"","d":"","p":"$35","pr":"","i":[],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"jugo-mendigo","cr":"Foto de referencia: MrXYZ9x · CC BY-SA 4.0","gr":false},"chicharron-de-rib-eye":{"n":"Chicharrón de rib eye","c":"Para empezar","g":"","d":"Chicharrón de rib eye sobre una cama de guacamole y pepinos frescos. Se acompaña con tortillas.","p":"$169","pr":"200 g","i":["Rib eye","Guacamole","Pepino fresco","Tortillas"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"chicharron-de-rib-eye","cr":"Foto de referencia: Photo.MarioVG · CC BY-SA 4.0","gr":true},"camaron-champinon-pulpo-al-ajillo":{"n":"Camarón, champiñón y pulpo al ajillo","c":"Para empezar","g":"","d":"Camarones, pulpo y champiñones guisados al ajillo con un toque de limón. Acompañados de pan y mantequilla.","p":"$195","pr":"300 g","i":["Camarón","Pulpo","Champiñón","Ajillo","Limón","Pan","Mantequilla"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"camaron-champinon-pulpo-al-ajillo","cr":"Foto de referencia: E4024 · CC BY-SA 4.0","gr":true},"tacos-gobernador":{"n":"Tacos Gobernador","c":"Para empezar","g":"","d":"Tacos rellenos de camarón en guiso de jitomate, cebolla y chile serrano, con queso fundido.","p":"$145","pr":"3 piezas","i":["Camarón","Jitomate","Cebolla","Chile serrano","Queso fundido"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"tacos-gobernador","cr":"Foto: CHON","gr":false},"empanadas":{"n":"Empanadas","c":"Para empezar","g":"","d":"De camarón o de pulpo, naturales o con queso. También solo de queso.","p":"desde $45","pr":"1 pieza","i":["Camarón","Pulpo","Queso"],"v":{"t":"Elige tu empanada","o":[["Camarón · Natural","$50"],["Camarón · Con queso","$60"],["Pulpo · Natural","$85"],["Pulpo · Con queso","$95"],["Solo queso","$45"]]},"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"empanadas","cr":"Foto de referencia: Horacio Cambeiro · CC BY 3.0","gr":false},"flautas-de-camaron":{"n":"Flautas de camarón","c":"Para empezar","g":"","d":"Tortillas doradas rellenas de camarón, con ralladura de pepino y zanahoria, bañadas en salsa y guacamole.","p":"$95","pr":"3 piezas","i":["Camarón","Tortilla dorada","Pepino","Zanahoria","Salsa","Guacamole"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"flautas-de-camaron","cr":"Foto de referencia: Jon Sullivan · Public domain","gr":false},"carnes-frias":{"n":"Carnes frías","c":"Para empezar","g":"","d":"Jamón, salchicha, queso manchego y aceitunas.","p":"$129","pr":"","i":["Jamón","Salchicha","Queso manchego","Aceitunas"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"carnes-frias","cr":"Foto de referencia: Myotus · CC BY 4.0","gr":false},"ceviche-chon":{"n":"Ceviche CHON","c":"Ceviches y tostadas","g":"","d":"Camarón cocido, crudo y frito, pulpo y atún, bañados en salsa de la casa con cebolla y pepino.","p":"$229","pr":"600 g","i":["Camarón cocido","Camarón crudo","Camarón frito","Pulpo","Atún","Salsa de la casa","Cebolla","Pepino"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"ceviche-chon","cr":"Foto de referencia: T.Tseng · CC BY 2.0","gr":true},"ceviche-de-pescado-molido":{"n":"Ceviche de pescado molido","c":"Ceviches y tostadas","g":"","d":"Molido de sierra con zanahoria, cebolla y cilantro.","p":"$155","pr":"400 g","i":["Sierra","Zanahoria","Cebolla","Cilantro"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"ceviche-de-pescado-molido","cr":"Foto de referencia: The New Foxy · CC0","gr":true},"ceviche-de-camaron-seco":{"n":"Ceviche de camarón seco","c":"Ceviches y tostadas","g":"","d":"Camarón seco molido con zanahoria, cebolla y pepino.","p":"$185","pr":"400 g","i":["Camarón seco","Zanahoria","Cebolla","Pepino"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"ceviche-de-camaron-seco","cr":"Foto de referencia: Pequeño mar · CC BY-SA 4.0","gr":true},"tostada-de-nada":{"n":"Tostada de Nada","c":"Ceviches y tostadas","g":"","d":"Cama de ceviche de pescado con camarón frito, cocido y crudo, pulpo y atún, con cebolla, pepino y aguacate.","p":"$195","pr":"450 g","i":["Ceviche de pescado","Camarón","Pulpo","Atún","Cebolla","Pepino","Aguacate"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"tostada-de-nada","cr":"Foto: CHON","gr":true},"tostada-al-gusto":{"n":"Tostada al gusto","c":"Ceviches y tostadas","g":"","d":"Arma tu tostada con la proteína que prefieras.","p":"desde $55","pr":"100 g","i":[],"v":{"t":"Elige tu tostada","o":[["Camarón","$65"],["Ceviche de pescado molido","$55"],["Pulpo","$105"],["Atún","$75"]]},"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"tostada-al-gusto","cr":"Foto de referencia: COMMS RedContramar · CC BY-SA 4.0","gr":true},"aguachile":{"n":"Aguachile","c":"Aguachiles","g":"","d":"En cuatro versiones: verde, negro, rojo y mango habanero.","p":"$260","pr":"250 g","i":[],"v":null,"e":[["Elige tu aguachile",["Verde","Negro","Rojo","Mango habanero"]]],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"aguachile","cr":"Foto de referencia: Pequeño mar · CC BY-SA 4.0","gr":true},"acaponeta":{"n":"Acaponeta","c":"Botana de camarón","g":"","d":"Un clásico para botanear. Camarones enharinados y fritos.","p":"$235","pr":"500 g","i":["Camarón","Harina"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"acaponeta","cr":"Foto de referencia: Rachmaninoff · CC BY-SA 4.0","gr":true},"cucaracha":{"n":"Cucaracha","c":"Botana de camarón","g":"","d":"Camarones fritos a punto de chicharrón con chile seco.","p":"$235","pr":"500 g","i":["Camarón","Chile seco"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"cucaracha","cr":"Foto: CHON","gr":true},"giny":{"n":"Giny","c":"Botana de camarón","g":"","d":"Nuestra versión de zarandeados. Camarones adobados en salsa, con un toque de mayonesa y mezcla de chiles.","p":"$265","pr":"500 g","i":["Camarón","Salsa","Mayonesa","Mezcla de chiles"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"giny","cr":"Foto de referencia: MCMAZ Lunggma · CC0","gr":true},"al-ajo":{"n":"Al ajo","c":"Botana de camarón","g":"","d":"Los que no pueden faltar. Camarones guisados con mucho ajo y mantequilla.","p":"$235","pr":"500 g","i":["Camarón","Ajo","Mantequilla"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"al-ajo","cr":"Foto de referencia: Daderot · CC0","gr":true},"al-ajillo":{"n":"Al ajillo","c":"Botana de camarón","g":"","d":"Los favoritos. Camarones guisados al ajillo con un toque de limón.","p":"$235","pr":"500 g","i":["Camarón","Ajillo","Limón"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"al-ajillo","cr":"Foto de referencia: Juan Emilio Prades Bel · CC BY 4.0","gr":true},"cajun":{"n":"Cajún","c":"Botana de camarón","g":"","d":"Camarones guisados en salsa tipo cajún con elote y papa.","p":"$265","pr":"500 g","i":["Camarón","Salsa tipo cajún","Elote","Papa"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"cajun","cr":"Foto: CHON","gr":true},"al-vapor":{"n":"Al vapor","c":"Botana de camarón","g":"","d":"No necesitan presentación… Pide tu salsa aguachile favorita para acompañar.","p":"$235","pr":"500 g","i":[],"v":null,"e":[["Salsa aguachile para acompañar",["Verde","Negro","Rojo","Mango habanero"]]],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"al-vapor","cr":"Foto de referencia: Jud McCranie · CC BY-SA 4.0","gr":true},"charola-chon":{"n":"Charola CHON","c":"Botana de camarón","g":"","d":"Para compartir: tres botanas de camarón a elegir, flautas, empanadas, arroz y papas cambray.","p":"$955","pr":"","i":[],"v":null,"e":[],"s":false,"in":["3 botanas de camarón a elegir","3 flautas de camarón","3 empanadas de camarón","1 orden de arroz","1 orden de papas cambray"],"no":["Las botanas Cajún y Giny no aplican en la charola."],"f":false,"et":"","foto":"charola-chon","cr":"Foto de referencia: AlejandroLinaresGarcia · CC BY-SA 3.0","gr":false},"camarones-momia":{"n":"Camarones Momia","c":"Especialidades del mar","g":"","d":"Camarones envueltos en tocino, rellenos de queso mozzarella.","p":"$235","pr":"250 g","i":["Camarón","Tocino","Queso mozzarella"],"v":null,"e":[],"s":false,"in":[],"no":["Acompañadas de arroz blanco, papas cambray con mantequilla o ensalada."],"f":false,"et":"","foto":"camarones-momia","cr":"Foto de referencia: Revelpatiogrill · CC0","gr":true},"camarones-chon":{"n":"Camarones CHON","c":"Especialidades del mar","g":"","d":"Camarones en crema de ajo, gratinados.","p":"$235","pr":"250 g","i":["Camarón","Crema de ajo"],"v":null,"e":[],"s":false,"in":[],"no":["Acompañadas de arroz blanco, papas cambray con mantequilla o ensalada."],"f":false,"et":"","foto":"camarones-chon","cr":"Foto de referencia: Peachyeung316 · CC BY-SA 4.0","gr":true},"empanizados":{"n":"Empanizados","c":"Especialidades del mar","g":"","d":"Camarones en corte mariposa cubiertos de pan y fritos.","p":"$235","pr":"250 g","i":["Camarón en corte mariposa","Pan"],"v":null,"e":[],"s":false,"in":[],"no":["Acompañadas de arroz blanco, papas cambray con mantequilla o ensalada."],"f":false,"et":"","foto":"empanizados","cr":"Foto de referencia: Missvain · CC BY 4.0","gr":true},"camarones-y-pulpo-al-ajillo":{"n":"Camarones y pulpo al ajillo","c":"Especialidades del mar","g":"","d":"Camarones y pulpo guisados al ajillo con un toque de limón.","p":"$255","pr":"250 g","i":["Camarón","Pulpo","Ajillo","Limón"],"v":null,"e":[],"s":false,"in":[],"no":["Acompañadas de arroz blanco, papas cambray con mantequilla o ensalada."],"f":false,"et":"","foto":"camarones-y-pulpo-al-ajillo","cr":"Foto de referencia: Tamorlan · CC BY-SA 3.0","gr":true},"a-la-diabla":{"n":"A la Diabla","c":"Especialidades del mar","g":"","d":"Camarones pelados guisados en chile y salsa de tomate con un toque de mantequilla.","p":"$235","pr":"250 g","i":["Camarón","Chile","Salsa de tomate","Mantequilla"],"v":null,"e":[],"s":false,"in":[],"no":["Acompañadas de arroz blanco, papas cambray con mantequilla o ensalada."],"f":false,"et":"","foto":"a-la-diabla","cr":"Foto de referencia: Missvain · CC BY 4.0","gr":true},"pizza-al-ajillo":{"n":"Al ajillo","c":"Pizza","g":"Las de camarón","d":"Camarón, pulpo y champiñón al ajillo.","p":"$249","pr":"","i":["Camarón","Pulpo","Champiñón","Ajillo"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"pizza-al-ajillo","cr":"Foto de referencia: Jon Sullivan · Public domain","gr":false},"pizza-tropical":{"n":"Tropical","c":"Pizza","g":"Las de camarón","d":"Camarón, tocino y piña.","p":"$239","pr":"","i":["Camarón","Tocino","Piña"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pizza-tropical","cr":"Foto de referencia: ノボホショコロトソ · CC BY 4.0","gr":false},"pizza-mexa":{"n":"Mexa","c":"Pizza","g":"Especialidades","d":"Arrachera, chorizo, cebolla morada, jalapeños y aderezo de cilantro.","p":"$239","pr":"","i":["Arrachera","Chorizo","Cebolla morada","Jalapeño","Aderezo de cilantro"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"pizza-mexa","cr":"Foto de referencia: Jeremy Noble from St. Paul, United States · CC BY 2.0","gr":false},"pizza-toscana":{"n":"Toscana","c":"Pizza","g":"Especialidades","d":"Jamón serrano, queso Philadelphia y arúgula.","p":"$239","pr":"","i":["Jamón serrano","Queso Philadelphia","Arúgula"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pizza-toscana","cr":"Foto de referencia: Autor desconocido · CC BY-SA 4.0","gr":false},"pizza-carnivora":{"n":"Carnívora","c":"Pizza","g":"Especialidades","d":"Pepperoni, salami y carne molida.","p":"$239","pr":"","i":["Pepperoni","Salami","Carne molida"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pizza-carnivora","cr":"Foto de referencia: Elsie Hui · CC BY 2.0","gr":false},"pizza-boneless":{"n":"Boneless","c":"Pizza","g":"Especialidades","d":"Boneless bañados en salsa BBQ con aderezo de la casa.","p":"$239","pr":"","i":["Boneless","Salsa BBQ","Aderezo de la casa"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":true,"et":"","foto":"pizza-boneless","cr":"Foto de referencia: Willis Lam · CC BY-SA 2.0","gr":false},"pizza-pepperoni":{"n":"Pepperoni","c":"Pizza","g":"Clásicas","d":"Clásica de pepperoni y mozzarella.","p":"$199","pr":"","i":["Pepperoni","Mozzarella"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pizza-pepperoni","cr":"Foto de referencia: Dale Cruse from San Francisco, CA, USA · CC BY 2.0","gr":false},"pizza-hawaiana":{"n":"Hawaiana","c":"Pizza","g":"Clásicas","d":"Jamón y piña.","p":"$199","pr":"","i":["Jamón","Piña"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pizza-hawaiana","cr":"Foto de referencia: Elsie Hui · CC BY 2.0","gr":false},"pizza-vegetariana":{"n":"Vegetariana","c":"Pizza","g":"Clásicas","d":"Champiñones, elote, cebolla y chile morrón.","p":"$189","pr":"","i":["Champiñón","Elote","Cebolla","Chile morrón"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pizza-vegetariana","cr":"Foto de referencia: Waran R Samay · CC BY 4.0","gr":false},"costillar-bbq":{"n":"Costillar BBQ","c":"De carne","g":"","d":"Costillar de cerdo corte St. Louis, acompañado de papas a la francesa y elote amarillo.","p":"$199","pr":"500 g","i":["Costillar de cerdo St. Louis","BBQ","Papas a la francesa","Elote amarillo"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"costillar-bbq","cr":"Foto: CHON","gr":true},"gaoneras-de-rib-eye":{"n":"Gaoneras de rib eye","c":"De carne","g":"","d":"Tortilla con gaonera de rib eye, acompañada de salsa y guacamole.","p":"$155","pr":"3 piezas","i":["Rib eye","Tortilla","Salsa","Guacamole"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"gaoneras-de-rib-eye","cr":"Foto de referencia: T.Tseng · CC BY 2.0","gr":false},"arrachera-chon":{"n":"Arrachera CHON","c":"De carne","g":"","d":"Carne de arrachera servida con una quesadilla de harina y papas a la francesa.","p":"$195","pr":"200 g","i":["Arrachera","Quesadilla de harina","Papas a la francesa"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"arrachera-chon","cr":"Foto de referencia: Gatorfan252525 · CC BY-SA 4.0","gr":true},"fajitas-mixtas":{"n":"Fajitas mixtas","c":"De carne","g":"","d":"Mezcla de carne, pollo y camarón salteados con pimientos y cebolla. Se acompaña con frijoles aguaditos.","p":"$185","pr":"450 g","i":["Carne","Pollo","Camarón","Pimiento","Cebolla","Frijoles aguaditos"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"fajitas-mixtas","cr":"Foto: CHON","gr":true},"quesadillas-con-carne":{"n":"Quesadillas con carne","c":"De carne","g":"","d":"Quesadilla gigante de harina, rellena de jugosa carne de res. Se acompaña de salsa y guacamole.","p":"$149","pr":"1 pieza","i":["Tortilla de harina","Carne de res","Salsa","Guacamole"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"quesadillas-con-carne","cr":"Foto de referencia: Photograph by Mike Peel (www.mikepeel.net). · CC BY-SA 4.0","gr":false},"pepito-de-asada-o-pollo":{"n":"Pepito de asada o pollo","c":"De carne","g":"","d":"Pan pepito aderezado, relleno de carne gratinada con queso manchego. Se acompaña de papas a la francesa.","p":"$139","pr":"","i":["Pan pepito","Queso manchego","Papas a la francesa"],"v":null,"e":[["Elige tu relleno",["Asada","Pollo"]]],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pepito-de-asada-o-pollo","cr":"Foto de referencia: Bahnfrend · CC BY-SA 4.0","gr":false},"pasta-alfredo":{"n":"Alfredo","c":"Pasta","g":"","d":"Fettuccine en salsa Alfredo.","p":"desde $139","pr":"","i":["Fettuccine","Salsa Alfredo"],"v":{"t":"Elige tu proteína","o":[["Camarón","$159"],["Pollo","$139"]]},"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pasta-alfredo","cr":"Foto de referencia: Autor desconocido · Public domain","gr":false},"pasta-bolognesa":{"n":"Bolognesa","c":"Pasta","g":"","d":"Espagueti en salsa bolognesa: carne molida con salsa de tomate y especias.","p":"$139","pr":"","i":["Espagueti","Carne molida","Salsa de tomate","Especias"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pasta-bolognesa","cr":"Foto de referencia: Triplec85 · CC BY-SA 4.0","gr":false},"pasta-milaness":{"n":"Milaness","c":"Pasta","g":"","d":"Espagueti cremoso de tocino con milanesa de pollo y un toque de hojuelas de chile.","p":"$169","pr":"","i":["Espagueti","Tocino","Milanesa de pollo","Hojuelas de chile"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"pasta-milaness","cr":"Foto de referencia: Horacio Cambeiro · CC BY-SA 3.0","gr":false},"hamburguesa-de-camaron":{"n":"Hamburguesa de camarón","c":"Hamburguesas","g":"","d":"100 g de camarón, queso manchego, pimiento verde, tocino y cebolla. Con papas.","p":"$189","pr":"","i":["Camarón","Queso manchego","Pimiento verde","Tocino","Cebolla","Papas"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"hamburguesa-de-camaron","cr":"Foto de referencia: Kham Tran - www.khamtran.com · CC BY 3.0","gr":false},"hamburguesa-especial":{"n":"Hamburguesa especial","c":"Hamburguesas","g":"","d":"150 g de carne al grill con champiñones, tocino y queso gratinado, con cebolla, aguacate, jitomate y lechuga. Elige las papas de tu preferencia.","p":"$179","pr":"","i":["Carne al grill","Champiñón","Tocino","Queso gratinado","Cebolla","Aguacate","Jitomate","Lechuga"],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"¡La favorita!","foto":"hamburguesa-especial","cr":"Foto de referencia: Famartin · CC BY-SA 4.0","gr":false},"hamburguesa-de-pollo-empanizado":{"n":"Hamburguesa de pollo empanizado","c":"Hamburguesas","g":"","d":"Pechuga empanizada natural o con salsa BBQ. Con papas.","p":"$149","pr":"","i":["Pechuga empanizada","Papas"],"v":null,"e":[["Elige tu pechuga",["Natural","Con salsa BBQ"]]],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"hamburguesa-de-pollo-empanizado","cr":"Foto de referencia: Checkingfax · CC BY-SA 3.0","gr":false},"alitas":{"n":"Alitas","c":"Snacks","g":"","d":"","p":"desde $135","pr":"","i":[],"v":{"t":"Elige tu orden","o":[["8 piezas","$135"],["½ kg","$169"],["1 kg","$285"]]},"e":[],"s":true,"in":[],"no":[],"f":false,"et":"","foto":"alitas","cr":"Foto: CHON","gr":true},"boneless":{"n":"Boneless","c":"Snacks","g":"","d":"","p":"desde $159","pr":"","i":[],"v":{"t":"Elige tu orden","o":[["Orden","$159"],["½ kg","$285"],["1 kg","$499"]]},"e":[],"s":true,"in":[],"no":[],"f":false,"et":"","foto":"boneless","cr":"Foto: CHON","gr":true},"papas":{"n":"Papas","c":"Snacks","g":"","d":"","p":"desde $99","pr":"300 g","i":[],"v":{"t":"Elige tus papas","o":[["Francesa","$99"],["Gajo","$129"]]},"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"papas","cr":"Foto de referencia: Tony Webster from Minneapolis, Minnesota, United States · CC BY-SA 2.0","gr":true},"dedos-de-queso":{"n":"Dedos de queso","c":"Snacks","g":"","d":"","p":"$129","pr":"8 piezas","i":[],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"dedos-de-queso","cr":"Foto de referencia: Missvain · CC BY 4.0","gr":false},"aros-de-cebolla":{"n":"Aros de cebolla","c":"Snacks","g":"","d":"","p":"$99","pr":"","i":[],"v":null,"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"aros-de-cebolla","cr":"Foto de referencia: Jess Sawrey from Los Angeles, California, USA · CC BY 2.0","gr":false},"nachos":{"n":"Nachos","c":"Snacks","g":"","d":"","p":"desde $149","pr":"","i":[],"v":{"t":"Elige tus nachos","o":[["Frijol y queso","$149"],["Mixtos · Carne, frijol y chorizo","$169"]]},"e":[],"s":false,"in":[],"no":[],"f":false,"et":"","foto":"nachos","cr":"Foto de referencia: Wiki.cullin · CC BY-SA 4.0","gr":false},"combo-1":{"n":"Combo 1","c":"Combos","g":"","d":"","p":"$429","pr":"","i":[],"v":null,"e":[],"s":false,"in":["8 alitas","1 orden de boneless","½ orden de dedos de queso","1 Ballena Pacífico"],"no":[],"f":false,"et":"","foto":"combo-1","cr":"Foto de referencia: JIP · CC BY-SA 4.0","gr":false},"combo-chon":{"n":"Combo CHON","c":"Combos","g":"","d":"","p":"$545","pr":"","i":[],"v":null,"e":[],"s":false,"in":["8 alitas","1 orden de boneless","½ orden de aros de cebolla","½ orden de dedos de queso","½ orden de papas gajo","1 Ballena Pacífico"],"no":[],"f":false,"et":"","foto":"combo-chon","cr":"Foto de referencia: Yinan Chen · Public Domain","gr":false},"combo-2":{"n":"Combo 2","c":"Combos","g":"","d":"","p":"$895","pr":"","i":[],"v":null,"e":[],"s":false,"in":["1 kg de alitas","1 orden de nachos sencillos","1 orden de boneless","1 orden de dedos de queso","1 orden de papas a la francesa","1 Ballena Pacífico"],"no":[],"f":false,"et":"","foto":"combo-2","cr":"Foto de referencia: Andy Li · CC0","gr":false},"box-personal":{"n":"Box Personal","c":"CHON Box","g":"","d":"","p":"$205","pr":"1 persona","i":[],"v":null,"e":[],"s":false,"in":["1 hamburguesa o 1 burrito de pierna","200 g de papas a la francesa","8 alitas o ½ orden de boneless"],"no":[],"f":false,"et":"","foto":"chon-box","cr":"Foto: CHON","gr":false},"box-pareja":{"n":"Box Pareja","c":"CHON Box","g":"","d":"","p":"$305","pr":"2 personas","i":[],"v":null,"e":[],"s":false,"in":["2 hamburguesas clásicas o 2 burritos de pierna","300 g de papas a la francesa","8 alitas o 1 orden de boneless"],"no":[],"f":false,"et":"","foto":"chon-box","cr":"Foto: CHON","gr":false},"box-mix":{"n":"Box Mix","c":"CHON Box","g":"","d":"","p":"$525","pr":"3 a 4 personas","i":[],"v":null,"e":[],"s":false,"in":["1 hamburguesa","1 burrito de pierna","1 orden de boneless","8 alitas","400 g de papas a la francesa","10 aros de cebolla","5 dedos de queso"],"no":[],"f":false,"et":"","foto":"chon-box","cr":"Foto: CHON","gr":false},"box-amigos":{"n":"Box Amigos","c":"CHON Box","g":"","d":"","p":"$659","pr":"6 a 8 personas","i":[],"v":null,"e":[],"s":false,"in":["4 hamburguesas o 4 burritos de pierna, o mixto","500 g de papas a la francesa","½ kg de alitas a 2 salsas","½ kg de boneless a 2 salsas","10 aros de cebolla","5 dedos de queso"],"no":[],"f":false,"et":"","foto":"chon-box","cr":"Foto: CHON","gr":false}},"S":["BBQ","Mango","Tamarindo","Lemon pepper","Parmesano","BBQ hot","Mango habanero","Mango chipotle","Chipotle","Buffalo","Súper hot"],"orden":["queso-fundido","guacamole","jugo-mendigo","chicharron-de-rib-eye","camaron-champinon-pulpo-al-ajillo","tacos-gobernador","empanadas","flautas-de-camaron","carnes-frias","ceviche-chon","ceviche-de-pescado-molido","ceviche-de-camaron-seco","tostada-de-nada","tostada-al-gusto","aguachile","acaponeta","cucaracha","giny","al-ajo","al-ajillo","cajun","al-vapor","charola-chon","camarones-momia","camarones-chon","empanizados","camarones-y-pulpo-al-ajillo","a-la-diabla","pizza-al-ajillo","pizza-tropical","pizza-mexa","pizza-toscana","pizza-carnivora","pizza-boneless","pizza-pepperoni","pizza-hawaiana","pizza-vegetariana","costillar-bbq","gaoneras-de-rib-eye","arrachera-chon","fajitas-mixtas","quesadillas-con-carne","pepito-de-asada-o-pollo","pasta-alfredo","pasta-bolognesa","pasta-milaness","hamburguesa-de-camaron","hamburguesa-especial","hamburguesa-de-pollo-empanizado","alitas","boneless","papas","dedos-de-queso","aros-de-cebolla","nachos","combo-1","combo-chon","combo-2","box-personal","box-pareja","box-mix","box-amigos"],"wa":"523112031030","res":{"canal":"whatsapp","wa":"523112031030","correo":"choncomedorbar@gmail.com","endpoint":null,"nombre":"CHON"},"gramajes":"Todos nuestros gramajes se muestran en producto terminado; la proteína se calcula en crudo."}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('datos').textContent);
+const q = (s, el = document) => el.querySelector(s);
+const qa = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// El visor de artefactos puede restringir el historial: nunca debe romper la página.
+const url = (h) => { try { history.replaceState(null, '', h); } catch (x) {} };
+
+/* Entrada: CHON y su logo sobre papel; el papel se levanta y entra la página.
+   Se salta con un toque o una tecla; con "reducir movimiento" solo aparece y se desvanece. */
+const intro = q('#intro');
+let terminado = false;
+const timers = [];
+const luego = (ms, fn) => timers.push(setTimeout(fn, ms));
+function terminar() {
+  if (terminado) return;
+  terminado = true;
+  timers.forEach(clearTimeout);
+  document.documentElement.style.overflow = '';
+  document.body.classList.add('entra');
+  intro.remove();
+}
+function entrada() {
+  document.documentElement.style.overflow = 'hidden';
+  intro.addEventListener('click', terminar);
+  addEventListener('keydown', terminar, { once: true });
+  if (reducir || scrollY > 10 || location.hash.startsWith('#platillo-')) {
+    luego(reducir ? 700 : 300, () => { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = terminar; });
+    return;
+  }
+  luego(1500, () => {
+    document.body.classList.add('entra');
+    intro.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 950, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = terminar;
+  });
+}
+entrada();
+
+/* Carrusel con flechas */
+const car = q('#carrusel');
+const paso = (d) => { const t = car.querySelector('.destacado'); car.scrollBy({ left: d * (t ? t.offsetWidth + 16 : 300), behavior: reducir ? 'auto' : 'smooth' }); };
+q('#flama-ant').addEventListener('click', () => paso(-1));
+q('#flama-sig').addEventListener('click', () => paso(1));
+car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); paso(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); paso(-1); } });
+
+/* Sección activa en la barra */
+const cats = q('#cats');
+const marcar = (id) => {
+  qa('a', cats).forEach((a) => a.classList.toggle('activa', a.dataset.ir === id));
+  const a = q('[data-ir="' + id + '"]', cats);
+  if (a) cats.scrollTo({ left: a.offsetLeft - cats.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+};
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && marcar(e.target.dataset.cat)), { rootMargin: '-35% 0px -60% 0px' });
+qa('[data-cat]').forEach((s) => io.observe(s));
+
+/* Búsqueda sin acentos */
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const campo = q('#q'), res = q('#resultado'), vacio = q('#vacio');
+q('#buscar').addEventListener('click', () => q('#buscar').classList.add('abierta'));
+campo.addEventListener('input', () => {
+  const t = norm(campo.value.trim()).split(/\s+/).filter(Boolean);
+  let n = 0;
+  qa('.item').forEach((it) => { const ok = !t.length || t.every((x) => norm(it.dataset.buscar).includes(x)); it.hidden = !ok; if (ok && t.length && !it.classList.contains('extra')) n++; });
+  qa('.cat').forEach((c) => { c.hidden = !!t.length && !c.querySelector('.item:not([hidden])'); });
+  res.hidden = !t.length; res.textContent = n + (n === 1 ? ' platillo' : ' platillos') + ' con "' + campo.value.trim() + '"';
+  vacio.hidden = !t.length || n > 0 || !!q('.extra:not([hidden])');
+});
+
+/* Detalle de platillo */
+const det = q('#det'), txt = q('#det-txt'), dimg = q('#det-img'), cred = q('#det-cred');
+let actual = null;
+const fichas = (xs) => '<div class="fichas">' + xs.map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>';
+function pintar(id) {
+  const p = D.P[id]; if (!p) return;
+  actual = id;
+  if (p.foto) { dimg.sizes = '(min-width: 760px) 55vw, 100vw'; dimg.srcset = 'fotos/' + p.foto + '-m.webp 900w, fotos/' + p.foto + '.webp 1600w'; dimg.src = 'fotos/' + p.foto + '.webp'; dimg.alt = p.n; dimg.hidden = false; cred.textContent = p.cr; }
+  else { dimg.hidden = true; cred.textContent = ''; }
+  let h = '<p class="det-cat">' + esc(p.c) + (p.g ? ' · ' + esc(p.g) : '') + '</p>';
+  h += '<h2 class="det-nom" id="det-nom">' + esc(p.n) + '</h2>';
+  if (p.f || p.et) h += '<p class="det-cat" style="margin-top:8px;color:var(--tinta)">' + (p.f ? 'Lleva flama en la carta' : '') + (p.f && p.et ? ' · ' : '') + esc(p.et) + '</p>';
+  if (p.p) h += '<p class="det-precio">' + esc(p.p) + (p.pr ? '<small>' + esc(p.pr) + '</small>' : '') + '</p>';
+  else if (p.pr) h += '<p class="det-precio"><small style="margin:0">' + esc(p.pr) + '</small></p>';
+  if (p.d) h += '<p class="det-desc">' + esc(p.d) + '</p>';
+  if (p.v) h += '<div class="det-blq"><h3>' + esc(p.v.t) + '</h3><div class="ops">' + p.v.o.map((o) => '<div><span>' + esc(o[0]) + '</span><b>' + esc(o[1]) + '</b></div>').join('') + '</div></div>';
+  if (p.in.length) h += '<div class="det-blq"><h3>Incluye</h3><div class="ops">' + p.in.map((x) => '<div><span>' + esc(x) + '</span></div>').join('') + '</div></div>';
+  if (p.i.length) h += '<div class="det-blq"><h3>Ingredientes</h3>' + fichas(p.i) + '</div>';
+  p.e.forEach((e) => { h += '<div class="det-blq"><h3>' + esc(e[0]) + '</h3>' + fichas(e[1]) + '</div>'; });
+  if (p.s) h += '<div class="det-blq"><h3>Salsas</h3>' + fichas(D.S) + '</div>';
+  p.no.forEach((n) => { h += '<p class="det-nota">' + esc(n) + '</p>'; });
+  h += '<div class="det-acc">';
+  if (D.wa) h += '<a class="btn rojo" target="_blank" rel="noopener" href="https://wa.me/' + D.wa.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola ' + D.res.nombre + ', quiero pedir: ' + p.n) + '">Pedir por WhatsApp</a>';
+  h += '<a class="btn ' + (D.wa ? 'borde' : 'rojo') + '" href="#reservar" data-reservar="' + esc(p.n) + '">Reservar mesa</a></div>';
+  if (p.gr) h += '<p class="det-gr">*' + esc(D.gramajes) + '</p>';
+  const i = D.orden.indexOf(id), ant = D.orden[(i - 1 + D.orden.length) % D.orden.length], sig = D.orden[(i + 1) % D.orden.length];
+  h += '<div class="det-nav"><button type="button" data-ir-plato="' + ant + '">← ' + esc(D.P[ant].n) + '</button><button type="button" data-ir-plato="' + sig + '">' + esc(D.P[sig].n) + ' →</button></div>';
+  txt.innerHTML = h; txt.scrollTop = 0;
+}
+function abrir(id, desdeHash) {
+  if (!D.P[id]) return;
+  pintar(id);
+  if (!det.open) det.showModal();
+  if (!desdeHash) url('#platillo-' + id);
+}
+function cerrar() { if (det.open) det.close(); }
+det.addEventListener('close', () => { if (location.hash.startsWith('#platillo-')) url(location.pathname + location.search); });
+q('#det-cerrar').addEventListener('click', cerrar);
+det.addEventListener('click', (e) => { if (e.target === det) cerrar(); });
+det.addEventListener('keydown', (e) => {
+  if (e.target.closest('input,textarea')) return;
+  const i = D.orden.indexOf(actual);
+  if (e.key === 'ArrowRight') pintar(D.orden[(i + 1) % D.orden.length]);
+  if (e.key === 'ArrowLeft') pintar(D.orden[(i - 1 + D.orden.length) % D.orden.length]);
+});
+txt.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ir-plato]'); if (b) { pintar(b.dataset.irPlato); url('#platillo-' + actual); return; }
+  const r = e.target.closest('[data-reservar]'); if (r) { const n = q('#r-notas'); n.value = (n.value ? n.value + '\n' : '') + 'Me interesa: ' + r.dataset.reservar; cerrar(); }
+});
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-id]'); if (!a || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); abrir(a.dataset.id);
+});
+const leerHash = () => { const h = decodeURIComponent(location.hash); if (h.startsWith('#platillo-')) abrir(h.slice(10), true); };
+addEventListener('hashchange', leerHash); leerHash();
+
+/* Reservación: solicitud honesta, nunca se da por confirmada */
+const f = q('#form'), est = q('#estado'), per = q('#r-personas');
+let personas = 2;
+const fijar = (n) => { personas = Math.min(20, Math.max(1, n)); per.textContent = personas; };
+q('#p-menos').addEventListener('click', () => fijar(personas - 1));
+q('#p-mas').addEventListener('click', () => fijar(personas + 1));
+const hoy = new Date(); const iso = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+q('#r-fecha').min = iso;
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const v = { nombre: q('#r-nombre').value.trim(), tel: q('#r-tel').value.trim(), fecha: q('#r-fecha').value, hora: q('#r-hora').value, notas: q('#r-notas').value.trim() };
+  const err = { nombre: v.nombre.length < 2 ? 'Escribe tu nombre.' : '', tel: v.tel.replace(/\D/g, '').length < 10 ? 'Escribe un teléfono de 10 dígitos.' : '', fecha: !v.fecha ? 'Elige una fecha.' : v.fecha < iso ? 'Elige una fecha a partir de hoy.' : '', hora: !v.hora ? 'Elige una hora.' : '' };
+  let primero = null;
+  Object.entries(err).forEach(([k, m]) => { q('#e-' + k).textContent = m; const i = q('#r-' + k); i.setAttribute('aria-invalid', m ? 'true' : 'false'); if (m && !primero) primero = i; });
+  if (primero) { primero.focus(); return; }
+  const [y, mo, d] = v.fecha.split('-').map(Number);
+  const fecha = new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(y, mo - 1, d));
+  const msg = ['Hola ' + D.res.nombre + ', quiero solicitar una reservación:', 'Nombre: ' + v.nombre, 'Personas: ' + personas, 'Fecha: ' + fecha, 'Hora: ' + v.hora, 'Teléfono: ' + v.tel, v.notas ? 'Comentarios: ' + v.notas : null, '', 'Quedo en espera de su confirmación.'].filter((x) => x !== null).join('\n');
+  let h = '';
+  if (D.res.canal === 'endpoint') {
+    try { const r = await fetch(D.res.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...v, personas, mensaje: msg }) }); h = r.ok ? '<p><b>Solicitud recibida.</b> ' + esc(D.res.nombre) + ' te contactará al ' + esc(v.tel) + ' para confirmar.</p>' : '<p><b>No se pudo enviar.</b> Inténtalo de nuevo en un momento.</p>'; }
+    catch (x) { h = '<p><b>No se pudo enviar.</b> Revisa tu conexión e inténtalo de nuevo.</p>'; }
+  } else if (D.res.canal === 'whatsapp') {
+    h = '<p><b>Tu solicitud está lista.</b> Envíala por WhatsApp; la mesa queda confirmada cuando ' + esc(D.res.nombre) + ' responda.</p><p style="margin-top:12px"><a class="btn rojo" target="_blank" rel="noopener" href="https://wa.me/' + D.res.wa.replace(/\D/g, '') + '?text=' + encodeURIComponent(msg) + '">Enviar por WhatsApp</a></p><pre>' + esc(msg) + '</pre>';
+  } else if (D.res.canal === 'correo') {
+    h = '<p><b>Tu solicitud está lista.</b> Envíala por correo a ' + esc(D.res.correo) + '.</p><p style="margin-top:12px"><a class="btn rojo" href="mailto:' + esc(D.res.correo) + '?subject=' + encodeURIComponent('Reservación ' + personas + ' personas') + '&body=' + encodeURIComponent(msg) + '">Enviar por correo</a></p><pre>' + esc(msg) + '</pre>';
+  } else {
+    h = '<p><b>No se ha reservado ninguna mesa.</b> Falta que ' + esc(D.res.nombre) + ' confirme su WhatsApp o correo para recibir reservaciones. Esta es la solicitud que les llegaría:</p><pre>' + esc(msg) + '</pre>';
+  }
+  est.innerHTML = h; est.hidden = false; est.scrollIntoView({ block: 'nearest', behavior: reducir ? 'auto' : 'smooth' });
+});
+}
+</script>
+</body>
+</html>
