@@ -78,7 +78,8 @@ export const RESTAURANTE = {
   ] satisfies Sucursal[] as Sucursal[],
 
   /** true mientras sea propuesta: marca los datos faltantes. false en producción: los oculta. */
-  mostrarPendientes: true,
+  // Sitio público: lo que todavía falta (como el horario) no se muestra.
+  mostrarPendientes: false,
 
   creditos: { texto: 'Experiencia digital por Vantia', url: null as string | null },
 };

@@ -7,7 +7,7 @@ Plantilla de propuestas interactivas de **Vantia** (webs, IA y redes para negoci
 
 ## Sitios de clientes
 
-- **CHON** (`sitios/chon/`): experiencia digital y carta interactiva a partir de su Carta 2026. Next.js + Three.js; se publica en `docs/chon/` → `https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/`. Ver [sitios/chon/README.md](sitios/chon/README.md).
+- **CHON** (`sitios/chon/`): sitio de CHON con su carta completa, fotos de sus redes y datos de contacto. En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/** (sale de `docs/chon/`, generado con `node --no-warnings sitios/chon/artefacto/construir.mjs --docs`). Ver [sitios/chon/README.md](sitios/chon/README.md).
 
 ## Qué tiene la propuesta
 

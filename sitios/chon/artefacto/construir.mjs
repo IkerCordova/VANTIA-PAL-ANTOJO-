@@ -42,7 +42,8 @@ const creditoDe = (id) => {
 const telVisible = (n) => String(n).replace(/\D/g, '').slice(-10).replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
 const enlaceWa = (n) => `https://wa.me/${String(n).replace(/\D/g, '')}`;
 const R = RESTAURANTE;
-const pendiente = (campo) => `<span class="pend">${esc(campo)} por confirmar</span>`;
+// En el sitio público (mostrarPendientes: false) los datos que faltan simplemente no se muestran.
+const pendiente = (campo) => (R.mostrarPendientes ? `<span class="pend">${esc(campo)} por confirmar</span>` : '');
 
 const FLAMA = `<svg class="flama" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.8c.4 3-1.3 4.6-2.9 6.3C8 9.9 6.4 11.7 6.4 14.6A5.6 5.6 0 0 0 12 20.2a5.6 5.6 0 0 0 5.6-5.6c0-2.2-1-3.7-2-5 .1 1.4-.4 2.6-1.5 3.1.6-3.4-.4-7.4-1.5-10.9Z"/></svg>`;
 
@@ -185,7 +186,7 @@ const sucursalesHTML = suc
   <h3 class="suc-nom">${esc(s.nombre ?? (suc.length > 1 ? `Sucursal ${i + 1}` : R.nombre))}</h3>
   <dl class="suc-datos">
     <div><dt>Dirección</dt><dd>${s.direccion ? esc([s.direccion, s.ciudad].filter(Boolean).join(', ')) : pendiente('Dirección')}</dd></div>
-    <div><dt>Horario</dt><dd>${s.horarios?.length ? s.horarios.map((h) => `${esc(h.dias)}: ${esc(h.abre)} a ${esc(h.cierra)}`).join('<br>') : pendiente('Horario')}</dd></div>
+    ${s.horarios?.length || R.mostrarPendientes ? `<div><dt>Horario</dt><dd>${s.horarios?.length ? s.horarios.map((h) => `${esc(h.dias)}: ${esc(h.abre)} a ${esc(h.cierra)}`).join('<br>') : pendiente('Horario')}</dd></div>` : ''}
     <div><dt>Teléfono</dt><dd>${tel ? `<a href="tel:${esc(tel.replace(/[^\d+]/g, ''))}">${esc(tel)}</a>` : pendiente('Teléfono')}</dd></div>
     <div><dt>WhatsApp</dt><dd>${s.whatsapp ?? wa ? `<a href="${esc(enlaceWa(s.whatsapp ?? wa))}" target="_blank" rel="noopener">${esc(telVisible(s.whatsapp ?? wa))}</a>` : pendiente('WhatsApp')}</dd></div>
     ${s.notas ? `<div class="suc-ancho"><dt>El lugar</dt><dd>${esc(s.notas)}</dd></div>` : ''}
@@ -568,7 +569,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 <section class="franja" id="sucursales" aria-labelledby="suc-t">
   <div class="ancho"><h2 id="suc-t">${suc.length > 1 ? 'Sucursales' : 'Visítanos'}</h2></div>
   <div class="franja-in ancho">
-    <div><p class="intro-suc">Para comer ahí, al aire libre o para llevar.${suc.some((x) => !x.horarios?.length) ? ` El horario está pendiente de confirmar con ${esc(R.nombre)}.` : ''}</p></div>
+    <div><p class="intro-suc">Para comer ahí, al aire libre o para llevar.${R.mostrarPendientes && suc.some((x) => !x.horarios?.length) ? ` El horario está pendiente de confirmar con ${esc(R.nombre)}.` : ''}</p></div>
     <div>${sucursalesHTML}</div>
   </div>
 </section>
@@ -789,8 +790,17 @@ f.addEventListener('submit', async (e) => {
 </script>`;
 
 // Documento completo para GitHub Pages: misma página, con <head> y <body> propios.
+// URL pública (para vistas previas al compartir). Se cambia con CHON_URL si hay dominio propio.
+const SITIO = (process.env.CHON_URL ?? R.url ?? 'https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/').replace(/\/?$/, '/');
+const TITULO_SITIO = `${R.nombre} · Mariscos, botanas y bar en Tepic`;
+const DESC_SITIO = `Botanas de camarón, aguachiles, cortes, alitas y cerveza fría en Av. Jacarandas, Tepic. La carta completa de ${R.nombre}, con foto y precio.`;
 const corte = contenido.indexOf('<div class="intro"');
-const cabeza = contenido.slice(0, corte).replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '');
+const cabeza = contenido
+  .slice(0, corte)
+  .replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
+  .replace('<link rel="artifact-thumbnail" href="miniatura.jpg">\n', '')
+  .replace(/<title>[^<]*<\/title>/, `<title>${esc(TITULO_SITIO)}</title>`)
+  .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(DESC_SITIO)}">`);
 const cuerpo = contenido.slice(corte);
 const pagina = `<!doctype html>
 <html lang="es-MX">
@@ -798,10 +808,19 @@ const pagina = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c8261f">
-<link rel="icon" href="marca/logo.webp" type="image/webp">
-<meta property="og:title" content="${esc(R.nombre)}: mariscos y botanas de camarón">
-<meta property="og:description" content="La carta 2026 de ${esc(R.nombre)}: aguachiles, ceviches, botanas de camarón, cortes, pizza y snacks.">
-<meta property="og:image" content="fotos/${FOTO_PORTADA}.webp">
+<link rel="icon" href="marca/icono-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="${esc(R.nombre)}">
+<link rel="canonical" href="${SITIO}">
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="${SITIO}">
+<meta property="og:title" content="${esc(TITULO_SITIO)}">
+<meta property="og:description" content="${esc(DESC_SITIO)}">
+<meta property="og:image" content="${SITIO}miniatura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 ${cabeza}</head>
 <body>
 ${cuerpo}
@@ -814,6 +833,8 @@ await mkdir(path.join(dist, 'marca'), { recursive: true });
 await cp(path.join(raiz, 'fotos/web'), path.join(dist, 'fotos'), { recursive: true });
 await cp(path.join(raiz, 'fotos/logo.webp'), path.join(dist, 'marca/logo.webp'));
 await cp(path.join(raiz, 'fotos/miniatura.jpg'), path.join(dist, 'miniatura.jpg'));
+await cp(path.join(raiz, 'fotos/apple-touch-icon.png'), path.join(dist, 'marca/apple-touch-icon.png'));
+await cp(path.join(raiz, 'fotos/icono-32.png'), path.join(dist, 'marca/icono-32.png'));
 await writeFile(path.join(dist, 'index.html'), contenido);
 await writeFile(path.join(dist, 'pagina.html'), pagina);
 console.log(`Listo: ${PLATOS.length} platillos, ${Object.keys(CREDITOS).length} fotos con crédito → artefacto/dist`);
@@ -825,6 +846,7 @@ if (process.argv.includes('--docs')) {
   await mkdir(docs, { recursive: true });
   await cp(path.join(dist, 'fotos'), path.join(docs, 'fotos'), { recursive: true });
   await cp(path.join(dist, 'marca'), path.join(docs, 'marca'), { recursive: true });
+  await cp(path.join(dist, 'miniatura.jpg'), path.join(docs, 'miniatura.jpg'));
   await writeFile(path.join(docs, 'index.html'), pagina);
   await writeFile(path.join(docs, '.nojekyll'), '');
   console.log('Publicado también en docs/chon');
