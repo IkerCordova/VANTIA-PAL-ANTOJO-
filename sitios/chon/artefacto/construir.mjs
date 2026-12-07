@@ -256,15 +256,26 @@ h1,h2,h3,h4,p{margin:0}
 @keyframes baja{from{transform:translateY(-100%)}to{transform:none}}
 @keyframes asienta{from{transform:scale(1.08)}to{transform:none}}
 body.entra .cab{animation:baja .8s .15s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-foto{animation:asienta 1.6s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta{animation:sube 1s .3s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta h1{animation:sube .9s .45s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta p{animation:sube .9s .58s cubic-bezier(.2,.8,.2,1) both}
-body.entra .portada-tarjeta .acciones{animation:sube .9s .7s cubic-bezier(.2,.8,.2,1) both}
-body.entra .repetir{animation:sube .9s .9s cubic-bezier(.2,.8,.2,1) both}
-.repetir{position:absolute;top:16px;right:var(--gd);z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:rgba(239,235,227,.94);color:var(--tinta);font:700 14px/1 Archivo,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:background .25s,transform .25s}
-.repetir:hover{background:#fff;transform:translateY(-1px)}
-.repetir svg{width:17px;height:17px;color:var(--rojo)}
+@keyframes acerca{from{transform:scale(1.14)}to{transform:none}}
+@keyframes linea{from{transform:translateY(108%)}to{transform:none}}
+@keyframes velo{from{opacity:0}to{opacity:1}}
+body.entra .portada-foto{animation:acerca 2.4s cubic-bezier(.16,.84,.24,1) both}
+body.entra .portada-velo{animation:velo 1.2s .1s ease-out both}
+body.entra .portada-lugar{animation:sube .9s .35s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada h1 .ln>span{animation:linea 1.05s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada h1 .ln:nth-child(1)>span{animation-delay:.45s}
+body.entra .portada h1 .ln:nth-child(2)>span{animation-delay:.57s}
+body.entra .portada-sub{animation:sube .9s .8s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada .acciones{animation:sube .9s .92s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-datos li{animation:sube .8s cubic-bezier(.2,.8,.2,1) both}
+body.entra .portada-datos li:nth-child(1){animation-delay:1.05s}
+body.entra .portada-datos li:nth-child(2){animation-delay:1.12s}
+body.entra .portada-datos li:nth-child(3){animation-delay:1.19s}
+body.entra .portada-datos li:nth-child(4){animation-delay:1.26s}
+body.entra .repetir{animation:aparece .8s 1.3s both}
+.repetir{position:absolute;top:20px;right:var(--gd);z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(13,10,8,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:700 14px/1 Archivo,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
+.repetir:hover{background:rgba(13,10,8,.7);border-color:#fff}
+.repetir svg{width:17px;height:17px}
 .pie-repetir{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;font:700 13.5px Archivo,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pie-repetir svg{width:15px;height:15px}
 @keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
@@ -281,13 +292,25 @@ body.entra .repetir{animation:sube .9s .9s cubic-bezier(.2,.8,.2,1) both}
 .cab .btn{min-height:40px;padding:0 18px}
 
 /* Portada */
-.portada{position:relative;display:grid;overflow:hidden}
-.portada-foto{width:100%;height:min(86svh,820px);object-fit:cover;object-position:50% 42%}
-.portada-tarjeta{position:absolute;left:var(--g);bottom:clamp(24px,4vw,48px);width:min(620px,calc(100% - 32px));background:var(--papel);padding:clamp(24px,3vw,40px);border-top:6px solid var(--rojo)}
-.portada h1{font:850 clamp(40px,5vw,68px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.025em}
-.portada p{margin-top:16px;color:var(--tinta2);max-width:46ch}
-.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.portada-credito{position:absolute;right:var(--gd);bottom:10px;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.portada{position:relative;overflow:hidden;background:#0d0a08;color:#fff;height:max(620px,calc(100svh - var(--cab)));max-height:1000px;display:flex;flex-direction:column;justify-content:flex-end}
+.portada-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform-origin:62% 40%}
+.portada-velo{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,8,6,.96) 0%,rgba(10,8,6,.78) 26%,rgba(10,8,6,.28) 56%,rgba(10,8,6,0) 76%),linear-gradient(90deg,rgba(10,8,6,.62) 0%,rgba(10,8,6,0) 58%)}
+.portada-in{position:relative;z-index:2}
+.portada-lugar{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:rgba(255,255,255,.82)}
+.portada-lugar svg{width:16px;height:16px;color:var(--ambar);flex:none}
+.portada h1{margin-top:14px;font:900 clamp(42px,6.6vw,104px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.025em;text-transform:uppercase}
+.portada h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.portada h1 .ln>span{display:block}
+.portada h1 .ln:nth-child(2){color:var(--ambar)}
+.portada-sub{margin-top:20px;max-width:50ch;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:rgba(255,255,255,.86)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.portada .btn.borde{color:#fff}
+.portada .btn.borde:hover{background:#fff;color:var(--tinta);border-color:#fff}
+.portada-datos{position:relative;z-index:2;list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding-top:18px;padding-bottom:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;border-top:1px solid rgba(255,255,255,.18)}
+.portada-datos li{display:grid;gap:4px;font-size:15px;color:#fff}
+.portada-datos small{font-size:13px;font-weight:700;color:rgba(255,255,255,.58)}
+.portada-datos a{text-decoration:none}
+.portada-datos a:hover{text-decoration:underline}
 
 /* Banda: con flama */
 .flama-banda{background:var(--rojo);color:#fff;padding-block:clamp(48px,7vw,96px)}
@@ -463,9 +486,14 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 @media (max-width:1000px){.box-wrap{grid-template-columns:minmax(0,1fr)}.box-foto{position:static}.platos{grid-template-columns:minmax(0,1fr)}.extras-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cab nav{display:none}}
 @media (max-width:760px){
   :root{--cab:58px}
-  .portada-foto{height:56svh;object-position:35% 22%}
-  .portada-tarjeta{position:relative;left:auto;bottom:auto;width:auto;margin:-40px 16px 0}
-  .portada-credito{bottom:auto;top:calc(56svh - 26px)}
+  .portada{height:max(600px,calc(100svh - var(--cab)))}
+  .portada-foto{object-position:30% 30%}
+  .portada-velo{background:linear-gradient(0deg,rgba(10,8,6,.97) 0%,rgba(10,8,6,.85) 34%,rgba(10,8,6,.3) 62%,rgba(10,8,6,0) 80%)}
+  .portada-lugar{font-size:14px}
+  .portada-datos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;padding-bottom:18px}
+  .portada-datos li:nth-child(n+3){display:none}
+  .portada-datos li{font-size:14px}
+  .repetir{top:14px;min-height:40px;padding:0 14px 0 12px;font-size:13px}
   .plato{grid-template-columns:84px minmax(0,1fr) auto;gap:14px}
   .plato-foto,.sin-foto{width:84px;height:84px}
   .plato-nom{font-size:21px}
@@ -511,11 +539,19 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 <section class="portada" id="inicio">
   <button type="button" class="repetir" data-repetir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Ver la entrada</button>
   <img class="portada-foto" id="portada-foto" src="fotos/${FOTO_PORTADA}.webp" srcset="${srcsetPortada}" sizes="100vw" alt="${esc(ALT_PORTADA)}" fetchpriority="high">
-  <div class="portada-tarjeta">
-    <h1>Mariscos para compartir la mesa</h1>
-    <p>Botanas de camarón, aguachiles, cortes y alitas, con cerveza fría y 12 pantallas para el partido. La carta completa, con sus ${totalPlatos} platillos, combos y boxes.</p>
+  <div class="portada-velo" aria-hidden="true"></div>
+  <div class="portada-in ancho">
+    ${suc[0]?.direccion ? `<p class="portada-lugar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>${esc(suc[0].direccion.split(',')[0])} · ${esc((suc[0].ciudad ?? '').split(',')[0])}</p>` : ''}
+    <h1><span class="ln"><span>Mariscos</span></span><span class="ln"><span>para compartir</span></span></h1>
+    <p class="portada-sub">Botanas de camarón, aguachiles, cortes y alitas, con cerveza fría y 12 pantallas para el partido.</p>
     <div class="acciones"><a class="btn rojo" href="#carta">Ver la carta</a><a class="btn borde" href="#reservar">Reservar mesa</a></div>
   </div>
+  <ul class="portada-datos ancho">
+    ${suc[0]?.direccion ? `<li><small>Dirección</small>${esc(suc[0].direccion)}</li>` : ''}
+    ${wa ? `<li><small>WhatsApp</small><a href="${esc(enlaceWa(wa))}" target="_blank" rel="noopener">${esc(telVisible(wa))}</a></li>` : ''}
+    <li><small>La carta</small>${totalPlatos} platillos, combos y boxes</li>
+    <li><small>Para llevar</small>CHON Box desde ${$(205)}</li>
+  </ul>
 </section>
 
 <section class="en-chon" id="en-chon" aria-labelledby="en-chon-t">
