@@ -64,6 +64,12 @@ body.entra .portada-tarjeta{animation:sube 1s .3s cubic-bezier(.2,.8,.2,1) both}
 body.entra .portada-tarjeta h1{animation:sube .9s .45s cubic-bezier(.2,.8,.2,1) both}
 body.entra .portada-tarjeta p{animation:sube .9s .58s cubic-bezier(.2,.8,.2,1) both}
 body.entra .portada-tarjeta .acciones{animation:sube .9s .7s cubic-bezier(.2,.8,.2,1) both}
+body.entra .repetir{animation:sube .9s .9s cubic-bezier(.2,.8,.2,1) both}
+.repetir{position:absolute;top:16px;right:var(--gd);z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:rgba(239,235,227,.94);color:var(--tinta);font:700 14px/1 Archivo,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:background .25s,transform .25s}
+.repetir:hover{background:#fff;transform:translateY(-1px)}
+.repetir svg{width:17px;height:17px;color:var(--rojo)}
+.pie-repetir{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;font:700 13.5px Archivo,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pie-repetir svg{width:15px;height:15px}
 @keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
 /* Cabecera */
@@ -300,7 +306,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 
 <header class="cab">
   <div class="cab-in ancho">
-    <a class="marca" href="#inicio" aria-label="CHON, inicio"><img src="marca/logo.webp" alt="" width="40" height="40"><span>CHON</span></a>
+    <a class="marca" href="#inicio" data-repetir aria-label="CHON: volver al inicio y ver la entrada"><img src="marca/logo.webp" alt="" width="40" height="40"><span>CHON</span></a>
     <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#flama">Con flama</a><a href="#sucursales">Ubicación</a><a href="#reservar">Reservaciones</a></nav>
     <a class="btn rojo" href="#reservar">Reservar</a>
   </div>
@@ -308,6 +314,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 
 <main>
 <section class="portada" id="inicio">
+  <button type="button" class="repetir" data-repetir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Ver la entrada</button>
   <img class="portada-foto" id="portada-foto" src="fotos/redes.webp" srcset="fotos/redes-m.webp 900w, fotos/redes.webp 1600w" sizes="100vw" alt="Mesa de CHON con camarones, tostada, fajitas, tacos y cervezas" fetchpriority="high">
   <div class="portada-tarjeta">
     <h1>Mariscos para compartir la mesa</h1>
@@ -1147,7 +1154,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
       <p style="margin-top:10px">Las fotos de la portada, de «Así se sirve en CHON» de 8 platillos y del CHON Box son de CHON, tomadas de sus redes. Donde todavía no hay foto propia se usa una foto de referencia de Wikimedia Commons, elegida por platillo:</p>
       <ul class="creditos"><li>Queso fundido: <a href="https://commons.wikimedia.org/wiki/File:Queso_fundido_con_chorizo_-_Puebla.jpg" target="_blank" rel="noopener">MX</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Guacamole: <a href="https://commons.wikimedia.org/wiki/File:Los_Molcajetes_Bar_%26_Grill_-_February_2025_-_Sarah_Stierch_02.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Jugo Mendigo: <a href="https://commons.wikimedia.org/wiki/File:Coctel_de_camaron.jpg" target="_blank" rel="noopener">MrXYZ9x</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Chicharrón de rib eye: <a href="https://commons.wikimedia.org/wiki/File:Aguachile_y_chicharron_con_rib_eye.jpg" target="_blank" rel="noopener">Photo.MarioVG</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Camarón, champiñón y pulpo al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Kiremitte_karides.jpg" target="_blank" rel="noopener">E4024</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Empanadas: <a href="https://commons.wikimedia.org/wiki/File:Empanadas_argentinas_de_carne_(fritas).jpg" target="_blank" rel="noopener">Horacio Cambeiro</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li><li>Flautas de camarón: <a href="https://commons.wikimedia.org/wiki/File:Flautas_guacamole_tortillas.jpg" target="_blank" rel="noopener">Jon Sullivan</a>, Public domain</li><li>Carnes frías: <a href="https://commons.wikimedia.org/wiki/File:Charcuterie_board-detail-03.jpg" target="_blank" rel="noopener">Myotus</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Ceviche CHON: <a href="https://commons.wikimedia.org/wiki/File:Ceviche_tostada_de_camarones.jpg" target="_blank" rel="noopener">T.Tseng</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Ceviche de pescado molido: <a href="https://commons.wikimedia.org/wiki/File:Ceviche_yucateco,_Mazatl%C3%A1n,_6_de_diciembre_de_2022_02.jpg" target="_blank" rel="noopener">The New Foxy</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Ceviche de camarón seco: <a href="https://commons.wikimedia.org/wiki/File:Ceviche_de_camar%C3%B3n_con_pepino_y_cebolla_morada.jpg" target="_blank" rel="noopener">Pequeño mar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Tostada al gusto: <a href="https://commons.wikimedia.org/wiki/File:Tostada_de_at%C3%BAn_de_Contramar_(cropped).jpg" target="_blank" rel="noopener">COMMS RedContramar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Aguachile: <a href="https://commons.wikimedia.org/wiki/File:Aguachile_verde.jpg" target="_blank" rel="noopener">Pequeño mar</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Acaponeta: <a href="https://commons.wikimedia.org/wiki/File:Fried_shrimp_variations.jpg" target="_blank" rel="noopener">Rachmaninoff</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Giny: <a href="https://commons.wikimedia.org/wiki/File:MC_%E6%BE%B3%E9%96%80_Macau_%E8%B7%AF%E6%B0%B9_Cotai_%E8%90%AC%E8%B1%AA%E9%85%92%E5%BA%97_JW_Marriott_Hotel_Macao_%E5%90%8D%E5%BB%9A%E9%83%BD%E5%8C%AF_Urban_Kitchen_Restaurant_%E8%87%AA%E5%8A%A9%E5%8D%88%E9%A4%90_lunch_buffet_food_seafood_fried_shrimp_prawn_March_2026_N13P_01.jpg" target="_blank" rel="noopener">MCMAZ Lunggma</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Al ajo: <a href="https://commons.wikimedia.org/wiki/File:Rock_shrimp_in_garlic_lemon_butter_sauce,_with_crostini_-_San_Francisco,_CA.jpg" target="_blank" rel="noopener">Daderot</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Gambas_al_ajillo,_2024.jpg" target="_blank" rel="noopener">Juan Emilio Prades Bel</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Al vapor: <a href="https://commons.wikimedia.org/wiki/File:A_bowl_of_boiled_shrimp.jpg" target="_blank" rel="noopener">Jud McCranie</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Charola CHON: <a href="https://commons.wikimedia.org/wiki/File:SnackplatterArista.JPG" target="_blank" rel="noopener">AlejandroLinaresGarcia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>Camarones Momia: <a href="https://commons.wikimedia.org/wiki/File:Bacon_Wrapped_Shrimp_Skewers_at_The_Revel_Patio_Grill.jpg" target="_blank" rel="noopener">Revelpatiogrill</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li><li>Camarones CHON: <a href="https://commons.wikimedia.org/wiki/File:Hong_kong_style_cheese_shirmp.jpg" target="_blank" rel="noopener">Peachyeung316</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Empanizados: <a href="https://commons.wikimedia.org/wiki/File:Camarones_empanizados_-_August_2023_-_Sarah_Stierch.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Camarones y pulpo al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Pulpo_cocido_-_Ajo_y_Patatas.JPG" target="_blank" rel="noopener">Tamorlan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>A la Diabla: <a href="https://commons.wikimedia.org/wiki/File:Los_Molcajetes_Bar_%26_Grill_-_March_2023_-_Sarah_Stierch_06.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Al ajillo: <a href="https://commons.wikimedia.org/wiki/File:Shrimp_pizza.jpg" target="_blank" rel="noopener">Jon Sullivan</a>, Public domain</li><li>Tropical: <a href="https://commons.wikimedia.org/wiki/File:Hawaiian_pizza_in_Sapporo,_Japan.jpg" target="_blank" rel="noopener">ノボホショコロトソ</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Mexa: <a href="https://commons.wikimedia.org/wiki/File:Pizza_from_Rooftop_Pizza_restaurant.jpg" target="_blank" rel="noopener">Jeremy Noble from St. Paul, United States</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Toscana: <a href="https://commons.wikimedia.org/wiki/File:Rossa_pizza_23_January_2025_Trattoria_%26_Dolci_Solaire_Resort_NorthC.jpg" target="_blank" rel="noopener">Autor desconocido</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Carnívora: <a href="https://commons.wikimedia.org/wiki/File:Sammy%27s_Pizza_Falher_Alberta_Meat_Lovers_Pizza_(10354092396).jpg" target="_blank" rel="noopener">Elsie Hui</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Boneless: <a href="https://commons.wikimedia.org/wiki/File:Pieology_Hickory_BBQ_Chicken_Pizza_(31965598124).jpg" target="_blank" rel="noopener">Willis Lam</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li>Pepperoni: <a href="https://commons.wikimedia.org/wiki/File:All_Good_pizza_(38501728345).jpg" target="_blank" rel="noopener">Dale Cruse from San Francisco, CA, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Hawaiana: <a href="https://commons.wikimedia.org/wiki/File:Hawaiian_pizza_image.jpg" target="_blank" rel="noopener">Elsie Hui</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Vegetariana: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_pizza_food.jpg" target="_blank" rel="noopener">Waran R Samay</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Arrachera CHON: <a href="https://commons.wikimedia.org/wiki/File:Homemade_Grilled_Skirt_Steak_05-24-2021.jpg" target="_blank" rel="noopener">Gatorfan252525</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Quesadillas con carne: <a href="https://commons.wikimedia.org/wiki/File:At_Long_Island_2023_267.jpg" target="_blank" rel="noopener">Photograph by Mike Peel (www.mikepeel.net).</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Pepito de asada o pollo: <a href="https://commons.wikimedia.org/wiki/File:O%E2%80%99Connor_Steak_Sandwich,_Sorrento_Beach_Club,_2026_(02).jpg" target="_blank" rel="noopener">Bahnfrend</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Alfredo: <a href="https://commons.wikimedia.org/wiki/File:Shrimp_Fettucini_Alfredo.jpg" target="_blank" rel="noopener">Autor desconocido</a>, Public domain</li><li>Bolognesa: <a href="https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim_2.jpg" target="_blank" rel="noopener">Triplec85</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Milaness: <a href="https://commons.wikimedia.org/wiki/File:Milanesas_con_fideos_tallarines_argentinos.jpg" target="_blank" rel="noopener">Horacio Cambeiro</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>Hamburguesa de camarón: <a href="https://commons.wikimedia.org/wiki/File:KFC_Shrimp_Burger_2007.jpg" target="_blank" rel="noopener">Kham Tran - www.khamtran.com</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></li><li>Hamburguesa especial: <a href="https://commons.wikimedia.org/wiki/File:2019-02-15_20_51_38_A_bacon_cheeseburger_and_french_fries_at_the_Applebee%27s_in_Fair_Lakes,_Fairfax_County,_Virginia.jpg" target="_blank" rel="noopener">Famartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Hamburguesa de pollo empanizado: <a href="https://commons.wikimedia.org/wiki/File:McDonalds_Buttermilk_Crispy_Chicken_Sandwich.jpg" target="_blank" rel="noopener">Checkingfax</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></li><li>Papas: <a href="https://commons.wikimedia.org/wiki/File:Truffle_oil_french_fries_(33024792848).jpg" target="_blank" rel="noopener">Tony Webster from Minneapolis, Minnesota, United States</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></li><li>Dedos de queso: <a href="https://commons.wikimedia.org/wiki/File:Applebee%27s_Mozzarella_Sticks_-_December_2023_-_Sarah_Stierch.jpg" target="_blank" rel="noopener">Missvain</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Aros de cebolla: <a href="https://commons.wikimedia.org/wiki/File:Flickr_pancakejess_677476794--Onion_rings.jpg" target="_blank" rel="noopener">Jess Sawrey from Los Angeles, California, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Nachos: <a href="https://commons.wikimedia.org/wiki/File:Nachos_with_sour_cream,_salsa_and_guacamole.jpg" target="_blank" rel="noopener">Wiki.cullin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Combo 1: <a href="https://commons.wikimedia.org/wiki/File:Hot_wings_in_Turku.jpg" target="_blank" rel="noopener">JIP</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li><li>Combo CHON: <a href="https://commons.wikimedia.org/wiki/File:Gfp-sampler-platter.jpg" target="_blank" rel="noopener">Yinan Chen</a>, <a href="https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/" target="_blank" rel="noopener">Public Domain</a></li><li>Gaoneras de rib eye: <a href="https://commons.wikimedia.org/wiki/File:Tacos_de_Arrachera.jpg" target="_blank" rel="noopener">T.Tseng</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li><li>Combo 2: <a href="https://commons.wikimedia.org/wiki/File:Dinner_in_Brewhouse_%26_Kitchen,_Worthing_2025-11-11.jpg" target="_blank" rel="noopener">Andy Li</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></li></ul>
     </details>
-    <div class="pie-final"><p>© 2026 CHON. Precios en pesos mexicanos según la carta 2026.</p><p>Experiencia digital por Vantia</p></div>
+    <div class="pie-final"><p>© 2026 CHON. Precios en pesos mexicanos según la carta 2026.</p><button type="button" class="pie-repetir" data-repetir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Ver la entrada otra vez</button><p>Experiencia digital por Vantia</p></div>
   </div>
 </footer>
 
@@ -1171,24 +1178,30 @@ const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const url = (h) => { try { history.replaceState(null, '', h); } catch (x) {} };
 
 /* Entrada: CHON y su logo sobre papel; el papel se levanta y entra la página.
-   Se salta con un toque o una tecla; con "reducir movimiento" solo aparece y se desvanece. */
-const intro = q('#intro');
+   Se salta con un toque o una tecla; con "reducir movimiento" solo aparece y se desvanece.
+   Se repite las veces que se quiera con el botón de la portada, el logo del menú o el pie. */
+const molde = q('#intro').cloneNode(true);
+let intro = q('#intro');
 let terminado = false;
-const timers = [];
+let timers = [];
 const luego = (ms, fn) => timers.push(setTimeout(fn, ms));
+const tecla = () => terminar();
 function terminar() {
   if (terminado) return;
   terminado = true;
   timers.forEach(clearTimeout);
+  timers = [];
+  removeEventListener('keydown', tecla);
   document.documentElement.style.overflow = '';
   document.body.classList.add('entra');
   intro.remove();
 }
-function entrada() {
+function entrada(repetida) {
+  terminado = false;
   document.documentElement.style.overflow = 'hidden';
   intro.addEventListener('click', terminar);
-  addEventListener('keydown', terminar, { once: true });
-  if (reducir || scrollY > 10 || location.hash.startsWith('#platillo-')) {
+  addEventListener('keydown', tecla);
+  if (reducir || (!repetida && (scrollY > 10 || location.hash.startsWith('#platillo-')))) {
     luego(reducir ? 700 : 300, () => { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = terminar; });
     return;
   }
@@ -1197,7 +1210,29 @@ function entrada() {
     intro.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 950, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = terminar;
   });
 }
-entrada();
+function repetirEntrada() {
+  if (!terminado) return;
+  const dlg = q('#det');
+  if (dlg.open) dlg.close();
+  const raiz = document.documentElement;
+  // Sube al inicio al instante (sin el desplazamiento suave), detrás del telón.
+  raiz.style.scrollBehavior = 'auto';
+  void getComputedStyle(raiz).scrollBehavior;
+  scrollTo(0, 0);
+  raiz.style.scrollBehavior = '';
+  // Reinicia también la entrada de la portada (menú, foto y título).
+  document.body.classList.remove('entra');
+  void document.body.offsetWidth;
+  intro = molde.cloneNode(true);
+  document.body.prepend(intro);
+  entrada(true);
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-repetir]')) return;
+  e.preventDefault();
+  repetirEntrada();
+});
+entrada(false);
 
 /* Carrusel con flechas */
 const car = q('#carrusel');
