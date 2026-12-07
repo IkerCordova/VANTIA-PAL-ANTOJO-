@@ -261,6 +261,12 @@ body.entra .portada-tarjeta{animation:sube 1s .3s cubic-bezier(.2,.8,.2,1) both}
 body.entra .portada-tarjeta h1{animation:sube .9s .45s cubic-bezier(.2,.8,.2,1) both}
 body.entra .portada-tarjeta p{animation:sube .9s .58s cubic-bezier(.2,.8,.2,1) both}
 body.entra .portada-tarjeta .acciones{animation:sube .9s .7s cubic-bezier(.2,.8,.2,1) both}
+body.entra .repetir{animation:sube .9s .9s cubic-bezier(.2,.8,.2,1) both}
+.repetir{position:absolute;top:16px;right:var(--gd);z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:rgba(239,235,227,.94);color:var(--tinta);font:700 14px/1 Archivo,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:background .25s,transform .25s}
+.repetir:hover{background:#fff;transform:translateY(-1px)}
+.repetir svg{width:17px;height:17px;color:var(--rojo)}
+.pie-repetir{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;font:700 13.5px Archivo,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pie-repetir svg{width:15px;height:15px}
 @keyframes sube{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
 /* Cabecera */
@@ -495,7 +501,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 
 <header class="cab">
   <div class="cab-in ancho">
-    <a class="marca" href="#inicio" aria-label="${esc(R.nombre)}, inicio"><img src="marca/logo.webp" alt="" width="40" height="40"><span>${esc(R.nombre)}</span></a>
+    <a class="marca" href="#inicio" data-repetir aria-label="${esc(R.nombre)}: volver al inicio y ver la entrada"><img src="marca/logo.webp" alt="" width="40" height="40"><span>${esc(R.nombre)}</span></a>
     <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#flama">Con flama</a><a href="#sucursales">${suc.length > 1 ? 'Sucursales' : 'Ubicación'}</a><a href="#reservar">Reservaciones</a></nav>
     <a class="btn rojo" href="#reservar">Reservar</a>
   </div>
@@ -503,6 +509,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
 
 <main>
 <section class="portada" id="inicio">
+  <button type="button" class="repetir" data-repetir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Ver la entrada</button>
   <img class="portada-foto" id="portada-foto" src="fotos/${FOTO_PORTADA}.webp" srcset="${srcsetPortada}" sizes="100vw" alt="${esc(ALT_PORTADA)}" fetchpriority="high">
   <div class="portada-tarjeta">
     <h1>Mariscos para compartir la mesa</h1>
@@ -617,7 +624,7 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
         })
         .join('')}</ul>
     </details>
-    <div class="pie-final"><p>© 2026 ${esc(R.nombre)}. Precios en pesos mexicanos según la carta 2026.</p><p>${esc(R.creditos.texto)}</p></div>
+    <div class="pie-final"><p>© 2026 ${esc(R.nombre)}. Precios en pesos mexicanos según la carta 2026.</p><button type="button" class="pie-repetir" data-repetir><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Ver la entrada otra vez</button><p>${esc(R.creditos.texto)}</p></div>
   </div>
 </footer>
 
@@ -641,24 +648,30 @@ const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const url = (h) => { try { history.replaceState(null, '', h); } catch (x) {} };
 
 /* Entrada: CHON y su logo sobre papel; el papel se levanta y entra la página.
-   Se salta con un toque o una tecla; con "reducir movimiento" solo aparece y se desvanece. */
-const intro = q('#intro');
+   Se salta con un toque o una tecla; con "reducir movimiento" solo aparece y se desvanece.
+   Se repite las veces que se quiera con el botón de la portada, el logo del menú o el pie. */
+const molde = q('#intro').cloneNode(true);
+let intro = q('#intro');
 let terminado = false;
-const timers = [];
+let timers = [];
 const luego = (ms, fn) => timers.push(setTimeout(fn, ms));
+const tecla = () => terminar();
 function terminar() {
   if (terminado) return;
   terminado = true;
   timers.forEach(clearTimeout);
+  timers = [];
+  removeEventListener('keydown', tecla);
   document.documentElement.style.overflow = '';
   document.body.classList.add('entra');
   intro.remove();
 }
-function entrada() {
+function entrada(repetida) {
+  terminado = false;
   document.documentElement.style.overflow = 'hidden';
   intro.addEventListener('click', terminar);
-  addEventListener('keydown', terminar, { once: true });
-  if (reducir || scrollY > 10 || location.hash.startsWith('#platillo-')) {
+  addEventListener('keydown', tecla);
+  if (reducir || (!repetida && (scrollY > 10 || location.hash.startsWith('#platillo-')))) {
     luego(reducir ? 700 : 300, () => { intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).onfinish = terminar; });
     return;
   }
@@ -667,7 +680,29 @@ function entrada() {
     intro.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 950, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = terminar;
   });
 }
-entrada();
+function repetirEntrada() {
+  if (!terminado) return;
+  const dlg = q('#det');
+  if (dlg.open) dlg.close();
+  const raiz = document.documentElement;
+  // Sube al inicio al instante (sin el desplazamiento suave), detrás del telón.
+  raiz.style.scrollBehavior = 'auto';
+  void getComputedStyle(raiz).scrollBehavior;
+  scrollTo(0, 0);
+  raiz.style.scrollBehavior = '';
+  // Reinicia también la entrada de la portada (menú, foto y título).
+  document.body.classList.remove('entra');
+  void document.body.offsetWidth;
+  intro = molde.cloneNode(true);
+  document.body.prepend(intro);
+  entrada(true);
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-repetir]')) return;
+  e.preventDefault();
+  repetirEntrada();
+});
+entrada(false);
 
 /* Carrusel con flechas */
 const car = q('#carrusel');
