@@ -51,3 +51,6 @@ guardar('tostada-de-nada', recorte(leer('spread-cerca'), 640, 150, 1231, 590))
 guardar('cajun', recorte(leer('spread-cerca'), 760, 560, 1231, 1023))
 guardar('tacos-gobernador', recorte(mesa, 480, 700, 1130, 990))
 guardar('chon-box', recorte(leer('box'), 245, 730, 1015, 1278))
+
+# Charola CHON: su mesa de botanas de camarón (sin la marca de agua de arriba a la izquierda)
+guardar('charola-chon', recorte(leer('spread-cerca'), 0, 215, 1231, 1023))

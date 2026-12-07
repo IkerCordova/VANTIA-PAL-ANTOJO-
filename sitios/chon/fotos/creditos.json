@@ -144,11 +144,10 @@
   "fuente": "https://commons.wikimedia.org/wiki/File:A_bowl_of_boiled_shrimp.jpg"
  },
  "charola-chon": {
-  "archivo": "SnackplatterArista.JPG",
-  "autor": "AlejandroLinaresGarcia",
-  "licencia": "CC BY-SA 3.0",
-  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:SnackplatterArista.JPG"
+  "autor": "CHON",
+  "licencia": "Foto propia",
+  "fuente": "https://www.facebook.com/chonbbq",
+  "propia": true
  },
  "camarones-momia": {
   "archivo": "Bacon Wrapped Shrimp Skewers at The Revel Patio Grill.jpg",
