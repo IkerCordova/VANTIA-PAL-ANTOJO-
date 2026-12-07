@@ -118,28 +118,16 @@ function bloqueCategoria(c) {
     if (ult && ult.g === g) ult.ps.push(p);
     else grupos.push({ g, ps: [p] });
   }
-  const normales = (ps) => ps.filter((p) => p.id !== 'charola-chon');
-  const charola = c.platillos.find((p) => p.id === 'charola-chon');
   return `<section class="cat" id="${c.id}" data-cat="${c.id}">
   <h3 class="cat-tit">${esc(c.nombre)}</h3>
   ${c.nota ? `<p class="cat-nota">${esc(c.nota)}</p>` : ''}
   ${grupos
     .map(
-      ({ g, ps }) => `${g ? `<h4 class="grupo">${esc(g)}</h4>` : ''}<ul class="platos">${normales(ps)
+      ({ g, ps }) => `${g ? `<h4 class="grupo">${esc(g)}</h4>` : ''}<ul class="platos">${ps
         .map((p) => filaPlato({ ...p, cat: c.nombre }))
         .join('')}</ul>`,
     )
     .join('')}
-  ${
-    charola
-      ? `<div class="item charola" data-buscar="${esc(['Charola CHON', ...charola.incluye].join(' '))}"><a href="#platillo-charola-chon" data-id="charola-chon" class="charola-in">
-      ${img('charola-chon', 'Charola CHON', 'charola-foto', '(min-width: 900px) 40vw, 92vw')}
-      <span class="charola-txt"><span class="charola-nom">Charola CHON</span>
-      <span class="charola-lista">${charola.incluye.map((x) => `<span>${esc(x)}</span>`).join('')}</span>
-      <span class="charola-nota">${esc(charola.nota)}</span></span>
-      <span class="charola-precio">${$(charola.precio)}</span></a></div>`
-      : ''
-  }
   ${
     c.id === 'snacks'
       ? `<div class="salsas"><p class="salsas-tit">Salsas</p><p class="salsas-lista">${SALSAS.map((s) => `<span>${esc(s)}</span>`).join('')}</p></div>`
@@ -381,13 +369,6 @@ body.entra .repetir{animation:aparece .8s 1.3s both}
 .plato-meta{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--tinta)}
 .plato-precio{font:700 22px/1.1 Archivo,sans-serif;font-stretch:87%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .plato-precio small{display:block;font-size:12px;font-weight:600;color:var(--tinta2);font-stretch:100%}
-.charola{margin-top:28px}
-.charola-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:28px;align-items:center;border:5px solid var(--rojo);padding:18px;text-decoration:none;background:#f6f3ec}
-.charola-foto{width:100%;aspect-ratio:4/3;object-fit:cover}
-.charola-nom{display:block;font:900 clamp(30px,3.4vw,44px)/1 Archivo,sans-serif;font-stretch:125%;text-transform:uppercase}
-.charola-lista{display:grid;gap:4px;margin-top:14px;font-size:16px}
-.charola-nota{display:block;margin-top:12px;font-size:14px;color:var(--tinta2)}
-.charola-precio{font:800 40px/1 Archivo,sans-serif;font-stretch:87%;padding-right:12px}
 .combos{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .combo{display:flex;flex-direction:column;height:100%;background:var(--ambar);text-decoration:none;padding:14px 14px 18px}
 .combo-foto{width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -497,8 +478,6 @@ dialog.det::backdrop{background:rgba(23,17,13,.7)}
   .plato{grid-template-columns:84px minmax(0,1fr) auto;gap:14px}
   .plato-foto,.sin-foto{width:84px;height:84px}
   .plato-nom{font-size:21px}
-  .charola-in{grid-template-columns:minmax(0,1fr)}
-  .charola-precio{padding:0}
   .combos,.combos.boxes{grid-template-columns:minmax(0,1fr)}
   .mosaico{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .real-txt{font-size:16px;flex-direction:column;gap:2px}
