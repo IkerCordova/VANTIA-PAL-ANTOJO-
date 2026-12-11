@@ -9,6 +9,8 @@ Plantilla de propuestas interactivas de **Vantia** (webs, IA y redes para negoci
 
 - **CHON** (`sitios/chon/`): sitio de CHON con su carta completa, fotos de sus redes y datos de contacto. En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/** (sale de `docs/chon/`, generado con `node --no-warnings sitios/chon/artefacto/construir.mjs --docs`). Ver [sitios/chon/README.md](sitios/chon/README.md).
 
+Para hacer el sitio de otro restaurante con el mismo resultado, usa [PROMPT-NUEVO-RESTAURANTE.md](PROMPT-NUEVO-RESTAURANTE.md).
+
 ## Qué tiene la propuesta
 
 - Portada con el ecosistema del cliente al centro (órbita animada).
