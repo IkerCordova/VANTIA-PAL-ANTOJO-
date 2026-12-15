@@ -7,10 +7,21 @@
  * Es idempotente (on conflict do nothing): no pisa lo que ya se editó en el panel.
  */
 import { writeFile } from 'node:fs/promises';
+import { register } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Permite importar módulos TypeScript sin extensión (como los escribe Next.js).
+register(
+  'data:text/javascript,' +
+    encodeURIComponent(`export async function resolve(spec, ctx, next) {
+  if (/^\\.{1,2}\\//.test(spec) && !/\\.(m?[jt]sx?|json)$/.test(spec)) {
+    try { return await next(spec + '.ts', ctx); } catch {}
+  }
+  return next(spec, ctx);
+}`),
+);
 const c = await import(path.join(raiz, 'src/content/seed.ts'));
 
 const lit = (v) => {

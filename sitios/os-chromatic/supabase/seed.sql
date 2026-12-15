@@ -53,8 +53,8 @@ insert into public.faqs (id, key, question, answer, sort) values
 on conflict (id) do nothing;
 insert into public.services (id, slug, name, description, duration_minutes, deposit_amount, requires_deposit, is_active, sort) values
   ('0c5d6a3e-0003-4a00-8000-000000000001', 'consulta', 'Consulta de diseño', 'Revisión de tu idea, zona y tamaño con el artista antes de dibujar.', 30, null, false, true, 1),
-  ('0c5d6a3e-0003-4a00-8000-000000000002', 'sesion', 'Sesión de tatuaje', 'Bloque de trabajo para piezas pequeñas y medianas.', 180, null, true, true, 2),
-  ('0c5d6a3e-0003-4a00-8000-000000000003', 'sesion-completa', 'Sesión de día completo', 'Jornada para piezas grandes o para avanzar proyectos de varias sesiones.', 360, null, true, true, 3),
+  ('0c5d6a3e-0003-4a00-8000-000000000002', 'sesion', 'Sesión de tatuaje', 'Bloque de trabajo para piezas pequeñas y medianas.', 180, null, false, true, 2),
+  ('0c5d6a3e-0003-4a00-8000-000000000003', 'sesion-completa', 'Sesión de día completo', 'Jornada para piezas grandes o para avanzar proyectos de varias sesiones.', 360, null, false, true, 3),
   ('0c5d6a3e-0003-4a00-8000-000000000004', 'retoque', 'Retoque', 'Revisión y retoque de una pieza ya cicatrizada.', 60, null, false, true, 4)
 on conflict (id) do nothing;
 insert into public.artist_schedules (id, artist_id, location_id, weekday, start_time, end_time) values
