@@ -106,6 +106,32 @@ test.describe('experiencia', () => {
     await expect(page).toHaveURL(/\/portafolio$/);
   });
 
+  test('navegar con el menú después de desplazarse no rompe ninguna página', async ({ page, isMobile }) => {
+    await skipIntro(page);
+    const errors = collectErrors(page);
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const destinos = ['Portafolio', 'Estilos', 'Estudio', 'Cotizar', 'Contacto'];
+    for (const nombre of destinos) {
+      // Recorre la página actual (en la portada fija la sección de obra) y luego navega.
+      for (let i = 0; i < 25; i++) await page.mouse.wheel(0, 200);
+      await page.waitForTimeout(400);
+      // Al subir un poco reaparece el encabezado, como lo haría una persona.
+      await page.mouse.wheel(0, -300);
+      await page.waitForTimeout(600);
+      if (isMobile) {
+        await page.getByRole('button', { name: 'Abrir menú' }).click();
+        await page.getByRole('navigation', { name: 'Menú móvil' }).getByRole('link', { name: nombre }).click();
+      } else {
+        await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: nombre }).click();
+      }
+      await expect(page).toHaveURL(new RegExp(`/${nombre.toLowerCase()}`));
+      await expect(page.locator('main h1')).toBeVisible();
+      await page.getByRole('link', { name: /inicio/i }).first().click();
+      await expect(page.locator('main h1')).toBeVisible();
+    }
+    expect(errors).toEqual([]);
+  });
+
   test('portafolio: filtro por estilo y visor a pantalla completa', async ({ page }) => {
     await skipIntro(page);
     await page.goto('/portafolio', { waitUntil: 'networkidle' });
