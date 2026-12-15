@@ -1,7 +1,8 @@
-# Supabase
+# Supabase · Os Chromatic
 
-This directory holds the local configuration for your Supabase project, along with the migrations, functions, and seed data you add over time. Commit it to version control, but leave out local CLI state such as `.temp/` and any file with secrets, like `functions/.env`.
+- `migrations/`: esquema, funciones de reserva (`book_slot`, `reschedule_booking`, `expire_holds`), RLS por rol y buckets de Storage.
+- `seed.sql`: contenido inicial, generado con `npm run seed` desde `src/content/seed.ts`. No lo edites a mano.
+- `tests/`: reglas de negocio y seguridad (`npm run test:sql` contra la base local).
+- `config.jsonc`: configuración local de la CLI (`npx supabase start`).
 
-Run `supabase --help` to see what the CLI can do, or read the [local development guide](https://supabase.com/docs/guides/local-development).
-
-[Supabase](https://supabase.com) is an open source Postgres development platform.
+Guía completa de instalación y producción: [../README.md](../README.md).

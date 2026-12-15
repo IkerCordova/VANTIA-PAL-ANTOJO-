@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { StyleExplorer } from '@/components/portfolio/StyleExplorer';
 import { PageIntro } from '@/components/site/PageIntro';
 import { artistsByStyle, getContent, offeredStyles, worksByStyle } from '@/lib/data/content';
@@ -28,9 +27,7 @@ export default async function StylesPage() {
     <>
       <PageIntro label="Explorador de estilos" title={<>Encuentra <span className="display-italic">tu lenguaje</span></>} lead="Los estilos que trabaja el estudio, con lo que los define, cuánto detalle piden y piezas reales de cada uno." />
       <section className="wrap pb-24 md:pb-36">
-        <Suspense>
           <StyleExplorer styles={styles} />
-        </Suspense>
       </section>
     </>
   );

@@ -11,6 +11,7 @@ Plantilla de propuestas interactivas de **Vantia** (webs, IA y redes para negoci
 
 ## Sitios de clientes
 
+- **Os Chromatic** (`sitios/os-chromatic/`): estudio de tatuaje de Oscar Bautista G. (Tepic y Guadalajara). Aplicación Next.js + Supabase con sitio editorial, cotizador de 10 pasos con rangos calculados por el estudio, reservas reales sin choques de horario, depósitos con Stripe, Google Calendar y panel con roles. Se despliega en Vercel con Root Directory `sitios/os-chromatic`. Ver [sitios/os-chromatic/README.md](sitios/os-chromatic/README.md).
 - **CHON** (`sitios/chon/`): sitio de CHON con su carta completa, fotos de sus redes y datos de contacto. En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/** (sale de `docs/chon/`, generado con `node --no-warnings sitios/chon/artefacto/construir.mjs --docs`). Ver [sitios/chon/README.md](sitios/chon/README.md).
 
 ## Qué tiene la propuesta

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
 import { Gallery } from '@/components/portfolio/Gallery';
 import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
@@ -118,14 +117,12 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
         <h2 id="galeria" className="display mb-12 text-[clamp(2.8rem,6vw,6rem)]" data-split>
           Galería <span className="display-italic">de {a.name.split(' ')[0]}</span>
         </h2>
-        <Suspense>
           <Gallery
             items={works.map((w) => ({ slug: w.slug, title: w.title, meta: workMeta(c, w), image: w.image, styleSlugs: w.style_ids.map(styleSlug), artistSlug: a.slug, color: w.color_mode }))}
             styles={styles.filter((x) => works.some((w) => w.style_ids.includes(x.id))).map((x) => ({ value: x.slug, label: x.name }))}
             artists={[]}
             colors={colors.map((m) => ({ value: m, label: COLOR_LABEL[m] }))}
           />
-        </Suspense>
       </section>
     </>
   );

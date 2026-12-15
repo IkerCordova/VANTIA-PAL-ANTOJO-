@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FeaturedWorks } from '@/components/home/FeaturedWorks';
 import { Hero } from '@/components/home/Hero';
@@ -12,6 +13,8 @@ import { citiesLabel, workMeta } from '@/lib/format';
 import { instagramHandle } from '@/lib/links';
 import { formatMoney } from '@/lib/pricing/engine';
 import { STUDIO_MEDIA_LABEL } from '@/lib/labels';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
   const c = await getContent();

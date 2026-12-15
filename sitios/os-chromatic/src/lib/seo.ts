@@ -3,10 +3,14 @@ import { SITE_URL } from './env';
 import { mediaSrc } from './media';
 import type { SiteContent } from './types';
 
+/** Imagen para redes por defecto (public/og.jpg, 1200×630). */
+export const DEFAULT_OG = { url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: 'Os Chromatic · Custom tattoos en Tepic y Guadalajara' };
+
 const abs = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${path}`);
 
 /** Metadatos por página con Open Graph coherente. */
 export function pageMeta({ title, description, path, image }: { title: string; description: string; path: string; image?: string }): Metadata {
+  const social = `${title} · Os Chromatic`;
   return {
     title,
     description,
@@ -16,11 +20,11 @@ export function pageMeta({ title, description, path, image }: { title: string; d
       locale: 'es_MX',
       siteName: 'Os Chromatic',
       url: path,
-      title,
+      title: social,
       description,
-      ...(image ? { images: [{ url: abs(image) }] } : {}),
+      images: [image ? { url: abs(image) } : DEFAULT_OG],
     },
-    twitter: { card: 'summary_large_image', title, description, ...(image ? { images: [abs(image)] } : {}) },
+    twitter: { card: 'summary_large_image', title: social, description, images: [image ? abs(image) : DEFAULT_OG.url] },
   };
 }
 

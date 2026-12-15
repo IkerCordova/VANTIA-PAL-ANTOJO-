@@ -6,8 +6,9 @@ import { adminClient } from '@/lib/supabase/admin';
 export const dynamic = 'force-dynamic';
 
 /**
- * Tarea programada (cada hora): libera apartados vencidos y envía recordatorios
- * N horas antes de cada cita confirmada. Cada aviso se registra una sola vez.
+ * Tarea programada: libera apartados vencidos y envía recordatorios N horas antes de cada
+ * cita confirmada. Cada aviso se registra una sola vez. vercel.json la corre a diario
+ * (límite del plan Hobby); con Pro o un cron externo puede correr cada hora sin cambiar nada.
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;

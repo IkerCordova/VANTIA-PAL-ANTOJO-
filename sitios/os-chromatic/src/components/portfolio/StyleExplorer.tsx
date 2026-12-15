@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
@@ -22,15 +23,27 @@ export interface ExplorerStyle {
 
 const DETAIL = ['Bajo', 'Moderado', 'Medio', 'Alto', 'Muy alto'];
 
+/** Igual que la galería: el servidor pinta el primer estilo y el navegador aplica ?estilo= sin salto. */
 export function StyleExplorer({ styles }: { styles: ExplorerStyle[] }) {
+  return (
+    <Suspense fallback={<ExplorerView styles={styles} selected={null} />}>
+      <ExplorerWithParams styles={styles} />
+    </Suspense>
+  );
+}
+
+function ExplorerWithParams({ styles }: { styles: ExplorerStyle[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const current = styles.find((s) => s.slug === params.get('estilo')) ?? styles[0];
+  return <ExplorerView styles={styles} selected={params.get('estilo')} onSelect={(slug) => router.replace(`${pathname}?estilo=${slug}`, { scroll: false })} />;
+}
+
+function ExplorerView({ styles, selected, onSelect }: { styles: ExplorerStyle[]; selected: string | null; onSelect?: (slug: string) => void }) {
+  const current = styles.find((s) => s.slug === selected) ?? styles[0];
   if (!current) return null;
   const cover = current.works[0]?.image ?? null;
-
-  const select = (slug: string) => router.replace(`${pathname}?estilo=${slug}`, { scroll: false });
+  const select = (slug: string) => onSelect?.(slug);
 
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -71,7 +84,7 @@ export function StyleExplorer({ styles }: { styles: ExplorerStyle[] }) {
       </div>
 
       <div id="panel-estilo" role="tabpanel" aria-labelledby={`tab-${current.slug}`} className="lg:col-span-8">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.slug}
             initial={{ opacity: 0, y: 24 }}

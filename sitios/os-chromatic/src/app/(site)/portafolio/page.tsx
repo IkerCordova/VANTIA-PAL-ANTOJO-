@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { Gallery } from '@/components/portfolio/Gallery';
 import { PageIntro } from '@/components/site/PageIntro';
 import { getContent, offeredStyles } from '@/lib/data/content';
@@ -24,14 +23,12 @@ export default async function PortfolioPage() {
     <>
       <PageIntro label="Portafolio" title={<>Obra <span className="display-italic">reciente</span></>} lead="Cada pieza, dibujada para una persona y una zona. Filtra por estilo o color y abre cualquier obra para verla en detalle." />
       <section className="wrap pb-24 md:pb-36">
-        <Suspense>
           <Gallery
             items={c.works.map((w) => ({ slug: w.slug, title: w.title, meta: workMeta(c, w), image: w.image, styleSlugs: w.style_ids.map(styleSlug), artistSlug: artistSlug(w.artist_id), color: w.color_mode }))}
             styles={usedStyles.map((s) => ({ value: s.slug, label: s.name }))}
             artists={c.artists.map((a) => ({ value: a.slug, label: a.name }))}
             colors={usedColors.map((m) => ({ value: m, label: COLOR_LABEL[m] }))}
           />
-        </Suspense>
       </section>
     </>
   );

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Img } from '@/components/ui/Img';
 import { cn } from '@/lib/cn';
@@ -58,14 +58,25 @@ function Chips({ name, label, options, value, onChange }: { name: string; label:
   );
 }
 
-export function Gallery({ items, styles, artists, colors }: { items: GalleryItem[]; styles: FilterOption[]; artists: FilterOption[]; colors: FilterOption[] }) {
+type GalleryProps = { items: GalleryItem[]; styles: FilterOption[]; artists: FilterOption[]; colors: FilterOption[] };
+
+/**
+ * La página es estática: en el servidor se pinta la galería completa (sin filtros) y en el
+ * navegador la versión que lee los filtros de la URL la reemplaza con el mismo diseño,
+ * así no hay salto de contenido (CLS) al hidratar.
+ */
+export function Gallery(props: GalleryProps) {
+  return (
+    <Suspense fallback={<GalleryView {...props} filters={{ estilo: null, artista: null, color: null }} />}>
+      <GalleryWithParams {...props} />
+    </Suspense>
+  );
+}
+
+function GalleryWithParams(props: GalleryProps) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const estilo = params.get('estilo');
-  const artista = params.get('artista');
-  const color = params.get('color');
-
   const set = (key: string, v: string | null) => {
     const next = new URLSearchParams(params.toString());
     if (v) next.set(key, v);
@@ -73,6 +84,19 @@ export function Gallery({ items, styles, artists, colors }: { items: GalleryItem
     const q = next.toString();
     router.replace(q ? `${pathname}?${q}` : pathname, { scroll: false });
   };
+  return <GalleryView {...props} filters={{ estilo: params.get('estilo'), artista: params.get('artista'), color: params.get('color') }} onSet={set} onClear={() => router.replace(pathname, { scroll: false })} />;
+}
+
+function GalleryView({
+  items,
+  styles,
+  artists,
+  colors,
+  filters: { estilo, artista, color },
+  onSet,
+  onClear,
+}: GalleryProps & { filters: { estilo: string | null; artista: string | null; color: string | null }; onSet?: (key: string, v: string | null) => void; onClear?: () => void }) {
+  const set = (key: string, v: string | null) => onSet?.(key, v);
 
   const filtered = useMemo(
     () => items.filter((it) => (!estilo || it.styleSlugs.includes(estilo)) && (!artista || it.artistSlug === artista) && (!color || it.color === color)),
@@ -125,7 +149,7 @@ export function Gallery({ items, styles, artists, colors }: { items: GalleryItem
           <p className="display-italic text-3xl">Aún no hay piezas publicadas con estos filtros.</p>
           <p className="mt-4 text-ash">Prueba otra combinación o cuéntanos tu idea en el cotizador.</p>
           <div className="mt-8 flex justify-center gap-3">
-            <button type="button" className="btn btn-line" onClick={() => router.replace(pathname, { scroll: false })}>
+            <button type="button" className="btn btn-line" onClick={() => onClear?.()}>
               Quitar filtros
             </button>
             <Link href="/cotizar" className="btn btn-solid">
@@ -138,14 +162,18 @@ export function Gallery({ items, styles, artists, colors }: { items: GalleryItem
           <div className="grid grid-cols-2 gap-3 lg:hidden">
             {two.map((col, c) => (
               <ul key={c} className={cn('flex flex-col gap-3', c === 1 && 'pt-16')}>
-                <AnimatePresence mode="popLayout">{col.map((it, i) => card(it, -1, i))}</AnimatePresence>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {col.map((it, i) => card(it, -1, i))}
+                </AnimatePresence>
               </ul>
             ))}
           </div>
           <div className="hidden grid-cols-3 gap-6 lg:grid xl:gap-8">
             {three.map((col, c) => (
               <ul key={c} className={cn('flex flex-col gap-6 xl:gap-8', c === 1 && 'pt-28', c === 2 && 'pt-10')}>
-                <AnimatePresence mode="popLayout">{col.map((it, i) => card(it, c, i))}</AnimatePresence>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {col.map((it, i) => card(it, c, i))}
+                </AnimatePresence>
               </ul>
             ))}
           </div>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Bodoni_Moda, Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { SITE_URL } from '@/lib/env';
+import { DEFAULT_OG } from '@/lib/seo';
 
 const bodoni = Bodoni_Moda({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-bodoni', display: 'swap' });
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' });
@@ -14,6 +15,16 @@ export const metadata: Metadata = {
     'Os Chromatic, estudio de tatuaje de Oscar Bautista G. en Tepic, Nayarit, y Guadalajara, Jalisco. Neotradicional, full color, new school y blackwork. Cotiza tu idea y reserva tu sesión.',
   applicationName: 'Os Chromatic',
   formatDetection: { telephone: false },
+  openGraph: {
+    type: 'website',
+    locale: 'es_MX',
+    siteName: 'Os Chromatic',
+    url: '/',
+    title: 'Os Chromatic · Custom Tattoos en Tepic y Guadalajara',
+    description: 'Estudio de tatuaje de Oscar Bautista G. Neotradicional, full color, new school y blackwork. Cotiza tu idea y reserva tu sesión.',
+    images: [DEFAULT_OG],
+  },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_OG.url] },
 };
 
 export const viewport: Viewport = {
