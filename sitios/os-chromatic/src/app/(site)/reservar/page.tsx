@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { BookingFlow, type BookingCatalog } from '@/components/booking/BookingFlow';
+import { BookingFlow, type BookingCatalog, type WorkHours } from '@/components/booking/BookingFlow';
 import { PageIntro } from '@/components/site/PageIntro';
 import { SCHEDULES } from '@/content/seed';
 import { getContent } from '@/lib/data/content';
 import { isSupabaseConfigured } from '@/lib/env';
 import { whatsappLink } from '@/lib/links';
 import { pageMeta } from '@/lib/seo';
+import { stripeConfigured } from '@/lib/server/stripe';
 import { adminClient } from '@/lib/supabase/admin';
 
 export const metadata: Metadata = pageMeta({
@@ -19,19 +20,25 @@ export const dynamic = 'force-dynamic';
 type Search = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
-async function bookableMap(): Promise<Record<string, string[]>> {
+/** Horario semanal real por artista y sede: define qué sedes se pueden reservar y se muestra al elegirlas. */
+async function weeklyHours(): Promise<Record<string, Record<string, WorkHours[]>>> {
   const db = adminClient();
-  const rows = db ? ((await db.from('artist_schedules').select('artist_id, location_id')).data ?? []) : SCHEDULES;
-  const map: Record<string, string[]> = {};
-  for (const r of rows) map[r.artist_id] = [...new Set([...(map[r.artist_id] ?? []), r.location_id])];
+  const rows: { artist_id: string; location_id: string; weekday: number; start_time: string; end_time: string }[] = db
+    ? ((await db.from('artist_schedules').select('artist_id, location_id, weekday, start_time, end_time')).data ?? [])
+    : SCHEDULES;
+  const map: Record<string, Record<string, WorkHours[]>> = {};
+  for (const r of rows) {
+    const byLoc = (map[r.artist_id] ??= {});
+    (byLoc[r.location_id] ??= []).push({ weekday: r.weekday, start: r.start_time.slice(0, 5), end: r.end_time.slice(0, 5) });
+  }
   return map;
 }
 
 export default async function BookPage({ searchParams }: { searchParams: Search }) {
-  const [c, sp, bookable] = await Promise.all([getContent(), searchParams, bookableMap()]);
+  const [c, sp, hours] = await Promise.all([getContent(), searchParams, weeklyHours()]);
   const s = c.settings;
   const wa = whatsappLink(s, 'Hola, quiero agendar una cita.');
-  const anyBookable = Object.values(bookable).some((l) => l.length);
+  const anyBookable = Object.values(hours).some((l) => Object.keys(l).length);
 
   if (!s.booking_enabled || !anyBookable) {
     return (
@@ -58,7 +65,8 @@ export default async function BookPage({ searchParams }: { searchParams: Search 
     artists: c.artists.filter((a) => a.is_active !== false),
     services: c.services.filter((x) => x.is_active),
     locations: c.locations.filter((l) => l.is_active),
-    bookable,
+    hours,
+    onlineDeposit: stripeConfigured(),
     uploadsEnabled: isSupabaseConfigured,
     initial: {
       artistId: artista ? c.artists.find((a) => a.slug === artista)?.id : undefined,

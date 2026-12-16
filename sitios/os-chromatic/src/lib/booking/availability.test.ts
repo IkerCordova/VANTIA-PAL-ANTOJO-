@@ -62,6 +62,15 @@ describe('disponibilidad', () => {
     expect(libre.slots.map((s) => timeKeyIn(TEPIC, s.start))).toEqual(['11:00', '17:00', '18:00']);
   });
 
+  it('un día sin horarios solo por la anticipación mínima no se marca como lleno', () => {
+    // Martes 10:00 + 48 h = jueves 10:00: el martes y el miércoles quedan fuera del plazo, sin ninguna cita.
+    const days = computeAvailability({ ...base, minNoticeHours: 48, now: zonedToUtc('2027-01-05', '10:00', TEPIC), from: '2027-01-05', to: '2027-01-07' });
+    expect(days[0].slots).toEqual([]);
+    expect(days[0].full).toBe(false);
+    expect(days[0].closed).toBe(false);
+    expect(days[2].slots.length).toBeGreaterThan(0);
+  });
+
   it('respeta bloqueos de día completo y parciales', () => {
     const completo = { start: zonedToUtc('2027-01-07', '00:00', TEPIC), end: zonedToUtc('2027-01-08', '00:00', TEPIC) };
     const parcial = { start: zonedToUtc('2027-01-08', '11:00', TEPIC), end: zonedToUtc('2027-01-08', '15:00', TEPIC) };

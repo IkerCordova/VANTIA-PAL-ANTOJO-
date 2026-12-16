@@ -52,7 +52,7 @@ export interface Slot {
 export interface DayAvailability {
   date: string;
   slots: Slot[];
-  /** El artista trabaja ese día pero ya no quedan horarios. */
+  /** El artista trabaja ese día y las citas ya ocuparon todos sus horarios. */
   full: boolean;
   /** El artista no trabaja ese día (o está bloqueado completo). */
   closed: boolean;
@@ -81,6 +81,7 @@ export function computeAvailability(input: AvailabilityInput): DayAvailability[]
     const windows = input.schedule.filter((w) => w.weekday === weekday).sort((a, b) => minutesOf(a.start_time) - minutesOf(b.start_time));
     const slots: Slot[] = [];
     let works = false;
+    let booked = false;
 
     if (date <= last) {
       for (const w of windows) {
@@ -94,13 +95,17 @@ export function computeAvailability(input: AvailabilityInput): DayAvailability[]
           const session = { start: t, end: t + durationMinutes * MIN };
           const withBuffer = { start: t, end: session.end + bufferMinutes * MIN };
           if (input.timeOff.some((o) => overlaps(o, session))) continue;
-          if (busy.some((b) => overlaps(b, withBuffer))) continue;
+          if (busy.some((b) => overlaps(b, withBuffer))) {
+            booked = true;
+            continue;
+          }
           slots.push(session);
         }
       }
     }
 
-    days.push({ date, slots, full: works && slots.length === 0, closed: !works });
+    // Un día sin horarios solo por la anticipación mínima o un bloqueo parcial no es "lleno".
+    days.push({ date, slots, full: works && booked && slots.length === 0, closed: !works });
   }
   return days;
 }

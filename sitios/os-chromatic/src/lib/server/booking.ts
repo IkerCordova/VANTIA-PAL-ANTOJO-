@@ -96,12 +96,7 @@ export async function isOpenSlot(ctx: BookingContext, start: number) {
   return Boolean(day?.slots.some((x) => x.start === start));
 }
 
-/** Depósito aplicable: el del servicio, o el general si es un monto fijo. Null = no se cobra en línea. */
-export function depositFor(s: StudioSettings, service: Service): number | null {
-  if (!service.requires_deposit && !s.deposit_required) return null;
-  const amount = service.deposit_amount ?? (s.deposit_type === 'fixed' ? s.deposit_amount : null);
-  return amount && amount > 0 ? amount : null;
-}
+export { depositFor } from '@/lib/booking/deposit';
 
 export function locationLine(l: Location) {
   return [l.name, l.address, `${l.city}, ${l.state}`].filter(Boolean).join(' · ');
