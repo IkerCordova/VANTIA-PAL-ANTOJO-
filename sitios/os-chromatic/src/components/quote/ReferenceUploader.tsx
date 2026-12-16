@@ -42,15 +42,18 @@ async function prepare(file: File): Promise<{ blob: Blob; type: string }> {
 export function ReferenceUploader({ items, setItems, enabled }: { items: RefItem[]; setItems: React.Dispatch<React.SetStateAction<RefItem[]>>; enabled: boolean }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
+  const swap = useRef<HTMLInputElement>(null);
+  const swapKey = useRef<string | null>(null);
   const folder = useRef<string | undefined>(undefined);
   const [drag, setDrag] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   const patch = (key: string, p: Partial<RefItem>) => setItems((all) => all.map((it) => (it.key === key ? { ...it, ...p } : it)));
 
-  const add = async (list: FileList | File[]) => {
+  /** Agrega imágenes; con `replaceKey` sustituye esa referencia en su mismo lugar. */
+  const add = async (list: FileList | File[], replaceKey?: string) => {
     setNotice(null);
-    const room = MAX_REFERENCES - items.filter((i) => i.status !== 'error').length;
+    const room = replaceKey ? 1 : MAX_REFERENCES - items.filter((i) => i.status !== 'error').length;
     const files = Array.from(list).filter((f) => {
       const type = f.type || (/\.(heic|heif)$/i.test(f.name) ? 'image/heic' : '');
       return REFERENCE_TYPES.includes(type);
@@ -72,7 +75,13 @@ export function ReferenceUploader({ items, setItems, enabled }: { items: RefItem
       preview: prepared[i].type === 'image/heic' || prepared[i].type === 'image/heif' ? null : URL.createObjectURL(prepared[i].blob),
       status: 'uploading',
     }));
-    setItems((all) => [...all, ...fresh]);
+    setItems((all) => {
+      const at = replaceKey ? all.findIndex((i) => i.key === replaceKey) : -1;
+      if (at < 0) return [...all, ...fresh];
+      const old = all[at];
+      if (old.preview) URL.revokeObjectURL(old.preview);
+      return [...all.slice(0, at), ...fresh, ...all.slice(at + 1)];
+    });
 
     const res = await createReferenceUploads(
       prepared.map((p) => ({ type: p.type === 'image/heif' ? 'image/heif' : p.type || 'image/heic', size: p.blob.size })),
@@ -147,35 +156,66 @@ export function ReferenceUploader({ items, setItems, enabled }: { items: RefItem
           }}
         />
       </label>
+      <input
+        ref={swap}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden
+        onChange={(e) => {
+          const key = swapKey.current;
+          if (e.target.files?.length && key) void add(e.target.files, key);
+          swapKey.current = null;
+          e.target.value = '';
+        }}
+      />
       {notice && (
         <p role="alert" className="mt-3 flex items-center gap-2 text-sm text-bone">
           <Icon name="alert" size={14} /> {notice}
         </p>
       )}
       {items.length > 0 && (
-        <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-6" aria-label="Referencias">
-          {items.map((it) => (
-            <li key={it.key} className="relative">
-              <div className="relative aspect-square overflow-hidden border border-line bg-ink-2">
+        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3" aria-label="Referencias">
+          {items.map((it, i) => (
+            <li key={it.key}>
+              <div className="relative aspect-[4/5] overflow-hidden border border-line bg-ink-2">
                 {it.preview ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={it.preview} alt={it.name} className={cn('h-full w-full object-cover transition-opacity', it.status !== 'done' && 'opacity-40')} />
+                  <img src={it.preview} alt={`Referencia ${i + 1}: ${it.name}`} className={cn('h-full w-full object-cover transition-opacity duration-500', it.status !== 'done' && 'opacity-40')} />
                 ) : (
                   <span className="label absolute inset-0 grid place-items-center p-2 text-center text-ash">{it.name.split('.').pop()}</span>
                 )}
+                <span className="index absolute top-2 left-2 bg-ink/70 px-1.5 py-0.5 text-bone-2">{String(i + 1).padStart(2, '0')}</span>
                 {it.status === 'uploading' && (
                   <span className="absolute inset-x-0 bottom-0 h-px overflow-hidden bg-line" aria-hidden>
                     <span className="block h-full w-1/3 animate-[upload_1.1s_ease-in-out_infinite] bg-bone" />
                   </span>
                 )}
-                {it.status === 'error' && (
-                  <span className="absolute inset-0 grid place-items-center bg-ink/70 p-2 text-center text-xs text-bone">{it.error}</span>
-                )}
+                {it.status === 'error' && <span className="absolute inset-0 grid place-items-center bg-ink/70 p-3 text-center text-xs text-bone">{it.error}</span>}
               </div>
-              <button type="button" onClick={() => remove(it.key)} className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center border border-line-2 bg-ink text-ash hover:text-bone" aria-label={`Quitar ${it.name}`}>
-                <Icon name="close" size={12} />
-              </button>
-              <span className="sr-only">{it.status === 'uploading' ? 'Subiendo' : it.status === 'done' ? 'Subida' : 'Error'}</span>
+              <div className="mt-2 flex items-center justify-between gap-2">
+                <span className="truncate text-xs text-ash" aria-live="polite">
+                  {it.status === 'uploading' ? 'Subiendo…' : it.status === 'done' ? 'Lista' : 'Error'}
+                </span>
+                <span className="flex shrink-0 gap-3">
+                  <button
+                    type="button"
+                    className="label link text-ash hover:text-bone disabled:opacity-40"
+                    disabled={it.status === 'uploading'}
+                    onClick={() => {
+                      swapKey.current = it.key;
+                      swap.current?.click();
+                    }}
+                    aria-label={`Cambiar ${it.name}`}
+                  >
+                    Cambiar
+                  </button>
+                  <button type="button" className="label link text-ash hover:text-bone" onClick={() => remove(it.key)} aria-label={`Quitar ${it.name}`}>
+                    Quitar
+                  </button>
+                </span>
+              </div>
             </li>
           ))}
         </ul>

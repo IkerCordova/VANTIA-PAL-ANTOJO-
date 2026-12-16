@@ -49,6 +49,9 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: var(--header-h);
+  /* Con html en clip, el clip de body se aplica a body (no se propaga al viewport)
+     y nada transitorio (transforms, animaciones) ensancha el viewport en móvil. */
+  overflow-x: clip;
 }
 
 body {
@@ -56,6 +59,11 @@ body {
   color: var(--color-bone);
   font-family: var(--font-sans);
   overflow-x: clip;
+}
+
+/* Un fieldset no debe ensanchar el layout con su min-content (desborde en móvil) */
+fieldset {
+  min-inline-size: 0;
 }
 
 ::selection {

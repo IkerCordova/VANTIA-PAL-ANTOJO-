@@ -30,6 +30,7 @@ export default async function QuoteDetail({ params }: { params: Promise<{ id: st
       styleName: cat.style.get(q.style_id ?? '')?.name ?? null,
       zone: q.body_zone,
       zoneOther: q.body_zone_other ?? '',
+      bodySide: q.body_side ?? null,
       size: q.size,
       widthCm: q.width_cm,
       heightCm: q.height_cm,
@@ -62,7 +63,24 @@ export default async function QuoteDetail({ params }: { params: Promise<{ id: st
       </PageHead>
       <div className="grid gap-12">
         <Section title="Idea">
+          {q.title && <p className="display text-3xl">{q.title}</p>}
           <p className="whitespace-pre-line text-lg leading-relaxed text-bone-2">{q.description}</p>
+          {(q.desired_result || q.notes) && (
+            <dl className="grid gap-6 sm:grid-cols-2">
+              {q.desired_result && (
+                <div>
+                  <dt className="label text-ash">Resultado deseado</dt>
+                  <dd className="mt-2 whitespace-pre-line leading-relaxed text-bone-2">{q.desired_result}</dd>
+                </div>
+              )}
+              {q.notes && (
+                <div>
+                  <dt className="label text-ash">Notas del cliente</dt>
+                  <dd className="mt-2 whitespace-pre-line leading-relaxed text-bone-2">{q.notes}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {rows.map(([k, v]) => (
               <div key={k}>

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { submitQuote } from '@/app/actions/quote';
 import { getLenis } from '@/components/motion/Motion';
+import { ArrowSwap } from '@/components/ui/ArrowSwap';
 import { Field, FormNotice, Honeypot } from '@/components/ui/Form';
 import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
@@ -13,10 +14,12 @@ import { cn } from '@/lib/cn';
 import { BODY_ZONE_LABEL, COLOR_HINT, COLOR_LABEL, COMPLEXITY_HINT, COMPLEXITY_LABEL, SIZE_HINT, SIZE_LABEL } from '@/lib/labels';
 import { whatsappLink } from '@/lib/links';
 import { type PricingConfig, type QuoteEstimate, estimateQuote, formatHours, formatMoney, tierFromCm } from '@/lib/pricing/engine';
-import { type QuoteSummaryInput, estimateText, summaryRows, whatsappQuoteText } from '@/lib/quote/summary';
-import { BODY_ZONES, COLOR_MODES, COMPLEXITIES, SIZE_TIERS, type Artist, type BodyZone, type ColorMode, type Complexity, type Location, type MediaRef, type SizeTier, type StudioSettings, type TattooStyle } from '@/lib/types';
+import { type QuoteSummaryInput, estimateText, ideaRows, summaryRows, whatsappQuoteText, zoneText } from '@/lib/quote/summary';
+import { COLOR_MODES, COMPLEXITIES, SIZE_TIERS, type Artist, type BodyZone, type ColorMode, type Complexity, type Location, type MediaRef, type SizeTier, type StudioSettings, type TattooStyle } from '@/lib/types';
 import { fieldErrors, quoteSchema } from '@/lib/validation';
+import { BodyMap, type BodySide, ZONES_BY_SIDE, sideFor } from './BodyMap';
 import { ReferenceUploader, type RefItem } from './ReferenceUploader';
+import { SizeScale, tierSide } from './SizeScale';
 
 /* ── Tipos ─────────────────────────────────────────────────────────────── */
 
@@ -24,6 +27,7 @@ interface Draft {
   styleId?: string;
   zone?: BodyZone;
   zoneOther: string;
+  bodySide?: BodySide;
   size?: SizeTier;
   widthCm: string;
   heightCm: string;
@@ -36,7 +40,10 @@ interface Draft {
   budgetMin: string;
   budgetMax: string;
   noBudget: boolean;
+  title: string;
   description: string;
+  desiredResult: string;
+  notes: string;
   referenceWork: string | null;
   name: string;
   email: string;
@@ -48,7 +55,7 @@ interface Draft {
 
 const NONE = 'none';
 const ANY = 'any';
-const STORAGE_KEY = 'oc-quote-draft-v1';
+const STORAGE_KEY = 'oc-quote-draft-v2';
 
 const EMPTY: Draft = {
   zoneOther: '',
@@ -59,7 +66,10 @@ const EMPTY: Draft = {
   budgetMin: '',
   budgetMax: '',
   noBudget: false,
+  title: '',
   description: '',
+  desiredResult: '',
+  notes: '',
   referenceWork: null,
   name: '',
   email: '',
@@ -85,16 +95,18 @@ const STEPS = [
   { id: 'estilo', short: 'Estilo', title: ['¿Qué ', 'estilo', ' buscas?'] },
   { id: 'zona', short: 'Zona', title: ['¿En qué parte ', 'del cuerpo', '?'] },
   { id: 'tamano', short: 'Tamaño', title: ['¿De qué ', 'tamaño', ' la imaginas?'] },
-  { id: 'detalle', short: 'Detalle', title: ['¿Cuánto ', 'detalle', ' lleva?'] },
-  { id: 'color', short: 'Color', title: ['¿Color ', 'o negro', '?'] },
-  { id: 'artista', short: 'Artista', title: ['¿Con quién ', 'y dónde', '?'] },
-  { id: 'fecha', short: 'Fecha', title: ['¿Para ', 'cuándo', '?'] },
-  { id: 'presupuesto', short: 'Presupuesto', title: ['Tu ', 'presupuesto', ''] },
+  { id: 'color', short: 'Color y detalle', title: ['Color ', 'y detalle', ''] },
+  { id: 'artista', short: 'Artista y fecha', title: ['¿Con quién ', 'y cuándo', '?'] },
   { id: 'idea', short: 'Idea', title: ['Cuéntanos ', 'tu idea', ''] },
   { id: 'referencias', short: 'Referencias', title: ['Tus ', 'referencias', ''] },
   { id: 'revision', short: 'Envío', title: ['Revisa ', 'y envía', ''] },
 ] as const;
 const LAST = STEPS.length - 1;
+const STEP = Object.fromEntries(STEPS.map((s, i) => [s.id, i])) as Record<(typeof STEPS)[number]['id'], number>;
+
+/** Orden de la lista de zonas (equivalente accesible del mapa). */
+const ZONE_LIST: BodyZone[] = ['upper_arm', 'forearm', 'arm', 'hand', 'chest', 'back', 'ribs', 'neck', 'thigh', 'calf', 'leg', 'other'];
+const ZONE_HINT: Partial<Record<BodyZone, string>> = { arm: 'Completo o manga', leg: 'Completa', other: 'Escríbela tú' };
 
 const num = (v: string) => {
   const n = Number(v.replace(/[^\d.]/g, ''));
@@ -120,6 +132,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
     referenceWork: catalog.referenceWork?.slug ?? null,
     ...catalog.initial,
   }));
+  const [view, setView] = useState<BodySide>(() => sideFor(catalog.initial.zone, 'front'));
   const [refs, setRefs] = useState<RefItem[]>([]);
   const [step, setStep] = useState(0);
   const [visited, setVisited] = useState(0);
@@ -138,6 +151,10 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
     setD((p) => ({ ...p, [k]: v }));
     setStepError(null);
   };
+  const patch = (p: Partial<Draft>) => {
+    setD((prev) => ({ ...prev, ...p }));
+    setStepError(null);
+  };
 
   // Borrador local: si recargas, no pierdes lo que llevabas (sin datos de consentimiento).
   useEffect(() => {
@@ -148,6 +165,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
       if (raw) {
         const saved = JSON.parse(raw) as { d: Draft; step: number };
         setD((p) => ({ ...p, ...saved.d, ...catalog.initial, referenceWork: catalog.referenceWork?.slug ?? saved.d.referenceWork, adult: false, consent: false }));
+        if (saved.d.zone) setView(sideFor(catalog.initial.zone ?? saved.d.zone, saved.d.bodySide ?? 'front'));
         setStep(Math.min(saved.step, LAST));
         setVisited(Math.min(saved.step, LAST));
       }
@@ -160,9 +178,9 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
     } catch {}
   }, [d, step, result]);
 
-  const styleName = d.styleId && d.styleId !== NONE ? styles.find((s) => s.id === d.styleId)?.name ?? null : null;
-  const artist = d.artistId && d.artistId !== ANY ? artists.find((a) => a.id === d.artistId) ?? null : null;
-  const location = d.locationId && d.locationId !== ANY ? locations.find((l) => l.id === d.locationId) ?? null : null;
+  const styleName = d.styleId && d.styleId !== NONE ? (styles.find((s) => s.id === d.styleId)?.name ?? null) : null;
+  const artist = d.artistId && d.artistId !== ANY ? (artists.find((a) => a.id === d.artistId) ?? null) : null;
+  const location = d.locationId && d.locationId !== ANY ? (locations.find((l) => l.id === d.locationId) ?? null) : null;
   const widthCm = num(d.widthCm);
   const heightCm = num(d.heightCm);
   const cmTier = tierFromCm(pricing, widthCm, heightCm);
@@ -182,7 +200,8 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
           styleName,
           zone: d.zone,
           zoneOther: d.zoneOther,
-          size: d.size,
+          bodySide: d.bodySide ?? null,
+          size: cmTier ?? d.size,
           widthCm,
           heightCm,
           complexity: d.complexity,
@@ -193,7 +212,10 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
           flexibleDates: d.flexibleDates,
           budgetMin: d.noBudget ? null : num(d.budgetMin),
           budgetMax: d.noBudget ? null : num(d.budgetMax),
+          title: d.title.trim() || null,
           description: d.description.trim(),
+          desiredResult: d.desiredResult.trim() || null,
+          notes: d.notes.trim() || null,
           referenceCount: refs.filter((r) => r.status === 'done').length,
           referenceWork: catalog.referenceWork && d.referenceWork ? catalog.referenceWork.title : null,
         }
@@ -204,30 +226,37 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
       case 'estilo':
         return d.styleId ? null : 'Elige un estilo o la opción “Aún no lo sé”.';
       case 'zona':
-        if (!d.zone) return 'Elige una zona.';
+        if (!d.zone) return 'Elige una zona en el mapa o en la lista.';
         return d.zone === 'other' && d.zoneOther.trim().length < 2 ? 'Escribe en qué zona.' : null;
       case 'tamano':
         return d.size ? null : 'Elige un tamaño aproximado.';
-      case 'detalle':
-        return d.complexity ? null : 'Elige el nivel de detalle.';
       case 'color':
-        return d.color ? null : 'Elige color o negro.';
+        if (!d.color) return 'Elige color, black & grey o blackwork.';
+        return d.complexity ? null : 'Elige el nivel de detalle.';
       case 'artista':
         if (!d.artistId) return 'Elige artista o “Sin preferencia”.';
         return locations.length > 1 && !d.locationId ? 'Elige una sede o “Cualquiera”.' : null;
-      case 'presupuesto': {
+      case 'idea': {
+        if (d.description.trim().length < 10) return 'Describe tu idea con al menos 10 caracteres.';
         const a = num(d.budgetMin);
         const b = num(d.budgetMax);
-        return !d.noBudget && a != null && b != null && b < a ? 'El máximo debe ser mayor al mínimo.' : null;
+        return !d.noBudget && a != null && b != null && b < a ? 'En el presupuesto, el máximo debe ser mayor al mínimo.' : null;
       }
-      case 'idea':
-        return d.description.trim().length >= 10 ? null : 'Describe tu idea con al menos 10 caracteres.';
       case 'referencias':
         return refs.some((r) => r.status === 'uploading') ? 'Espera a que terminen de subir tus imágenes.' : null;
       default:
         return null;
     }
   }
+
+  const scrollToTop = () => {
+    const top = (root.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 96;
+    if (window.scrollY > top) {
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(top, { duration: reduce ? 0 : 0.8 });
+      else window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
 
   const go = (to: number) => {
     if (to > step) {
@@ -244,12 +273,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
     setStepError(null);
     setStep(to);
     setVisited((v) => Math.max(v, to));
-    const top = (root.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 96;
-    if (window.scrollY > top) {
-      const lenis = getLenis();
-      if (lenis) lenis.scrollTo(top, { duration: reduce ? 0 : 0.8 });
-      else window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-    }
+    scrollToTop();
   };
 
   const lastStep = useRef(step);
@@ -262,6 +286,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
     styleId: styleName ? d.styleId! : null,
     zone: d.zone,
     zoneOther: d.zoneOther,
+    bodySide: d.bodySide ?? null,
     size: cmTier ?? d.size,
     widthCm,
     heightCm,
@@ -273,7 +298,10 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
     flexibleDates: d.flexibleDates,
     budgetMin: d.noBudget ? null : num(d.budgetMin),
     budgetMax: d.noBudget ? null : num(d.budgetMax),
+    title: d.title,
     description: d.description,
+    desiredResult: d.desiredResult,
+    notes: d.notes,
     references: refs.filter((r) => r.status === 'done' && r.path).map((r) => r.path!),
     referenceWork: d.referenceWork,
     name: d.name,
@@ -328,12 +356,18 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
   if (result?.kind === 'ok') {
     return (
       <div ref={root} className="wrap pb-28">
-        <motion.div initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="grid gap-12 border-t border-line pt-12 lg:grid-cols-12" role="status">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="grid gap-12 border-t border-line pt-12 lg:grid-cols-12"
+          role="status"
+        >
           <div className="lg:col-span-7">
             <p className="label mb-6 flex items-center gap-3 text-ash">
-              <Icon name="check" size={16} /> Solicitud recibida
+              <Icon name="check" size={16} /> Solicitud recibida · folio
             </p>
-            <p className="display whitespace-nowrap text-[clamp(2.8rem,8.4vw,8.5rem)] leading-[0.85] tracking-tight">{result.code}</p>
+            <p className="display pigment-text text-[clamp(2.8rem,8.4vw,8.5rem)] leading-[0.85] tracking-tight whitespace-nowrap">{result.code}</p>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-bone-2">
               Guarda este folio.{' '}
               {result.emailed ? (
@@ -345,18 +379,18 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               {wa && (
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-                  <Icon name="whatsapp" size={16} /> Continuar por WhatsApp
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-solid" data-magnetic>
+                  <Icon name="whatsapp" size={16} /> <span>Continuar por WhatsApp</span>
                 </a>
               )}
               <Link href={`/reservar?cotizacion=${result.code}`} className="btn btn-line">
-                Reservar una sesión
+                <span>Reservar una sesión</span>
               </Link>
             </div>
           </div>
           {summary && (
             <dl className="grid content-start gap-px self-start border-y border-line lg:col-span-4 lg:col-start-9">
-              {summaryRows(summary, settings.currency).map(([k, v]) => (
+              {[...ideaRows(summary), ...summaryRows(summary, settings.currency)].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-6 border-b border-line py-3 last:border-0">
                   <dt className="label text-ash">{k}</dt>
                   <dd className="text-right text-sm text-bone-2">{v}</dd>
@@ -376,15 +410,13 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
     <div ref={root} className="wrap grid gap-14 pb-28 lg:grid-cols-12 lg:gap-10">
       <div className="min-w-0 lg:col-span-8">
         {/* Progreso */}
-        <nav aria-label="Pasos de la cotización" className="mb-12">
+        <nav aria-label="Pasos del configurador" className="mb-12">
           <div className="mb-4 flex items-baseline justify-between lg:hidden">
-            <span className="label text-ash">
-              {step < LAST ? `Paso ${String(step + 1).padStart(2, '0')} / ${LAST}` : 'Último paso'}
-            </span>
+            <span className="label text-ash">{`Paso ${String(step + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}`}</span>
             <span className="label text-bone">{current.short}</span>
           </div>
           <div className="h-px w-full bg-line lg:hidden">
-            <motion.div className="h-px origin-left bg-bone" animate={{ scaleX: (step + 1) / STEPS.length }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} />
+            <motion.div className="pigment-line h-px origin-left" animate={{ scaleX: (step + 1) / STEPS.length }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} />
           </div>
           <ol className="hidden gap-1.5 lg:flex">
             {STEPS.map((s, i) => (
@@ -394,12 +426,12 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
                   onClick={() => go(i)}
                   disabled={i > visited}
                   aria-current={i === step ? 'step' : undefined}
-                  aria-label={`${i < LAST ? `Paso ${i + 1}: ` : ''}${s.short}`}
+                  aria-label={`Paso ${i + 1}: ${s.short}`}
                   className={cn('group w-full text-left disabled:cursor-default', i > visited && 'opacity-40')}
                 >
-                  <span className={cn('block h-px transition-colors duration-500', i <= step ? 'bg-bone' : 'bg-line')} />
+                  <span className={cn('block h-px transition-colors duration-500', i < step ? 'pigment-line' : i === step ? 'bg-bone' : 'bg-line')} />
                   <span className={cn('label mt-3 block whitespace-nowrap transition-colors', i === step ? 'text-bone' : 'text-ash group-enabled:group-hover:text-bone')}>
-                    {i < LAST ? String(i + 1).padStart(2, '0') : '✓'}
+                    {String(i + 1).padStart(2, '0')}
                     {i === step && <span className="ml-2">{s.short}</span>}
                   </span>
                 </button>
@@ -414,9 +446,9 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
             <motion.section
               key={current.id}
               custom={dir}
-              initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir * 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -30 }}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir * 40, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir * -30, filter: 'blur(4px)' }}
               transition={{ duration: reduce ? 0.15 : 0.55, ease: [0.16, 1, 0.3, 1] }}
               aria-labelledby="quote-step-title"
             >
@@ -435,17 +467,27 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
             </p>
           )}
 
-          <div className="mt-12 flex items-center justify-between gap-4 border-t border-line pt-8">
+          {/* Estimado compacto en móvil (el panel completo queda al final) */}
+          {step < LAST && (
+            <p className="mt-10 flex items-baseline justify-between gap-4 border-t border-line pt-5 text-sm lg:hidden" aria-live="polite">
+              <span className="label text-ash">Estimado</span>
+              <span className="text-right text-bone-2">{mobileEstimate(estimate, settings)}</span>
+            </p>
+          )}
+
+          <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-8 lg:mt-12">
             <button type="button" onClick={() => go(step - 1)} disabled={step === 0} className="btn btn-line disabled:invisible">
-              <Icon name="arrowLeft" size={16} /> Atrás
+              <Icon name="arrowLeft" size={16} /> <span>Atrás</span>
             </button>
             {step < LAST ? (
-              <button type="button" onClick={() => go(step + 1)} className="btn btn-solid">
-                {step === LAST - 1 ? 'Revisar' : 'Siguiente'} <Icon name="arrow" size={16} />
+              <button type="button" onClick={() => go(step + 1)} className="btn btn-solid" data-magnetic="0.2">
+                <span>{step === LAST - 1 ? 'Revisar' : 'Siguiente'}</span>
+                <ArrowSwap />
               </button>
             ) : (
-              <button type="submit" className="btn btn-solid" disabled={pending}>
-                {pending ? 'Enviando…' : 'Enviar solicitud'} <Icon name="arrow" size={16} />
+              <button type="submit" className="btn btn-solid" disabled={pending} data-state={pending ? 'loading' : undefined}>
+                <span>{pending ? 'Enviando…' : 'Enviar solicitud'}</span>
+                <ArrowSwap />
               </button>
             )}
           </div>
@@ -453,7 +495,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
       </div>
 
       {/* Resumen en vivo */}
-      <aside className="self-start lg:sticky lg:top-28 lg:col-span-4" aria-label="Resumen de tu pieza">
+      <aside className="min-w-0 self-start lg:sticky lg:top-28 lg:col-span-4" aria-label="Resumen de tu pieza">
         <EstimatePanel estimate={estimate} settings={settings} summary={summary} styleName={styleName} d={d} cmTier={cmTier} />
       </aside>
     </div>
@@ -470,64 +512,101 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
             onChange={(v) => set('styleId', v)}
             className="grid-cols-2 sm:grid-cols-3"
             options={[
-              ...styles.map((s) => ({
-                value: s.id,
-                label: s.name,
-                hint: s.summary,
-                media: s.thumb,
-              })),
+              ...styles.map((s) => ({ value: s.id, label: s.name, hint: s.summary, media: s.thumb })),
               { value: NONE, label: 'Aún no lo sé', hint: 'El artista te propone el estilo según tu idea.' },
             ]}
           />
         );
       case 'zona':
         return (
-          <>
-            <Choices label="Zona del cuerpo" value={d.zone} onChange={(v) => set('zone', v)} className="grid-cols-2 sm:grid-cols-3 xl:grid-cols-5" options={BODY_ZONES.map((z) => ({ value: z, label: BODY_ZONE_LABEL[z] }))} />
-            {d.zone === 'other' && <Field className="mt-8 max-w-md" label="¿En qué zona?" name="zoneOther" value={d.zoneOther} onChange={(e) => set('zoneOther', e.currentTarget.value)} maxLength={120} autoFocus />}
-            <p className="mt-8 max-w-xl text-sm leading-relaxed text-ash">La zona cambia el tiempo de trabajo: hay áreas con más movimiento, piel más delgada o mayor sensibilidad.</p>
-          </>
+          <div className="grid gap-10 md:grid-cols-[13rem_1fr] md:gap-12 xl:grid-cols-[15rem_1fr]">
+            <BodyMap
+              value={d.zone}
+              side={view}
+              onSide={(s) => {
+                setView(s);
+                // La cara elegida sigue a la vista cuando la zona se ve en ambas.
+                if (d.zone && (ZONES_BY_SIDE[s].includes(d.zone) || d.zone === 'arm' || d.zone === 'leg')) set('bodySide', s);
+              }}
+              onSelect={(zone, side) => patch({ zone, bodySide: side })}
+              className="mx-auto w-full max-w-[200px] md:max-w-none"
+            />
+            <div>
+              <p className="label mb-5 text-ash">O elige de la lista</p>
+              <Choices
+                label="Zona del cuerpo"
+                value={d.zone}
+                onChange={(v) => {
+                  const side = sideFor(v, view);
+                  setView(side);
+                  patch({ zone: v, bodySide: side });
+                }}
+                className="grid-cols-2 xl:grid-cols-3"
+                options={ZONE_LIST.map((z) => ({ value: z, label: BODY_ZONE_LABEL[z], hint: ZONE_HINT[z] }))}
+              />
+              {d.zone === 'other' && <Field className="mt-8 max-w-md" label="¿En qué zona?" name="zoneOther" value={d.zoneOther} onChange={(e) => set('zoneOther', e.currentTarget.value)} maxLength={120} autoFocus />}
+              <p className="mt-8 max-w-xl text-sm leading-relaxed text-ash">La zona cambia el tiempo de trabajo: hay áreas con más movimiento, piel más delgada o mayor sensibilidad.</p>
+            </div>
+          </div>
         );
-      case 'tamano':
+      case 'tamano': {
+        const fallback = d.size ? tierSide(d.size, pricing) : 12;
+        const setCm = (k: 'widthCm' | 'heightCm', v: number) => {
+          const w = k === 'widthCm' ? v : (widthCm ?? Math.round(fallback * 0.8));
+          const h = k === 'heightCm' ? v : (heightCm ?? fallback);
+          const tier = tierFromCm(pricing, w, h);
+          patch({ widthCm: String(w), heightCm: String(h), ...(tier ? { size: tier } : {}) });
+        };
         return (
-          <>
-            <Choices label="Tamaño" value={d.size} onChange={(v) => set('size', v)} className="sm:grid-cols-2" options={SIZE_TIERS.map((t) => ({ value: t, label: SIZE_LABEL[t], hint: SIZE_HINT[t], aside: <SizeGlyph tier={t} /> }))} />
-            <fieldset className="mt-10 border-t border-line pt-8">
-              <legend className="label mb-6 text-ash">Medidas aproximadas (opcional)</legend>
-              <div className="grid max-w-md grid-cols-2 gap-6">
-                <Field label="Ancho (cm)" name="widthCm" inputMode="decimal" value={d.widthCm} onChange={(e) => set('widthCm', e.currentTarget.value.replace(/[^\d.,]/g, '').replace(',', '.'))} />
-                <Field label="Alto (cm)" name="heightCm" inputMode="decimal" value={d.heightCm} onChange={(e) => set('heightCm', e.currentTarget.value.replace(/[^\d.,]/g, '').replace(',', '.'))} />
-              </div>
-              {cmTier && cmTier !== d.size && (
-                <p className="mt-6 flex flex-wrap items-center gap-3 text-sm text-bone-2" role="status">
-                  Con esas medidas la pieza se considera <span className="text-bone">{SIZE_LABEL[cmTier]}</span>.
-                  <button type="button" className="link text-bone" onClick={() => set('size', cmTier)}>
-                    Usar {SIZE_LABEL[cmTier].toLowerCase()}
+          <div className="grid gap-10 lg:grid-cols-[1fr_17rem]">
+            <div>
+              <Choices label="Tamaño" value={d.size} onChange={(v) => patch({ size: v, widthCm: '', heightCm: '' })} className="sm:grid-cols-2" options={SIZE_TIERS.map((t) => ({ value: t, label: SIZE_LABEL[t], hint: SIZE_HINT[t] }))} />
+              <fieldset className="mt-10 border-t border-line pt-8">
+                <legend className="label mb-6 text-ash">Medidas aproximadas (opcional)</legend>
+                <div className="grid max-w-lg gap-6">
+                  <Slider label="Ancho" value={widthCm ?? Math.round(fallback * 0.8)} placeholder={widthCm == null} min={2} max={100} onChange={(v) => setCm('widthCm', v)} />
+                  <Slider label="Alto" value={heightCm ?? fallback} placeholder={heightCm == null} min={2} max={100} onChange={(v) => setCm('heightCm', v)} />
+                </div>
+                {(widthCm != null || heightCm != null) && (
+                  <button type="button" className="label link mt-6 text-ash" onClick={() => patch({ widthCm: '', heightCm: '' })}>
+                    Quitar medidas
                   </button>
-                </p>
-              )}
-            </fieldset>
-          </>
+                )}
+                {cmTier && (widthCm != null || heightCm != null) && (
+                  <p className="mt-4 text-sm text-bone-2" role="status">
+                    Con esas medidas la pieza se considera <span className="text-bone">{SIZE_LABEL[cmTier].toLowerCase()}</span>.
+                  </p>
+                )}
+              </fieldset>
+            </div>
+            <SizeScale zone={d.zone} tier={d.size} widthCm={widthCm} heightCm={heightCm} pricing={pricing} />
+          </div>
         );
-      case 'detalle':
-        return (
-          <Choices
-            label="Nivel de detalle"
-            value={d.complexity}
-            onChange={(v) => set('complexity', v)}
-            className="sm:grid-cols-2"
-            options={COMPLEXITIES.map((c, i) => ({ value: c, label: COMPLEXITY_LABEL[c], hint: COMPLEXITY_HINT[c], aside: <Meter value={i + 1} max={COMPLEXITIES.length} /> }))}
-          />
-        );
+      }
       case 'color':
         return (
-          <Choices
-            label="Color"
-            value={d.color}
-            onChange={(v) => set('color', v)}
-            className="sm:grid-cols-3"
-            options={COLOR_MODES.map((c) => ({ value: c, label: COLOR_LABEL[c], hint: COLOR_HINT[c], media: catalog.colorSamples[c] ?? null }))}
-          />
+          <div className="grid gap-12">
+            <div>
+              <p className="label mb-5 text-ash">Color</p>
+              <Choices
+                label="Color"
+                value={d.color}
+                onChange={(v) => set('color', v)}
+                className="grid-cols-2 sm:grid-cols-3"
+                options={COLOR_MODES.map((c) => ({ value: c, label: COLOR_LABEL[c], hint: COLOR_HINT[c], media: catalog.colorSamples[c] ?? null }))}
+              />
+            </div>
+            <div>
+              <p className="label mb-5 text-ash">Nivel de detalle</p>
+              <Choices
+                label="Nivel de detalle"
+                value={d.complexity}
+                onChange={(v) => set('complexity', v)}
+                className="sm:grid-cols-2"
+                options={COMPLEXITIES.map((c, i) => ({ value: c, label: COMPLEXITY_LABEL[c], hint: COMPLEXITY_HINT[c], aside: <Meter value={i + 1} max={COMPLEXITIES.length} /> }))}
+              />
+            </div>
+          </div>
         );
       case 'artista':
         return (
@@ -535,7 +614,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
             {soloArtist ? (
               <div className="flex items-center gap-6 border border-line p-5">
                 {soloArtist.portrait && (
-                  <div className="relative h-24 w-20 shrink-0">
+                  <div className="relative h-24 w-20 shrink-0 overflow-hidden">
                     <Img media={soloArtist.portrait} sizes="80px" fill />
                   </div>
                 )}
@@ -566,47 +645,69 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
                 />
               </div>
             )}
-          </div>
-        );
-      case 'fecha':
-        return (
-          <div className="grid max-w-xl gap-8">
-            <Field label="Fecha ideal" name="preferredDate" type="date" min={todayKey()} value={d.preferredDate} onChange={(e) => set('preferredDate', e.currentTarget.value)} hint="Es una preferencia: la fecha real se agenda al reservar." className="[&_input]:[color-scheme:dark]" />
-            <label className="flex items-center gap-3 text-bone-2">
-              <input type="checkbox" checked={d.flexibleDates} onChange={(e) => set('flexibleDates', e.currentTarget.checked)} className="h-4 w-4 accent-[var(--color-bone)]" />
-              Tengo flexibilidad de fechas
-            </label>
-            {d.preferredDate && (
-              <button type="button" className="link justify-self-start text-sm text-ash" onClick={() => set('preferredDate', '')}>
-                Aún no tengo fecha
-              </button>
-            )}
-          </div>
-        );
-      case 'presupuesto':
-        return (
-          <div className="grid max-w-xl gap-8">
-            <div className={cn('grid grid-cols-2 gap-6 transition-opacity', d.noBudget && 'pointer-events-none opacity-30')}>
-              <Field label={`Mínimo (${settings.currency})`} name="budgetMin" inputMode="numeric" value={d.budgetMin} onChange={(e) => set('budgetMin', e.currentTarget.value.replace(/[^\d]/g, ''))} disabled={d.noBudget} />
-              <Field label={`Máximo (${settings.currency})`} name="budgetMax" inputMode="numeric" value={d.budgetMax} onChange={(e) => set('budgetMax', e.currentTarget.value.replace(/[^\d]/g, ''))} disabled={d.noBudget} />
+            <div className="grid max-w-xl gap-6 border-t border-line pt-10">
+              <Field label="Fecha ideal (opcional)" name="preferredDate" type="date" min={todayKey()} value={d.preferredDate} onChange={(e) => set('preferredDate', e.currentTarget.value)} hint="Es una preferencia: la fecha real se agenda al reservar." className="[&_input]:[color-scheme:dark]" />
+              <label className="flex items-center gap-3 text-bone-2">
+                <input type="checkbox" checked={d.flexibleDates} onChange={(e) => set('flexibleDates', e.currentTarget.checked)} className="h-4 w-4 accent-[var(--color-bone)]" />
+                Tengo flexibilidad de fechas
+              </label>
+              {d.preferredDate && (
+                <button type="button" className="link justify-self-start text-sm text-ash" onClick={() => set('preferredDate', '')}>
+                  Aún no tengo fecha
+                </button>
+              )}
             </div>
-            <label className="flex items-center gap-3 text-bone-2">
-              <input type="checkbox" checked={d.noBudget} onChange={(e) => set('noBudget', e.currentTarget.checked)} className="h-4 w-4 accent-[var(--color-bone)]" />
-              Prefiero que el artista me proponga
-            </label>
-            {!d.noBudget && estimate?.kind === 'estimate' && settings.show_estimates && estimate.min != null && num(d.budgetMax) != null && num(d.budgetMax)! < estimate.min && (
-              <p className="border-l border-bone pl-4 text-sm leading-relaxed text-bone-2" role="status">
-                Tu presupuesto queda por debajo del rango estimado. El artista puede proponerte ajustar tamaño o nivel de detalle para que la pieza funcione.
-              </p>
-            )}
           </div>
         );
       case 'idea':
         return (
-          <div className="grid gap-10 lg:grid-cols-[1fr_15rem]">
-            <div>
-              <Field label="Descripción" name="description" textarea rows={8} value={d.description} onChange={(e) => set('description', e.currentTarget.value)} maxLength={4000} required error={errors.description} />
-              <p className="mt-2 text-right font-mono text-[11px] text-ash" aria-live="polite">{d.description.length} / 4000</p>
+          <div className="grid gap-12 lg:grid-cols-[1fr_14rem]">
+            <div className="grid gap-9">
+              <Field label="Título de tu idea (opcional)" name="title" value={d.title} onChange={(e) => set('title', e.currentTarget.value)} maxLength={120} placeholder="Ej. Serpiente y peonías en el antebrazo" error={errors.title} />
+              <div>
+                <Field label="Descripción" name="description" textarea rows={6} value={d.description} onChange={(e) => set('description', e.currentTarget.value)} maxLength={4000} required error={errors.description} />
+                <p className="mt-2 text-right font-mono text-[11px] text-ash" aria-live="polite">
+                  {d.description.length} / 4000
+                </p>
+              </div>
+              <Field
+                label="Resultado que buscas (opcional)"
+                name="desiredResult"
+                textarea
+                rows={3}
+                value={d.desiredResult}
+                onChange={(e) => set('desiredResult', e.currentTarget.value)}
+                maxLength={1500}
+                hint="Cómo quieres que se vea o se sienta: atrevida, delicada, que se lea de lejos…"
+                error={errors.desiredResult}
+              />
+              <fieldset className="grid gap-6">
+                <legend className="label mb-6 text-ash">Presupuesto (opcional)</legend>
+                <div className={cn('grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 transition-opacity', d.noBudget && 'pointer-events-none opacity-30')}>
+                  <Field label={`Mínimo (${settings.currency})`} name="budgetMin" inputMode="numeric" value={d.budgetMin} onChange={(e) => set('budgetMin', e.currentTarget.value.replace(/[^\d]/g, ''))} disabled={d.noBudget} />
+                  <Field label={`Máximo (${settings.currency})`} name="budgetMax" inputMode="numeric" value={d.budgetMax} onChange={(e) => set('budgetMax', e.currentTarget.value.replace(/[^\d]/g, ''))} disabled={d.noBudget} error={errors.budgetMax} />
+                </div>
+                <label className="flex items-center gap-3 text-bone-2">
+                  <input type="checkbox" checked={d.noBudget} onChange={(e) => set('noBudget', e.currentTarget.checked)} className="h-4 w-4 accent-[var(--color-bone)]" />
+                  Prefiero que el artista me proponga
+                </label>
+                {!d.noBudget && estimate?.kind === 'estimate' && settings.show_estimates && estimate.min != null && num(d.budgetMax) != null && num(d.budgetMax)! < estimate.min && (
+                  <p className="border-l border-bone pl-4 text-sm leading-relaxed text-bone-2" role="status">
+                    Tu presupuesto queda por debajo del rango estimado. El artista puede proponerte ajustar tamaño o nivel de detalle para que la pieza funcione.
+                  </p>
+                )}
+              </fieldset>
+              <Field
+                label="Notas para el artista (opcional)"
+                name="notes"
+                textarea
+                rows={3}
+                value={d.notes}
+                onChange={(e) => set('notes', e.currentTarget.value)}
+                maxLength={1500}
+                hint="Tatuajes cercanos, si cubre otro tatuaje, horarios o cualquier detalle práctico."
+                error={errors.notes}
+              />
             </div>
             <div>
               <p className="label mb-4 text-ash">Te ayuda contar</p>
@@ -624,7 +725,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
           <div className="grid gap-8">
             {catalog.referenceWork && d.referenceWork && (
               <div className="flex items-center gap-5 border border-line p-4">
-                <div className="relative h-20 w-16 shrink-0">
+                <div className="relative h-20 w-16 shrink-0 overflow-hidden">
                   <Img media={catalog.referenceWork.image} sizes="64px" fill />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -645,22 +746,14 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
           <div className="grid gap-14">
             {summary && (
               <dl className="border-t border-line">
-                {summaryRows(summary, settings.currency).map(([k, v], i) => (
-                  <div key={k} className="grid grid-cols-[7rem_1fr_auto] items-baseline gap-4 border-b border-line py-4 sm:grid-cols-[10rem_1fr_auto]">
-                    <dt className="label text-ash">{k}</dt>
-                    <dd className="text-bone-2">{v}</dd>
-                    <button type="button" className="label link text-ash" onClick={() => go(stepForRow(i))} aria-label={`Editar ${k}`}>
-                      Editar
-                    </button>
-                  </div>
+                {[...ideaRows(summary).map(([k, v]) => [k, v, STEP.idea] as const), ...summaryRows(summary, settings.currency).map(([k, v], i) => [k, v, stepForRow(i)] as const)].map(([k, v, to]) => (
+                  <ReviewRow key={k} label={k} onEdit={() => go(to)}>
+                    {v}
+                  </ReviewRow>
                 ))}
-                <div className="grid grid-cols-[7rem_1fr_auto] items-baseline gap-4 border-b border-line py-4 sm:grid-cols-[10rem_1fr_auto]">
-                  <dt className="label text-ash">Idea</dt>
-                  <dd className="line-clamp-3 text-bone-2">{summary.description}</dd>
-                  <button type="button" className="label link text-ash" onClick={() => go(8)} aria-label="Editar idea">
-                    Editar
-                  </button>
-                </div>
+                <ReviewRow label="Idea" onEdit={() => go(STEP.idea)}>
+                  <span className="line-clamp-3">{summary.description}</span>
+                </ReviewRow>
               </dl>
             )}
             <fieldset className="grid gap-8">
@@ -696,7 +789,7 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
                 {result.message}
                 {(result.code === 'not_configured' || result.code === 'unavailable' || result.code === 'server') && wa && (
                   <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-line mt-5 w-fit">
-                    <Icon name="whatsapp" size={16} /> Enviar este resumen por WhatsApp
+                    <Icon name="whatsapp" size={16} /> <span>Enviar este resumen por WhatsApp</span>
                   </a>
                 )}
               </FormNotice>
@@ -707,18 +800,69 @@ export function QuoteConfigurator({ catalog }: { catalog: QuoteCatalog }) {
   }
 }
 
-/** Fila del resumen → paso donde se edita. */
+/** Fila del resumen (summaryRows) → paso donde se edita. */
 function stepForRow(i: number) {
-  return [0, 1, 2, 3, 4, 5, 5, 6, 7, 9][i] ?? 0;
+  return [STEP.estilo, STEP.zona, STEP.tamano, STEP.color, STEP.color, STEP.artista, STEP.artista, STEP.artista, STEP.idea, STEP.referencias][i] ?? 0;
+}
+
+function mobileEstimate(estimate: QuoteEstimate | null, settings: StudioSettings) {
+  if (!settings.show_estimates) return 'Cotización personalizada';
+  if (estimate?.kind === 'unconfigured') return 'Cotización personalizada';
+  if (!estimate) return 'Completa zona, tamaño, color y detalle';
+  if (estimate.min != null && estimate.max != null) return `${formatMoney(estimate.min, estimate.currency)} – ${formatMoney(estimate.max, estimate.currency)}`;
+  return 'Precio por sesión';
 }
 
 /* ── Piezas ────────────────────────────────────────────────────────────── */
+
+function ReviewRow({ label, onEdit, children }: { label: string; onEdit: () => void; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[7rem_1fr_auto] items-baseline gap-4 border-b border-line py-4 sm:grid-cols-[10rem_1fr_auto]">
+      <dt className="label text-ash">{label}</dt>
+      <dd className="min-w-0 text-bone-2">{children}</dd>
+      <button type="button" className="label link text-ash" onClick={onEdit} aria-label={`Editar ${label}`}>
+        Editar
+      </button>
+    </div>
+  );
+}
+
+function Slider({ label, value, min, max, placeholder, onChange }: { label: string; value: number; min: number; max: number; placeholder: boolean; onChange: (v: number) => void }) {
+  const id = `slider-${label}`;
+  return (
+    <div className="grid gap-2">
+      <div className="flex items-baseline justify-between">
+        <label htmlFor={id} className="text-sm text-bone-2">
+          {label}
+        </label>
+        <output htmlFor={id} className={cn('index', placeholder ? 'text-ash' : 'text-bone')}>
+          {placeholder ? `≈ ${value}` : value} cm
+        </output>
+      </div>
+      <input
+        id={id}
+        type="range"
+        className={cn('range', placeholder && 'opacity-60')}
+        min={min}
+        max={max}
+        step={1}
+        value={Math.min(max, Math.max(min, value))}
+        onChange={(e) => onChange(Number(e.target.value))}
+        aria-valuetext={`${value} centímetros`}
+        style={{ '--p': `${((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100}%` } as React.CSSProperties}
+      />
+    </div>
+  );
+}
 
 type Option<T extends string> = { value: T; label: string; hint?: string; media?: MediaRef | null; aside?: React.ReactNode };
 
 function Choices<T extends string>({ label, value, onChange, options, className }: { label: string; value: T | undefined; onChange: (v: T) => void; options: Option<T>[]; className?: string }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const active = Math.max(0, options.findIndex((o) => o.value === value));
+  const active = Math.max(
+    0,
+    options.findIndex((o) => o.value === value),
+  );
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const delta = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
     if (!delta) return;
@@ -743,12 +887,12 @@ function Choices<T extends string>({ label, value, onChange, options, className 
             tabIndex={i === active ? 0 : -1}
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKey(e, i)}
-            className={cn('choice group h-full', o.media !== undefined && 'p-0')}
+            className={cn('choice group h-full', o.media !== undefined && 'overflow-hidden p-0')}
           >
             {o.media !== undefined && (
               <span className="relative block aspect-[4/5] w-full overflow-hidden bg-ink-2">
                 {o.media ? (
-                  <span className={cn('absolute inset-0 transition-[filter,transform] duration-700 ease-[var(--ease-luxe)]', checked ? 'grayscale-0' : 'grayscale group-hover:grayscale-0', 'group-hover:scale-[1.03]')}>
+                  <span className={cn('absolute inset-0 transition-[filter,transform] duration-700 ease-[var(--ease-luxe)]', checked ? 'grayscale-0' : 'grayscale group-hover:grayscale-0', 'group-hover:scale-[1.04]')}>
                     <Img media={o.media} sizes="(min-width: 1024px) 18vw, 45vw" fill />
                   </span>
                 ) : (
@@ -758,7 +902,7 @@ function Choices<T extends string>({ label, value, onChange, options, className 
                 )}
               </span>
             )}
-            <span className={cn('flex items-start justify-between gap-4', o.media !== undefined && 'px-4 pb-4 pt-3')}>
+            <span className={cn('flex items-start justify-between gap-4', o.media !== undefined && 'px-4 pt-3 pb-4')}>
               <span>
                 <span className="block text-lg leading-tight">{o.label}</span>
                 {o.hint && <span className="mt-1 block text-sm leading-snug text-ash">{o.hint}</span>}
@@ -777,7 +921,7 @@ function Choices<T extends string>({ label, value, onChange, options, className 
 
 function Meter({ value, max }: { value: number; max: number }) {
   return (
-    <span className="ml-auto mt-1.5 flex gap-1" aria-hidden>
+    <span className="mt-1.5 ml-auto flex gap-1" aria-hidden>
       {Array.from({ length: max }, (_, i) => (
         <span key={i} className={cn('h-3 w-px', i < value ? 'bg-bone' : 'bg-line-2')} />
       ))}
@@ -785,20 +929,11 @@ function Meter({ value, max }: { value: number; max: number }) {
   );
 }
 
-function SizeGlyph({ tier }: { tier: SizeTier }) {
-  const s = { small: 8, medium: 14, large: 22, xlarge: 30 }[tier];
-  return (
-    <span className="ml-auto grid h-8 w-8 shrink-0 place-items-center" aria-hidden>
-      <span className="border border-bone/60" style={{ width: s, height: s * 1.25 > 32 ? 32 : s * 1.25 }} />
-    </span>
-  );
-}
-
 function EstimatePanel({ estimate, settings, summary, styleName, d, cmTier }: { estimate: QuoteEstimate | null; settings: StudioSettings; summary: QuoteSummaryInput | null; styleName: string | null; d: Draft; cmTier: SizeTier | null }) {
   const reduce = useReducedMotion();
   const rows: [string, string | null][] = [
-    ['Estilo', d.styleId ? styleName ?? 'Por definir' : null],
-    ['Zona', d.zone ? (d.zone === 'other' ? d.zoneOther || BODY_ZONE_LABEL.other : BODY_ZONE_LABEL[d.zone]) : null],
+    ['Estilo', d.styleId ? (styleName ?? 'Por definir') : null],
+    ['Zona', d.zone ? zoneText({ zone: d.zone, zoneOther: d.zoneOther, bodySide: d.bodySide }) : null],
     ['Tamaño', d.size ? SIZE_LABEL[cmTier ?? d.size] : null],
     ['Detalle', d.complexity ? COMPLEXITY_LABEL[d.complexity] : null],
     ['Color', d.color ? COLOR_LABEL[d.color] : null],
@@ -807,17 +942,23 @@ function EstimatePanel({ estimate, settings, summary, styleName, d, cmTier }: { 
   const money = (n: number) => formatMoney(n, estimate?.kind === 'estimate' ? estimate.currency : settings.currency);
 
   return (
-    <div className="border border-line">
-      <div className="border-b border-line p-6">
-        <p className="label mb-5 text-ash">Tu pieza</p>
-        <dl className="grid gap-2.5">
-          {rows.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4 text-sm">
-              <dt className="text-ash">{k}</dt>
-              <dd className={cn('text-right', v ? 'text-bone' : 'text-ash/60')}>{v ?? '—'}</dd>
-            </div>
-          ))}
-        </dl>
+    <div className="border border-line bg-ink-2/40">
+      <div className="flex gap-5 border-b border-line p-6">
+        <div className="w-16 shrink-0" aria-hidden>
+          <BodyMap value={d.zone} side={sideFor(d.zone, d.bodySide ?? 'front')} interactive={false} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="label mb-4 text-ash">Tu pieza</p>
+          {d.title.trim() && <p className="display-italic mb-3 truncate text-xl">{d.title.trim()}</p>}
+          <dl className="grid gap-2">
+            {rows.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 text-sm">
+                <dt className="shrink-0 text-ash">{k}</dt>
+                <dd className={cn('min-w-0 truncate text-right', v ? 'text-bone' : 'text-ash/60')}>{v ?? '—'}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
       <div className="p-6" aria-live="polite">
         <p className="label mb-5 text-ash">Estimado preliminar</p>
@@ -832,7 +973,13 @@ function EstimatePanel({ estimate, settings, summary, styleName, d, cmTier }: { 
           <p className="text-sm leading-relaxed text-bone-2">Completa {missing.join(', ')} para ver un rango.</p>
         ) : (
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={`${estimate.min}-${estimate.max}-${estimate.hoursMin}`} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
+            <motion.div
+              key={`${estimate.min}-${estimate.max}-${estimate.hoursMin}`}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.35 }}
+            >
               {estimate.min != null && estimate.max != null ? (
                 <p className="display text-[2.6rem] leading-none">
                   {money(estimate.min)}
@@ -845,7 +992,9 @@ function EstimatePanel({ estimate, settings, summary, styleName, d, cmTier }: { 
               )}
               <p className="mt-4 text-sm text-bone-2">
                 {formatHours(estimate.hoursMin, estimate.hoursMax)} de trabajo
-                {estimate.sessionsMin && estimate.sessionsMax ? ` · ${estimate.sessionsMin === estimate.sessionsMax ? `${estimate.sessionsMin} sesión${estimate.sessionsMin > 1 ? 'es' : ''}` : `${estimate.sessionsMin}–${estimate.sessionsMax} sesiones`}` : ''}
+                {estimate.sessionsMin && estimate.sessionsMax
+                  ? ` · ${estimate.sessionsMin === estimate.sessionsMax ? `${estimate.sessionsMin} sesión${estimate.sessionsMin > 1 ? 'es' : ''}` : `${estimate.sessionsMin}–${estimate.sessionsMax} sesiones`}`
+                  : ''}
               </p>
               {estimate.factors.some((f) => f.multiplier !== 1) && (
                 <ul className="mt-5 grid gap-1.5 border-t border-line pt-4 text-xs text-ash">
@@ -856,7 +1005,10 @@ function EstimatePanel({ estimate, settings, summary, styleName, d, cmTier }: { 
                         <span>
                           {f.label}: {f.value}
                         </span>
-                        <span className="font-mono">{f.multiplier > 1 ? '+' : '−'}{Math.round(Math.abs(f.multiplier - 1) * 100)}%</span>
+                        <span className="font-mono">
+                          {f.multiplier > 1 ? '+' : '−'}
+                          {Math.round(Math.abs(f.multiplier - 1) * 100)}%
+                        </span>
                       </li>
                     ))}
                 </ul>

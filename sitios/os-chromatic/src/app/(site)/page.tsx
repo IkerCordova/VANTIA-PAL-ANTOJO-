@@ -10,7 +10,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { Pending } from '@/components/ui/Pending';
 import { MANIFIESTO } from '@/content/guias';
-import { faqAnswer, getContent, offeredStyles, worksByArtist, worksByStyle } from '@/lib/data/content';
+import { faqAnswer, getContent, offeredStyles, styleCovers, worksByArtist, worksByStyle } from '@/lib/data/content';
 import { citiesLabel, workMeta } from '@/lib/format';
 import { instagramHandle } from '@/lib/links';
 import { formatMoney } from '@/lib/pricing/engine';
@@ -27,9 +27,10 @@ export default async function Home() {
   const artist = c.artists[0] ?? null;
   const manifestoImage = c.works.find((w) => w.slug === 'criatura-y-hongos') ?? c.works[1] ?? null;
   const studioPhoto = c.studioMedia[0] ?? null;
+  const covers = styleCovers(c, offeredStyles(c).map((st) => st.id));
   const styles = offeredStyles(c).map((st) => {
     const works = worksByStyle(c, st.id);
-    return { slug: st.slug, name: st.name, summary: st.summary, count: works.length, image: works[0]?.image ?? null };
+    return { slug: st.slug, name: st.name, summary: st.summary, count: works.length, image: covers.get(st.id)?.image ?? null };
   });
   const faqs = c.faqs
     .map((f) => ({ f, a: faqAnswer(f, s, (n) => formatMoney(n, s.currency)) }))
@@ -225,19 +226,20 @@ export default async function Home() {
       <section className="relative overflow-hidden border-y border-line bg-ink-2" aria-labelledby="cotizar">
         <div className="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="label mb-8 text-ash">Cotizador</p>
+            <p className="label mb-8 text-ash">Tatuaje a medida</p>
             <h2 id="cotizar" className="display text-[clamp(3rem,7vw,7rem)]" data-split>
               Imagina <span className="display-italic">tu pieza.</span>
             </h2>
             <p className="mt-8 max-w-md text-lg text-bone-2" data-reveal>
-              Diez pasos para describir tu idea: estilo, zona, tamaño, detalle, color, artista, fecha, presupuesto y referencias. Recibes un folio y una estimación orientativa con las tarifas del estudio.
+              Ocho pasos para configurar tu pieza: estilo, zona en el mapa del cuerpo, tamaño a escala, color y detalle, artista, idea y referencias. Recibes un folio y una estimación orientativa con las tarifas del estudio.
             </p>
-            <Link href="/cotizar" className="btn btn-solid mt-10" data-reveal>
-              Empezar cotización <Icon name="arrow" size={16} />
+            <Link href="/cotizar" className="btn btn-solid mt-10" data-reveal data-magnetic>
+              <span>Diseñar mi tatuaje</span>
+              <ArrowSwap />
             </Link>
           </div>
-          <ol className="grid grid-cols-2 gap-px self-end bg-line sm:grid-cols-5 lg:col-span-6" data-stagger>
-            {['Estilo', 'Zona', 'Tamaño', 'Detalle', 'Color', 'Artista', 'Fecha', 'Presupuesto', 'Idea', 'Referencias'].map((t, i) => (
+          <ol className="grid grid-cols-2 gap-px self-end bg-line sm:grid-cols-4 lg:col-span-6" data-stagger>
+            {['Estilo', 'Zona', 'Tamaño', 'Color y detalle', 'Artista y fecha', 'Idea', 'Referencias', 'Envío'].map((t, i) => (
               <li key={t} className="flex aspect-square flex-col justify-between bg-ink-2 p-4">
                 <span className="label text-ash">{String(i + 1).padStart(2, '0')}</span>
                 <span className="text-sm text-bone-2">{t}</span>

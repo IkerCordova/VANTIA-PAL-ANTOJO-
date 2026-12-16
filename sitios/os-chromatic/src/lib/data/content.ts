@@ -92,6 +92,25 @@ export function worksByStyle(c: SiteContent, styleId: string) {
   return c.works.filter((w) => w.style_ids.includes(styleId));
 }
 
+/**
+ * Una obra distinta por estilo cuando se puede (portadas de tarjetas). Se asignan primero los
+ * estilos con menos obras, para que no se queden con la misma imagen que otro. `prefer` da
+ * prioridad a ciertas obras (p. ej. las de un artista).
+ */
+export function styleCovers(c: SiteContent, styleIds: string[], prefer: Work[] = []): Map<string, Work> {
+  const used = new Set<string>();
+  const out = new Map<string, Work>();
+  const pools = styleIds.map((id) => ({ id, pool: [...new Map([...prefer.filter((w) => w.style_ids.includes(id)), ...worksByStyle(c, id)].map((w) => [w.id, w])).values()] }));
+  for (const { id, pool } of [...pools].sort((a, b) => a.pool.length - b.pool.length)) {
+    const pick = pool.find((w) => !used.has(w.id)) ?? pool[0];
+    if (pick) {
+      used.add(pick.id);
+      out.set(id, pick);
+    }
+  }
+  return out;
+}
+
 export function artistsByStyle(c: SiteContent, styleId: string) {
   return c.artists.filter((a) => a.style_ids.includes(styleId));
 }

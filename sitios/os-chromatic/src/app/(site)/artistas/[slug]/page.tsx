@@ -7,12 +7,11 @@ import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { Pending } from '@/components/ui/Pending';
 import { MANIFIESTO } from '@/content/guias';
-import { getContent, worksByArtist, worksByStyle } from '@/lib/data/content';
+import { getContent, styleCovers, worksByArtist } from '@/lib/data/content';
 import { durationText, workMeta } from '@/lib/format';
 import { instagramHandle } from '@/lib/links';
 import { mediaSrc } from '@/lib/media';
 import { pageMeta } from '@/lib/seo';
-import type { Work } from '@/lib/types';
 
 export async function generateStaticParams() {
   const c = await getContent();
@@ -36,19 +35,8 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const first = a.name.split(' ')[0];
   const works = worksByArtist(c, a.id);
   const styles = a.style_ids.map((id) => c.styles.find((x) => x.id === id)).filter(Boolean) as typeof c.styles;
-  // Portada por especialidad: se asignan primero los estilos con menos obras para no repetir imagen.
-  const covers = new Map<string, Work['image']>();
-  {
-    const used = new Set<string>();
-    const pools = styles.map((st) => ({ id: st.id, pool: [...new Map([...works.filter((w) => w.style_ids.includes(st.id)), ...worksByStyle(c, st.id)].map((w) => [w.id, w])).values()] }));
-    for (const { id, pool } of [...pools].sort((x, y) => x.pool.length - y.pool.length)) {
-      const pick = pool.find((w) => !used.has(w.id)) ?? pool[0];
-      if (pick) {
-        used.add(pick.id);
-        covers.set(id, pick.image);
-      }
-    }
-  }
+  // Portada por especialidad sin repetir imagen.
+  const covers = styleCovers(c, styles.map((st) => st.id), works);
   const locations = c.locations.filter((l) => a.location_ids.includes(l.id));
   const socials = [
     a.socials.instagram && { label: instagramHandle(a.socials.instagram) ?? 'Instagram', icon: 'instagram' as const, href: a.socials.instagram },
@@ -163,7 +151,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           </h2>
           <ul className="grid grid-cols-2 border-t border-l border-line lg:grid-cols-5" data-stagger>
             {styles.map((st, i) => {
-              const img = covers.get(st.id) ?? null;
+              const img = covers.get(st.id)?.image ?? null;
               return (
                 <li key={st.id} className="border-r border-b border-line">
                   <Link href={`/estilos?estilo=${st.slug}`} className="group flex h-full flex-col p-3 sm:p-5">

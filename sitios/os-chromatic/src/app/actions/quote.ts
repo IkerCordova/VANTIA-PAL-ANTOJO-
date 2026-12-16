@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { getContent, getPricing } from '@/lib/data/content';
 import { SITE_URL } from '@/lib/env';
 import { estimateQuote } from '@/lib/pricing/engine';
-import { estimateText, summaryRows, type QuoteSummaryInput } from '@/lib/quote/summary';
+import { estimateText, ideaRows, summaryRows, type QuoteSummaryInput } from '@/lib/quote/summary';
 import { emailLayout, sendEmail } from '@/lib/server/email';
 import { type ActionResult, NOT_CONFIGURED, looksLikeBot, rateLimit, verifyHuman } from '@/lib/server/guard';
 import { studioNotifyEmail } from '@/lib/server/studio';
@@ -90,6 +90,10 @@ export async function submitQuote(input: unknown, meta: { trap?: string; started
       budget_min: q.budgetMin,
       budget_max: q.budgetMax,
       description: work ? `${q.description}\n\n[Referencia del portafolio: ${work.title} · ${SITE_URL}/portafolio/${work.slug}]` : q.description,
+      title: q.title || null,
+      desired_result: q.desiredResult || null,
+      notes: q.notes || null,
+      body_side: q.bodySide,
       reference_paths: refs,
       estimate: estimate.kind === 'estimate' ? { ...estimate, shown_to_client: settings.show_estimates, pricing } : null,
     })
@@ -101,6 +105,7 @@ export async function submitQuote(input: unknown, meta: { trap?: string; started
     styleName: style?.name ?? null,
     zone: q.zone,
     zoneOther: q.zoneOther,
+    bodySide: q.bodySide,
     size: q.size,
     widthCm: q.widthCm,
     heightCm: q.heightCm,
@@ -113,10 +118,13 @@ export async function submitQuote(input: unknown, meta: { trap?: string; started
     budgetMin: q.budgetMin,
     budgetMax: q.budgetMax,
     description: q.description,
+    title: q.title || null,
+    desiredResult: q.desiredResult || null,
+    notes: q.notes || null,
     referenceCount: refs.length,
     referenceWork: work?.title ?? null,
   };
-  const rows = summaryRows(summary, settings.currency);
+  const rows = [...ideaRows(summary), ...summaryRows(summary, settings.currency)];
   const est = estimateText(estimate, settings.show_estimates);
 
   const [clientMail] = await Promise.allSettled([
@@ -138,7 +146,7 @@ export async function submitQuote(input: unknown, meta: { trap?: string; started
         ? sendEmail({
             to,
             replyTo: q.email,
-            subject: `Nueva cotización ${row.code} · ${q.name}`,
+            subject: `Nueva cotización ${row.code} · ${q.title || q.name}`,
             ...emailLayout({
               brand: settings.brand_name,
               preheader: q.description.slice(0, 90),

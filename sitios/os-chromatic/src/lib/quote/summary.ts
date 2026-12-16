@@ -7,6 +7,8 @@ export interface QuoteSummaryInput {
   styleName: string | null;
   zone: BodyZone;
   zoneOther?: string;
+  /** Vista del mapa corporal donde se eligió la zona. */
+  bodySide?: 'front' | 'back' | null;
   size: SizeTier;
   widthCm?: number | null;
   heightCm?: number | null;
@@ -19,8 +21,29 @@ export interface QuoteSummaryInput {
   budgetMin: number | null;
   budgetMax: number | null;
   description: string;
+  title?: string | null;
+  desiredResult?: string | null;
+  notes?: string | null;
   referenceCount: number;
   referenceWork: string | null;
+}
+
+const SIDED: BodyZone[] = ['neck', 'arm', 'upper_arm', 'forearm', 'hand', 'thigh', 'calf', 'leg'];
+
+export function zoneText(q: Pick<QuoteSummaryInput, 'zone' | 'zoneOther' | 'bodySide'>) {
+  const base = q.zone === 'other' ? q.zoneOther || BODY_ZONE_LABEL.other : BODY_ZONE_LABEL[q.zone];
+  return q.bodySide && SIDED.includes(q.zone) ? `${base} (cara ${q.bodySide === 'front' ? 'frontal' : 'posterior'})` : base;
+}
+
+/** Filas de texto libre de la idea (título, resultado deseado y notas), solo las que tienen contenido. */
+export function ideaRows(q: Pick<QuoteSummaryInput, 'title' | 'desiredResult' | 'notes'>): [string, string][] {
+  return (
+    [
+      ['Título', q.title],
+      ['Resultado deseado', q.desiredResult],
+      ['Notas', q.notes],
+    ] as [string, string | null | undefined][]
+  ).filter((r): r is [string, string] => Boolean(r[1]?.trim()));
 }
 
 export function sizeText(q: Pick<QuoteSummaryInput, 'size' | 'widthCm' | 'heightCm'>) {
@@ -54,7 +77,7 @@ export function estimateText(e: QuoteEstimate | null, showEstimates: boolean) {
 export function summaryRows(q: QuoteSummaryInput, currency = 'MXN'): [string, string][] {
   return [
     ['Estilo', q.styleName ?? 'Por definir con el artista'],
-    ['Zona', q.zone === 'other' ? q.zoneOther || BODY_ZONE_LABEL.other : BODY_ZONE_LABEL[q.zone]],
+    ['Zona', zoneText(q)],
     ['Tamaño', sizeText(q)],
     ['Complejidad', COMPLEXITY_LABEL[q.complexity]],
     ['Color', COLOR_LABEL[q.color]],
@@ -71,7 +94,9 @@ export function whatsappQuoteText(q: QuoteSummaryInput, opts: { code?: string; e
   const lines = [opts.code ? `Hola, envié la solicitud de cotización ${opts.code} desde el sitio.` : 'Hola, quiero cotizar un tatuaje:', ''];
   for (const [k, v] of summaryRows(q, opts.currency)) lines.push(`${k}: ${v}`);
   if (opts.estimate) lines.push(`Estimado del sitio: ${opts.estimate}`);
-  lines.push('', `Idea: ${q.description}`);
+  lines.push('', `Idea${q.title ? ` (${q.title})` : ''}: ${q.description}`);
+  if (q.desiredResult) lines.push(`Resultado deseado: ${q.desiredResult}`);
+  if (q.notes) lines.push(`Notas: ${q.notes}`);
   if (q.referenceCount && !opts.code) lines.push('', 'Te comparto mis referencias por aquí.');
   return lines.join('\n');
 }
