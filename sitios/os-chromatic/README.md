@@ -53,7 +53,7 @@ Sin Supabase el sitio funciona en **modo vista previa**: muestra el contenido in
 Requisitos: Node 22+, Docker (para Supabase local) y `psql` para las pruebas SQL.
 
 ```bash
-cd sitios/os-chromatic
+# Desde la raíz del repositorio OSCHROMATIC (en el monorepo de VANTIA: cd sitios/os-chromatic)
 npm install
 npx supabase start            # Postgres, Auth, Storage y Mailpit en Docker
 npx supabase db reset         # migraciones + supabase/seed.sql
@@ -85,7 +85,7 @@ from auth.users where email = 'correo-del-dueño@dominio.mx';
 
 ### 2. Vercel
 
-Importa el repositorio con **Root Directory** `sitios/os-chromatic` y define las variables de `.env.example`:
+Importa el repositorio en Vercel (en OSCHROMATIC el proyecto está en la raíz; en el monorepo de VANTIA usa **Root Directory** `sitios/os-chromatic`) y define las variables de `.env.example`:
 
 | Variable | Para qué |
 | --- | --- |
