@@ -20,72 +20,75 @@ export const MANIFIESTO = {
   ],
 };
 
-export interface PasoCuidado {
+/**
+ * Etapas de la guía de cuidados. Es la misma orientación general de siempre, ordenada en las
+ * cinco etapas de la línea de tiempo con "haz" y "evita" por etapa. El artista debe revisarla
+ * (tiempos, productos y si usa película tipo "segunda piel") antes de publicarla como definitiva.
+ */
+export interface EtapaCuidado {
   id: string;
-  etapa: string;
+  n: string;
   periodo: string;
   titulo: string;
-  puntos: string[];
+  resumen: string;
+  haz: string[];
+  evita: string[];
+  /** Señal de alerta propia de la etapa (tomada de SENALES_ALERTA). */
+  aviso?: string;
 }
 
-export const CUIDADOS: PasoCuidado[] = [
+export const CUIDADOS: EtapaCuidado[] = [
   {
-    id: 'primeras-horas',
-    etapa: '01',
-    periodo: 'Primeras horas',
+    id: 'al-terminar',
+    n: '01',
+    periodo: 'Al terminar la sesión',
     titulo: 'Protege y deja respirar',
-    puntos: [
-      'Deja la protección que te colocó tu artista el tiempo que te indique.',
-      'Lávate las manos antes de tocar la zona.',
-      'Al retirarla, lava con agua tibia y jabón neutro sin fragancia, sin tallar.',
-      'Seca a toques con papel limpio; evita toallas de uso compartido.',
-    ],
+    resumen: 'Tu artista limpia la zona y la cubre. Desde este momento la piel empieza a cerrar.',
+    haz: ['Deja la protección que te colocó tu artista el tiempo que te indique.', 'Lávate las manos antes de tocar la zona.'],
+    evita: ['Retirar la protección antes de lo que te indicó tu artista.', 'Tocar la zona con las manos sin lavar.'],
   },
   {
-    id: 'primeros-dias',
-    etapa: '02',
-    periodo: 'Días 1 a 4',
+    id: 'primeras-24-horas',
+    n: '02',
+    periodo: 'Primeras 24 horas',
+    titulo: 'El primer lavado',
+    resumen: 'Es normal un poco de enrojecimiento, sensibilidad y exceso de tinta en las primeras horas.',
+    haz: ['Al retirar la protección, lava con agua tibia y jabón neutro sin fragancia, sin tallar.', 'Seca a toques con papel limpio.'],
+    evita: ['Toallas de uso compartido.', 'Cremas con fragancia, alcohol o remedios caseros sobre el tatuaje fresco.'],
+  },
+  {
+    id: 'primera-semana',
+    n: '03',
+    periodo: 'Primera semana',
     titulo: 'Limpieza e hidratación ligera',
-    puntos: [
+    resumen: 'La piel está abierta: limpieza constante, poca crema y nada que la roce o la remoje.',
+    haz: [
       'Lava la zona dos o tres veces al día con jabón neutro.',
       'Aplica una capa muy delgada del producto que te recomiende tu artista; la piel no debe quedar brillosa.',
       'Usa ropa holgada y limpia que no roce el tatuaje.',
-      'Es normal un poco de enrojecimiento, sensibilidad y exceso de tinta en las primeras horas.',
     ],
+    evita: ['Alberca, mar, ríos, jacuzzi y tina.', 'Sol directo, bronceado y camas solares.', 'Ejercicio intenso o ropa ajustada sobre la zona.', 'Vapor y sauna: el calor húmedo reblandece la piel en proceso de cierre.'],
+    aviso: 'Si el enrojecimiento se extiende o aumenta después de las primeras 48 horas, o el calor, la hinchazón o el dolor empeoran, acude con un profesional de la salud y avísale a tu artista.',
   },
   {
     id: 'cicatrizacion',
-    etapa: '03',
+    n: '04',
     periodo: 'Días 5 a 21',
     titulo: 'Descamación',
-    puntos: [
-      'La piel se pela como después de una quemadura de sol y puede dar comezón.',
-      'No rasques ni arranques costras o pielecitas: se puede llevar tinta.',
-      'Si la comezón molesta, da palmaditas suaves con la mano limpia.',
-      'El tatuaje puede verse opaco o lechoso unos días; es parte del proceso.',
-    ],
+    resumen: 'La piel se pela como después de una quemadura de sol y puede dar comezón. El tatuaje puede verse opaco o lechoso unos días; es parte del proceso.',
+    haz: ['Si la comezón molesta, da palmaditas suaves con la mano limpia.', 'Deja que las costras y pielecitas se caigan solas.'],
+    evita: ['Rascar o arrancar costras: se puede llevar tinta y dejar huecos de color.', 'Agua estancada hasta que la piel cierre por completo.', 'Sol directo durante la cicatrización.'],
+    aviso: 'Ronchas, ampollas o comezón intensa podrían indicar una reacción alérgica: consulta a un profesional de la salud.',
   },
   {
-    id: 'asentamiento',
-    etapa: '04',
+    id: 'largo-plazo',
+    n: '05',
     periodo: 'Semana 4 en adelante',
     titulo: 'Asentamiento y protección solar',
-    puntos: [
-      'La superficie ya cerró, pero la piel sigue asentándose por dentro durante semanas.',
-      'Usa protector solar de amplio espectro cada vez que expongas el tatuaje.',
-      'Mantén la piel hidratada: el color se ve más vivo en piel sana.',
-      'Si notas zonas irregulares cuando termine de sanar, coméntalo con tu artista.',
-    ],
+    resumen: 'La superficie ya cerró, pero la piel sigue asentándose por dentro durante semanas.',
+    haz: ['Usa protector solar de amplio espectro cada vez que expongas el tatuaje.', 'Mantén la piel hidratada: el color se ve más vivo en piel sana.', 'Si notas zonas irregulares cuando termine de sanar, coméntalo con tu artista.'],
+    evita: ['Exponer el tatuaje al sol sin protector.'],
   },
-];
-
-export const EVITAR = [
-  { titulo: 'Agua estancada', texto: 'Alberca, mar, ríos, jacuzzi y tina hasta que la piel cierre por completo.' },
-  { titulo: 'Sol directo', texto: 'Ni bronceado ni camas solares durante la cicatrización; después, siempre protector.' },
-  { titulo: 'Fricción y sudor', texto: 'Ejercicio intenso o ropa ajustada sobre la zona en los primeros días.' },
-  { titulo: 'Rascar o pelar', texto: 'Las costras se caen solas. Arrancarlas puede dejar huecos de color.' },
-  { titulo: 'Vapor y sauna', texto: 'El calor húmedo reblandece la piel en proceso de cierre.' },
-  { titulo: 'Productos perfumados', texto: 'Cremas con fragancia, alcohol o remedios caseros sobre el tatuaje fresco.' },
 ];
 
 export const SENALES_ALERTA = [

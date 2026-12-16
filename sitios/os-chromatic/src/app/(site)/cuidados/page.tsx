@@ -4,14 +4,14 @@ import { AftercareTimeline } from '@/components/site/AftercareTimeline';
 import { PageIntro } from '@/components/site/PageIntro';
 import { Icon } from '@/components/ui/Icon';
 import { Pending } from '@/components/ui/Pending';
-import { CUIDADOS, EVITAR, SENALES_ALERTA } from '@/content/guias';
+import { CUIDADOS, SENALES_ALERTA } from '@/content/guias';
 import { getContent } from '@/lib/data/content';
 import { whatsappLink } from '@/lib/links';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
   title: 'Cuidados del tatuaje',
-  description: 'Guía de cuidados después de tatuarte: primeras horas, primeros días, cicatrización, qué evitar y señales de alerta.',
+  description: 'Guía de cuidados después de tatuarte, etapa por etapa: al terminar la sesión, primeras 24 horas, primera semana, descamación y largo plazo, con qué hacer, qué evitar y señales de alerta.',
   path: '/cuidados',
 });
 
@@ -20,26 +20,15 @@ export default async function AftercarePage() {
   const wa = whatsappLink(s, 'Hola, tengo una duda sobre el cuidado de mi tatuaje.');
   return (
     <>
-      <PageIntro label="Cuidados posteriores" title={<>Después <span className="display-italic">de la aguja</span></>} lead="La cicatrización decide cómo se verá tu tatuaje por años. Recorre cada etapa; ante cualquier duda, sigue siempre las indicaciones de tu artista." />
-
-      <section className="wrap pb-24 md:pb-36" aria-label="Etapas">
-        <AftercareTimeline steps={CUIDADOS} />
-      </section>
-
-      <section className="border-y border-line bg-ink-2" aria-labelledby="evitar">
-        <div className="wrap py-20 md:py-28">
-          <h2 id="evitar" className="display mb-12 text-[clamp(2.6rem,5vw,5rem)]" data-split>
-            Qué <span className="display-italic">evitar</span>
-          </h2>
-          <ul className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3" data-stagger>
-            {EVITAR.map((e) => (
-              <li key={e.titulo} className="bg-ink-2 p-7">
-                <p className="display-italic text-2xl">{e.titulo}</p>
-                <p className="mt-3 leading-relaxed text-ash">{e.texto}</p>
-              </li>
-            ))}
-          </ul>
+      <PageIntro label="Cuidados posteriores" title={<>Después <span className="display-italic">de la aguja</span></>} lead="La cicatrización decide cómo se verá tu tatuaje por años. Recorre cada etapa; ante cualquier duda, sigue siempre las indicaciones de tu artista.">
+        <div className="intro-rise mt-8 flex flex-wrap items-center gap-4 [--rise-delay:.5s]">
+          <p className="label border border-line px-3 py-2 text-ash">Orientación general · tu artista puede ajustarla a tu piel y a tu pieza</p>
+          <Pending show={s.show_pending}>Guía por confirmar con el artista</Pending>
         </div>
+      </PageIntro>
+
+      <section className="wrap pb-24 md:pb-36" aria-label="Etapas de cicatrización">
+        <AftercareTimeline steps={CUIDADOS} />
       </section>
 
       <section className="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12" aria-labelledby="alerta">

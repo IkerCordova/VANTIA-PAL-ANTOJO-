@@ -13,5 +13,5 @@ export function QuoteBadge({ status }: { status: QuoteStatus }) {
 
 export function DepositBadge({ status }: { status: DepositStatus }) {
   if (status === 'not_required') return null;
-  return <Badge tone={status === 'paid' ? 'line' : 'dashed'}>Depósito: {DEPOSIT_STATUS_LABEL[status].toLowerCase()}</Badge>;
+  return <Badge tone={status === 'paid' ? 'line' : 'dashed'}>{DEPOSIT_STATUS_LABEL[status]}</Badge>;
 }

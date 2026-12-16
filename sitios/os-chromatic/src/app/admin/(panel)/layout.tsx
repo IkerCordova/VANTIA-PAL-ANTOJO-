@@ -33,6 +33,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       items: [
         { href: '/admin', label: 'Tablero' },
         { href: '/admin/reservas', label: 'Reservas', count: bookings.count ?? 0 },
+        ...(admin ? [{ href: '/admin/pagos', label: 'Pagos' }] : []),
         { href: '/admin/cotizaciones', label: 'Cotizaciones', count: quotes.count ?? 0 },
         { href: '/admin/clientes', label: 'Clientes' },
         ...(admin ? [{ href: '/admin/mensajes', label: 'Mensajes', count: messages.count ?? 0 }] : []),
@@ -64,6 +65,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
             items: [
               { href: '/admin/tarifas', label: 'Tarifas' },
               { href: '/admin/ajustes', label: 'Ajustes y sedes' },
+              { href: '/admin/avisos', label: 'Avisos' },
               { href: '/admin/integraciones', label: 'Integraciones' },
               ...(staff.role === 'owner' ? [{ href: '/admin/equipo', label: 'Equipo' }] : []),
             ],
