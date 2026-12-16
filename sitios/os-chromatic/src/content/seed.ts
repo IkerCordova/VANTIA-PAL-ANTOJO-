@@ -273,6 +273,7 @@ export const ARTISTS: Artist[] = [
       threads: 'https://www.threads.net/@os.chromatic',
       facebook: null,
     },
+    manifesto: null,
     sponsors: ['Radiant Colors', 'Hinkarink', 'Alpha Tattoo Supply', 'Ruina y Fortuna'],
     accepts_bookings: true,
     is_active: true,

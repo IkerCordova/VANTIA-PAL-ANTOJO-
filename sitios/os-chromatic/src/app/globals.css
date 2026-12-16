@@ -1,20 +1,28 @@
 @import 'tailwindcss';
 
 /* ───────────────────────── Sistema Os Chromatic ─────────────────────────
-   Dark luxury editorial. La interfaz es estrictamente monocroma:
-   el color solo existe donde hay tinta (fotografías del trabajo y la escena de tinta).
-   Es la idea central de la marca: Chromatic. */
+   Arte · Tinta · Expresión humana.
+   Dark luxury editorial: la interfaz es monocroma y el color solo aparece donde hay tinta
+   (fotografías del trabajo, escenas WebGL, luz y estados interactivos). Esa es la idea de la
+   marca: Chromatic. */
 
 @theme {
-  --color-ink: #090909;
-  --color-ink-2: #141414;
-  --color-ink-3: #242424;
-  --color-bone: #f3f0ea;
-  --color-ash: #858585;
-  /* Derivados de la paleta (mezclas, no colores nuevos) */
-  --color-bone-2: color-mix(in oklab, #f3f0ea 72%, #090909);
-  --color-line: color-mix(in oklab, #f3f0ea 14%, transparent);
-  --color-line-2: color-mix(in oklab, #f3f0ea 26%, transparent);
+  /* Neutros: la interfaz vive en blanco y negro */
+  --color-ink: #080808;
+  --color-ink-2: #111111;
+  --color-ink-3: #1d1c1b;
+  --color-bone: #f0ede7;
+  --color-ash: #92908d;
+  /* Derivados (mezclas, no colores nuevos) */
+  --color-bone-2: color-mix(in oklab, #f0ede7 74%, #080808);
+  --color-line: color-mix(in oklab, #f0ede7 13%, transparent);
+  --color-line-2: color-mix(in oklab, #f0ede7 26%, transparent);
+
+  /* Pigmentos: solo en luz, tinta y estados interactivos, nunca como fondo de interfaz */
+  --color-magenta: #d4207a;
+  --color-violet: #6a2fe0;
+  --color-crimson: #a3122f;
+  --color-orange: #dc5a1c;
 
   --font-display: var(--font-bodoni), 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
   --font-sans: var(--font-geist), 'Geist', ui-sans-serif, system-ui, sans-serif;
@@ -22,6 +30,7 @@
 
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-ink: cubic-bezier(0.65, 0, 0.18, 1);
 
   --breakpoint-xs: 26rem;
 }
@@ -29,7 +38,8 @@
 :root {
   color-scheme: dark;
   --gutter: clamp(18px, 4.2vw, 64px);
-  --header-h: 72px;
+  --header-h: 76px;
+  --pigment: linear-gradient(100deg, var(--color-violet), var(--color-magenta) 38%, var(--color-crimson) 68%, var(--color-orange));
 }
 
 html {
@@ -76,33 +86,64 @@ html.lenis body {
 @layer components {
   .wrap {
     width: 100%;
-    max-width: 1600px;
+    max-width: 1680px;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
 
-  /* Rótulo editorial en mono */
+  /* Rótulo editorial: sans en versalitas espaciadas */
   .label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  /* Numeración y datos: mono */
+  .index {
     font-family: var(--font-mono);
     font-size: 11px;
-    line-height: 1.3;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
   }
 
   .display {
     font-family: var(--font-display);
     font-weight: 400;
     font-optical-sizing: auto;
-    letter-spacing: -0.025em;
-    line-height: 0.9;
+    letter-spacing: -0.03em;
+    line-height: 0.88;
   }
-
   .display-italic {
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.02em;
+  }
+  /* Titular que gana peso al pasar el puntero (eje variable de Bodoni Moda) */
+  .weight-shift {
+    font-variation-settings: 'wght' 400;
+    transition: font-variation-settings 0.9s var(--ease-luxe), letter-spacing 0.9s var(--ease-luxe);
+  }
+  .group:hover .weight-shift,
+  .weight-shift:hover,
+  .group:focus-visible .weight-shift {
+    font-variation-settings: 'wght' 720;
+    letter-spacing: -0.04em;
+  }
+  /* Texto con pigmento: solo para palabras clave dentro de titulares */
+  .pigment-text {
+    background: var(--pigment);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: pigment-flow 9s ease-in-out infinite alternate;
+  }
+  .pigment-line {
+    height: 1px;
+    background: var(--pigment);
   }
 
   .hairline {
@@ -110,19 +151,29 @@ html.lenis body {
     background: var(--color-line);
   }
 
-  /* Botones: rectángulos con esquina mínima, nunca píldoras */
+  /* Vidrio oscuro para elementos flotantes */
+  .glass {
+    background: color-mix(in oklab, var(--color-ink) 72%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid var(--color-line);
+  }
+
+  /* Botones: rectángulos con esquina mínima, nunca píldoras.
+     data-magnetic los vuelve magnéticos con mouse; .btn-arrow se desliza al pasar. */
   .btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    min-height: 52px;
-    padding: 0 1.6rem;
+    gap: 0.85rem;
+    min-height: 54px;
+    padding: 0 1.7rem;
     border-radius: 2px;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 12px;
-    letter-spacing: 0.14em;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     transition:
       background-color 0.5s var(--ease-luxe),
@@ -131,32 +182,75 @@ html.lenis body {
     overflow: hidden;
     isolation: isolate;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .btn::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -1px;
     z-index: -1;
-    transform: scaleY(0);
-    transform-origin: bottom;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    transform: translateY(101%);
+    transition:
+      transform 0.7s var(--ease-ink),
+      border-radius 0.7s var(--ease-ink);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+  .btn-arrow {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+  }
+  .btn-arrow > * {
     transition: transform 0.6s var(--ease-luxe);
   }
-  .btn:hover::before {
-    transform: scaleY(1);
+  .btn-arrow > *:last-child {
+    position: absolute;
+    inset: 0;
+    transform: translateX(-130%);
+  }
+  .btn:hover .btn-arrow > *:first-child,
+  a:hover > .btn-arrow > *:first-child {
+    transform: translateX(130%);
+  }
+  .btn:hover .btn-arrow > *:last-child,
+  a:hover > .btn-arrow > *:last-child {
+    transform: translateX(0);
   }
   .btn[disabled],
   .btn[aria-disabled='true'] {
     opacity: 0.4;
     pointer-events: none;
   }
+  .btn[data-state='loading'] {
+    pointer-events: none;
+    color: transparent !important;
+  }
+  .btn[data-state='loading']::after {
+    content: '';
+    position: absolute;
+    left: 1.7rem;
+    right: 1.7rem;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent) 0 0 / 40% 100% no-repeat;
+    color: var(--btn-fg, var(--color-bone));
+    animation: btn-load 1.1s var(--ease-cine) infinite;
+  }
   .btn-solid {
+    --btn-fg: var(--color-ink);
     background: var(--color-bone);
     color: var(--color-ink);
   }
   .btn-solid::before {
-    background: var(--color-ink-3);
+    background: var(--pigment);
   }
-  .btn-solid:hover {
+  .btn-solid:hover,
+  .btn-solid:focus-visible {
     color: var(--color-bone);
   }
   .btn-line {
@@ -166,56 +260,88 @@ html.lenis body {
   .btn-line::before {
     background: var(--color-bone);
   }
-  .btn-line:hover {
+  .btn-line:hover,
+  .btn-line:focus-visible {
     color: var(--color-ink);
     border-color: var(--color-bone);
   }
+  .btn-ghost {
+    min-height: 44px;
+    padding: 0;
+    color: var(--color-bone);
+  }
+  .btn-ghost::before {
+    display: none;
+  }
 
-  /* Enlace con subrayado que se dibuja */
+  /* Enlace con subrayado que se dibuja y se retira hacia la derecha */
   .link {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat;
     transition: background-size 0.6s var(--ease-luxe);
   }
   .link:hover,
+  .link:focus-visible,
   .link[aria-current='page'] {
+    background-position: 0 100%;
     background-size: 100% 1px;
   }
 
-  /* Campos de formulario */
+  /* Campos de formulario: la línea inferior se dibuja al enfocar */
   .field {
     width: 100%;
-    background: transparent;
+    background: linear-gradient(var(--color-bone), var(--color-bone)) 0 100% / 0 1px no-repeat;
     border: 0;
     border-bottom: 1px solid var(--color-line-2);
-    padding: 0.85rem 0;
+    padding: 0.9rem 0;
     font-size: 17px;
     color: var(--color-bone);
     border-radius: 0;
-    transition: border-color 0.4s var(--ease-luxe);
+    transition:
+      background-size 0.7s var(--ease-luxe),
+      border-color 0.4s var(--ease-luxe);
   }
   .field::placeholder {
     color: var(--color-ash);
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-bone);
+    background-size: 100% 1px;
   }
   .field[aria-invalid='true'] {
-    border-bottom-style: dashed;
-    border-color: var(--color-bone);
+    border-bottom-color: var(--color-crimson);
+    background-image: linear-gradient(var(--color-crimson), var(--color-crimson));
+    animation: field-shake 0.5s var(--ease-luxe);
   }
   select.field {
     appearance: none;
-    background-image: linear-gradient(45deg, transparent 50%, var(--color-ash) 50%), linear-gradient(135deg, var(--color-ash) 50%, transparent 50%);
-    background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%;
-    background-size: 5px 5px;
+    background-image:
+      linear-gradient(var(--color-bone), var(--color-bone)),
+      linear-gradient(45deg, transparent 50%, var(--color-ash) 50%),
+      linear-gradient(135deg, var(--color-ash) 50%, transparent 50%);
+    background-position:
+      0 100%,
+      calc(100% - 10px) 55%,
+      calc(100% - 5px) 55%;
+    background-size:
+      0 1px,
+      5px 5px,
+      5px 5px;
     background-repeat: no-repeat;
+  }
+  select.field:focus {
+    background-size:
+      100% 1px,
+      5px 5px,
+      5px 5px;
   }
   select.field option {
     background: var(--color-ink-2);
   }
+  textarea.field {
+    resize: vertical;
+  }
 
-  /* Opción seleccionable del configurador */
+  /* Opción seleccionable */
   .choice {
     position: relative;
     display: flex;
@@ -227,18 +353,35 @@ html.lenis body {
     text-align: left;
     transition:
       border-color 0.4s var(--ease-luxe),
-      background-color 0.4s var(--ease-luxe);
+      background-color 0.4s var(--ease-luxe),
+      transform 0.5s var(--ease-luxe);
     cursor: pointer;
   }
   .choice:hover {
     border-color: var(--color-line-2);
     background: color-mix(in oklab, var(--color-bone) 3%, transparent);
   }
+  .choice:active {
+    transform: scale(0.985);
+  }
   .choice[aria-checked='true'],
   .choice[aria-pressed='true'],
   .choice:has(input:checked) {
     border-color: var(--color-bone);
     background: color-mix(in oklab, var(--color-bone) 6%, transparent);
+  }
+  .choice[aria-checked='true']::after,
+  .choice[aria-pressed='true']::after,
+  .choice:has(input:checked)::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    height: 2px;
+    background: var(--pigment);
+    animation: grow-x 0.6s var(--ease-luxe) both;
+    transform-origin: left;
   }
 
   .grain::after {
@@ -247,9 +390,47 @@ html.lenis body {
     inset: -50%;
     z-index: 90;
     pointer-events: none;
-    opacity: 0.05;
+    opacity: 0.055;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation: grain 1.2s steps(6) infinite;
+  }
+
+  /* Ocultar barra de desplazamiento en carriles horizontales */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes pigment-flow {
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes btn-load {
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes field-shake {
+  20% {
+    transform: translateX(-4px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-2px);
   }
 }
 
@@ -320,4 +501,68 @@ html.js:not(.reduce-motion) [data-reveal] {
 @keyframes upload {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(300%); }
+}
+
+/* ── Intro ──
+   Visible desde el primer cuadro solo en la primera visita de la sesión (clase "intro" que pone
+   el script de arranque). Si el JS no llega a montar la intro, se retira sola a los 10 s. */
+[data-intro] {
+  visibility: hidden;
+}
+html.intro [data-intro] {
+  visibility: visible;
+}
+html.intro [data-intro]:not([data-live]) {
+  animation: intro-failsafe 0.01s 10s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Deslizador (Ink Lab, configurador): pista de 1 px y tirador de hueso. */
+.range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-bone) var(--p, 50%), var(--color-line-2) var(--p, 50%));
+}
+.range::-moz-range-track {
+  height: 1px;
+  background: var(--color-line-2);
+}
+.range::-moz-range-progress {
+  height: 1px;
+  background: var(--color-bone);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6.5px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-bone);
+  transition: transform 0.4s var(--ease-luxe);
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-bone);
+}
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.35);
+}
+.range:focus-visible {
+  outline: 1px solid var(--color-bone);
+  outline-offset: 4px;
 }

@@ -12,3 +12,10 @@ export function workMeta(c: Pick<SiteContent, 'styles'>, w: Work, opts: { zone?:
 export function citiesLabel(c: Pick<SiteContent, 'locations'>) {
   return c.locations.map((l) => l.name).join(' — ');
 }
+
+/** 30 → "30 min" · 180 → "3 h" · 90 → "1 h 30 min" */
+export function durationText(min: number) {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
+}

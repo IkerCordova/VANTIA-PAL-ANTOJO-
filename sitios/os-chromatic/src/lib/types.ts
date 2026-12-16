@@ -3,7 +3,7 @@
  * Los nombres de columnas coinciden con supabase/migrations/0001_schema.sql.
  */
 
-export const BODY_ZONES = ['arm', 'forearm', 'hand', 'chest', 'back', 'leg', 'thigh', 'neck', 'ribs', 'other'] as const;
+export const BODY_ZONES = ['arm', 'upper_arm', 'forearm', 'hand', 'chest', 'back', 'ribs', 'neck', 'thigh', 'calf', 'leg', 'other'] as const;
 export type BodyZone = (typeof BODY_ZONES)[number];
 
 export const SIZE_TIERS = ['small', 'medium', 'large', 'xlarge'] as const;
@@ -130,6 +130,8 @@ export interface Artist {
   availability_note: string | null;
   portrait: MediaRef | null;
   socials: SocialLinks;
+  /** Manifiesto propio (frase corta). Si falta, el perfil muestra el del estudio. */
+  manifesto: string | null;
   /** Marcas que lo patrocinan (su "Pro team"). */
   sponsors: string[];
   accepts_bookings: boolean;

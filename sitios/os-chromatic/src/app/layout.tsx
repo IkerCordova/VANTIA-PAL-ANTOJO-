@@ -28,15 +28,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#090909',
+  themeColor: '#080808',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
 };
 
-/** Marca el documento antes de pintar: con JS y movimiento permitido, los revelados empiezan ocultos. */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduce-motion');})();`;
+/**
+ * Marca el documento antes de pintar:
+ *  · js / reduce-motion: con JS y movimiento permitido, los revelados empiezan ocultos;
+ *  · intro: primera visita de la sesión, la entrada cubre la página desde el primer cuadro.
+ */
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduce-motion');try{if(!/^\\/admin/.test(location.pathname)&&sessionStorage.getItem('oc-intro-v2')!=='1')d.classList.add('intro')}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

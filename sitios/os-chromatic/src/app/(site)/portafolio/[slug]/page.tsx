@@ -29,7 +29,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   return (
     <div className="wrap pt-[calc(var(--header-h)+40px)] pb-24">
       <Link href="/portafolio" className="label link mb-10 inline-flex items-center gap-2 text-ash hover:text-bone">
-        <Icon name="arrowLeft" size={14} /> Portafolio
+        <Icon name="arrowLeft" size={14} /> Galería
       </Link>
       <WorkViewer c={c} work={work} />
     </div>

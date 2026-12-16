@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowSwap } from '@/components/ui/ArrowSwap';
 import { Icon } from '@/components/ui/Icon';
 import { Pending } from '@/components/ui/Pending';
 import { formatPhone, instagramDm, socialList, whatsappLink } from '@/lib/links';
@@ -18,11 +19,13 @@ export function Footer({ content }: { content: SiteContent }) {
           Tu próxima pieza <span className="display-italic text-bone-2">empieza aquí.</span>
         </h2>
         <div className="flex flex-col gap-3 sm:flex-row lg:justify-end" data-reveal>
-          <Link href="/cotizar" className="btn btn-solid">
-            Cotizar mi idea <Icon name="arrow" size={16} />
+          <Link href="/cotizar" className="btn btn-solid" data-magnetic>
+            <span data-magnetic-inner className="flex items-center gap-3">
+              Diseñar mi tatuaje <ArrowSwap />
+            </span>
           </Link>
-          <Link href="/reservar" className="btn btn-line">
-            Reservar sesión
+          <Link href="/reservar" className="btn btn-line" data-magnetic>
+            <span data-magnetic-inner>Reserva tu sesión</span>
           </Link>
         </div>
       </section>
@@ -44,10 +47,13 @@ export function Footer({ content }: { content: SiteContent }) {
           <p className="label mb-5 text-ash">Explorar</p>
           <ul className="space-y-2.5 text-bone-2">
             {[
-              ['/estudio', 'El estudio'],
+              ['/experiencia', 'La experiencia'],
               ['/artistas', artists.length > 1 ? 'Artistas' : 'El artista'],
               ['/estilos', 'Estilos'],
-              ['/portafolio', 'Portafolio'],
+              ['/portafolio', 'Galería'],
+              ['/ink-lab', 'Ink Lab'],
+              ['/cotizar', 'Tatuaje a medida'],
+              ['/estudio', 'El estudio'],
               ['/cuidados', 'Cuidados'],
               ['/contacto', 'Contacto y preguntas'],
             ].map(([href, label]) => (

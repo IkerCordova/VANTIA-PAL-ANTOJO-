@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(c.settings.booking_enabled ? [page('/reservar', 0.8)] : []),
     page('/artistas', 0.7),
     page('/estilos', 0.7),
+    page('/ink-lab', 0.5),
     page('/estudio', 0.6),
     page('/cuidados', 0.6),
     page('/contacto', 0.7),

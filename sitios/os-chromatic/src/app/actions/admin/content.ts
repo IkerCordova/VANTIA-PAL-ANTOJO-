@@ -83,6 +83,7 @@ export async function saveArtist(_: FormState, fd: FormData): Promise<FormState>
     years_experience: numOrNull(fd, 'years_experience'),
     style_ids: list(fd, 'style_ids'),
     availability_note: strOrNull(fd, 'availability_note'),
+    manifesto: strOrNull(fd, 'manifesto')?.slice(0, 600) ?? null,
     portrait: parseMedia(fd, 'portrait'),
     socials: { instagram: url('instagram'), tiktok: url('tiktok'), facebook: url('facebook'), threads: url('threads') },
     sponsors: lines(fd, 'sponsors'),

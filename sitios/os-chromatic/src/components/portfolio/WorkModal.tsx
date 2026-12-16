@@ -31,7 +31,7 @@ export function WorkModal({ title, children }: { title: string; children: React.
             <Dialog.Title className="sr-only">{title}</Dialog.Title>
             <div className="sticky top-0 z-10 flex justify-end bg-gradient-to-b from-ink to-transparent">
               <div className="wrap flex h-[var(--header-h)] items-center justify-between">
-                <span className="label text-ash">Portafolio</span>
+                <span className="label text-ash">Galería</span>
                 <Dialog.Close className="label flex items-center gap-3 py-3 text-bone-2 hover:text-bone">
                   Cerrar <Icon name="close" size={18} />
                 </Dialog.Close>

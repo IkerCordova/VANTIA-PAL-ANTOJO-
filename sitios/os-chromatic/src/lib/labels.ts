@@ -2,12 +2,14 @@ import type { BodyZone, BookingStatus, ColorMode, Complexity, DepositStatus, Quo
 
 export const BODY_ZONE_LABEL: Record<BodyZone, string> = {
   arm: 'Brazo',
+  upper_arm: 'Brazo superior',
   forearm: 'Antebrazo',
   hand: 'Mano',
   chest: 'Pecho',
   back: 'Espalda',
   leg: 'Pierna',
   thigh: 'Muslo',
+  calf: 'Pantorrilla',
   neck: 'Cuello',
   ribs: 'Costillas',
   other: 'Otra zona',

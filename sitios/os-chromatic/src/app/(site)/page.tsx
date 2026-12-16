@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { FeaturedWorks } from '@/components/home/FeaturedWorks';
 import { Hero } from '@/components/home/Hero';
 import { StyleIndex } from '@/components/home/StyleIndex';
+import { INK_BLOB } from '@/components/motion/ink-blob';
 import { Accordion } from '@/components/ui/Accordion';
+import { ArrowSwap } from '@/components/ui/ArrowSwap';
 import { Icon } from '@/components/ui/Icon';
 import { Img } from '@/components/ui/Img';
 import { Pending } from '@/components/ui/Pending';
@@ -21,7 +23,7 @@ export default async function Home() {
   const s = c.settings;
   const featured = c.works.filter((w) => w.is_featured);
   const showcase = (featured.length >= 3 ? featured : c.works).slice(0, 6);
-  const heroWork = featured[0] ?? c.works[0] ?? null;
+  const heroWorks = [...featured, ...c.works.filter((w) => !w.is_featured)].slice(0, 3);
   const artist = c.artists[0] ?? null;
   const manifestoImage = c.works.find((w) => w.slug === 'criatura-y-hongos') ?? c.works[1] ?? null;
   const studioPhoto = c.studioMedia[0] ?? null;
@@ -37,10 +39,12 @@ export default async function Home() {
   return (
     <>
       <Hero
+        brand={s.brand_name}
         studio={s.studio_name}
         cities={citiesLabel(c)}
-        lead="Neotradicional, full color, new school y blackwork. Piezas dibujadas a la medida de tu cuerpo, con el color planeado para durar."
-        featured={heroWork ? { href: `/portafolio/${heroWork.slug}`, title: heroWork.title, meta: workMeta(c, heroWork, { zone: false }), image: heroWork.image } : null}
+        styles={offeredStyles(c).map((st) => st.name)}
+        videoUrl={s.hero_video_url}
+        works={heroWorks.map((w) => ({ href: `/portafolio/${w.slug}`, title: w.title, meta: workMeta(c, w), image: w.image }))}
       />
 
       {/* Marquesina de estilos */}
@@ -173,6 +177,49 @@ export default async function Home() {
           <StyleIndex rows={styles} />
         </section>
       )}
+
+      {/* Ink Lab (adelanto: solo CSS; la escena 3D vive en /ink-lab) */}
+      <section className="wrap pb-24 md:pb-40" aria-labelledby="inklab">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <Link href="/ink-lab" data-cursor="Entrar" className="group relative block aspect-square overflow-hidden bg-ink lg:col-span-6" aria-label="Entrar al Ink Lab">
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,color-mix(in_oklab,var(--color-violet)_22%,transparent),transparent_70%)]" />
+            {[
+              { cls: 'inset-[14%] motion-safe:animate-[spin_70s_linear_infinite]', bg: 'radial-gradient(circle at 32% 30%, var(--color-orange), transparent 52%), radial-gradient(circle at 70% 68%, var(--color-magenta), transparent 58%), var(--color-violet)' },
+              { cls: 'inset-[24%] mix-blend-screen opacity-70 motion-safe:animate-[spin_46s_linear_infinite_reverse]', bg: 'radial-gradient(circle at 60% 30%, var(--color-bone), transparent 35%), radial-gradient(circle at 30% 70%, var(--color-crimson), transparent 60%)' },
+            ].map((l, i) => (
+              <div
+                key={i}
+                aria-hidden
+                className={`absolute transition-transform duration-[1.6s] ease-[var(--ease-luxe)] group-hover:scale-110 ${l.cls}`}
+                style={{ background: l.bg, maskImage: INK_BLOB, WebkitMaskImage: INK_BLOB, maskSize: 'contain', WebkitMaskSize: 'contain', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskPosition: 'center', WebkitMaskPosition: 'center' }}
+              />
+            ))}
+            <div aria-hidden className="grain absolute inset-0 opacity-40" />
+            <span className="label absolute bottom-5 left-5 text-ash">Escultura de tinta · 3D</span>
+          </Link>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="label mb-8 text-ash">Ink Lab · Laboratorio interactivo</p>
+            <h2 id="inklab" className="display text-[clamp(3rem,6.5vw,6.5rem)]" data-split>
+              Pigmento, luz <span className="display-italic">y forma.</span>
+            </h2>
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-bone-2" data-reveal>
+              Una escultura de tinta que reacciona a ti. Cambia su pigmento, su luz y su textura, y descubre cómo se siente cada estilo antes de llevarlo a la piel.
+            </p>
+            <ol className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-6" data-stagger>
+              {['Líquida', 'Granulada', 'Filamentos', 'Sombra'].map((t, i) => (
+                <li key={t} className="flex items-baseline gap-3">
+                  <span className="index text-ash">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-bone-2">{t}</span>
+                </li>
+              ))}
+            </ol>
+            <Link href="/ink-lab" className="btn btn-solid mt-10" data-magnetic data-reveal>
+              <span>Entrar al Ink Lab</span>
+              <ArrowSwap />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Cotizador */}
       <section className="relative overflow-hidden border-y border-line bg-ink-2" aria-labelledby="cotizar">

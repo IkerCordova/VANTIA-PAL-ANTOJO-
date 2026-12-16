@@ -49,6 +49,7 @@ export default async function ArtistEdit({ params }: { params: Promise<{ id: str
             <Text label="Nota de disponibilidad" name="availability_note" defaultValue={a?.availability_note ?? ''} hint="Ej. “Agenda abierta para enero”." />
           </div>
           <Area label="Biografía" name="bio" rows={8} defaultValue={(a?.bio ?? []).join('\n\n')} hint="Separa párrafos con una línea en blanco." />
+          <Area label="Manifiesto" name="manifesto" rows={3} maxLength={600} defaultValue={a?.manifesto ?? ''} hint="Una frase propia que abre su perfil. Si se deja vacío, el perfil muestra el manifiesto del estudio." />
           <Checks label="Estilos que trabaja" name="style_ids" options={cat.styles.map((s) => ({ value: s.id, label: s.name }))} selected={a?.style_ids ?? []} />
           {admin && <Checks label="Sedes donde atiende" name="location_ids" options={cat.locations.map((l) => ({ value: l.id, label: l.name }))} selected={a?.location_ids ?? []} />}
         </Section>
