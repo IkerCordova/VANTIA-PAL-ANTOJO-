@@ -82,49 +82,62 @@ test.describe('experiencia', () => {
     await expect(page.getByRole('button', { name: /saltar intro/i })).toHaveCount(0);
   });
 
-  test('con movimiento reducido no hay intro', async ({ browser }) => {
+  test('con movimiento reducido la intro es un fundido breve que se retira sola', async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.goto('/');
+    // Sin desplazamientos: la marca y dos frases con fundido; se va sin intervención.
+    await expect(page.getByRole('button', { name: /saltar intro/i })).toHaveCount(0, { timeout: 10_000 });
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.reload();
     await expect(page.getByRole('button', { name: /saltar intro/i })).toHaveCount(0);
-    await expect(page.locator('h1')).toBeVisible();
     await ctx.close();
   });
 
-  test('menú móvil a pantalla completa abre, navega y cierra con Escape', async ({ page, isMobile }) => {
-    test.skip(!isMobile, 'solo móvil');
+  test('menú a pantalla completa abre, navega y cierra con Escape', async ({ page }) => {
     await skipIntro(page);
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'networkidle' });
     const toggle = page.getByRole('button', { name: 'Abrir menú' });
     await toggle.click();
-    const menu = page.getByRole('navigation', { name: 'Menú móvil' });
+    const dialog = page.getByRole('dialog', { name: 'Menú' });
+    const menu = dialog.getByRole('navigation', { name: 'Menú' });
     await expect(menu).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(menu).toBeHidden();
+    await expect(dialog).toBeHidden();
+    await expect(toggle).toBeFocused();
     await toggle.click();
-    await menu.getByRole('link', { name: /portafolio/i }).click();
+    await menu.getByRole('link', { name: /galería/i }).click();
     await expect(page).toHaveURL(/\/portafolio$/);
+    await expect(page.locator('main h1')).toBeVisible();
   });
 
   test('navegar con el menú después de desplazarse no rompe ninguna página', async ({ page, isMobile }) => {
     await skipIntro(page);
     const errors = collectErrors(page);
     await page.goto('/', { waitUntil: 'networkidle' });
-    const destinos = ['Portafolio', 'Estilos', 'Estudio', 'Cotizar', 'Contacto'];
-    for (const nombre of destinos) {
+    // Nombre en la navegación → ruta. En escritorio los que están en la barra se usan desde ahí; el resto, desde el menú.
+    const destinos: [string, string][] = [
+      ['Galería', '/portafolio'],
+      ['La experiencia', '/experiencia'],
+      ['Estilos', '/estilos'],
+      ['El estudio', '/estudio'],
+      ['Tatuaje a medida', '/cotizar'],
+    ];
+    for (const [nombre, ruta] of destinos) {
       // Recorre la página actual (en la portada fija la sección de obra) y luego navega.
       for (let i = 0; i < 25; i++) await page.mouse.wheel(0, 200);
       await page.waitForTimeout(400);
       // Al subir un poco reaparece el encabezado, como lo haría una persona.
       await page.mouse.wheel(0, -300);
       await page.waitForTimeout(600);
-      if (isMobile) {
-        await page.getByRole('button', { name: 'Abrir menú' }).click();
-        await page.getByRole('navigation', { name: 'Menú móvil' }).getByRole('link', { name: nombre }).click();
+      const enBarra = page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: nombre, exact: true });
+      if (!isMobile && (await enBarra.isVisible())) {
+        await enBarra.click();
       } else {
-        await page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: nombre }).click();
+        await page.getByRole('button', { name: 'Abrir menú' }).click();
+        await page.getByRole('navigation', { name: 'Menú' }).getByRole('link', { name: nombre }).click();
       }
-      await expect(page).toHaveURL(new RegExp(`/${nombre.toLowerCase()}`));
+      await expect(page).toHaveURL(new RegExp(`${ruta}$`));
       await expect(page.locator('main h1')).toBeVisible();
       await page.getByRole('link', { name: /inicio/i }).first().click();
       await expect(page.locator('main h1')).toBeVisible();
@@ -135,11 +148,13 @@ test.describe('experiencia', () => {
   test('portafolio: filtro por estilo y visor a pantalla completa', async ({ page }) => {
     await skipIntro(page);
     await page.goto('/portafolio', { waitUntil: 'networkidle' });
-    const items = page.locator('a[href^="/portafolio/"]:visible');
+    // El archivo filtrable (la sala de arriba es un recorrido horizontal fijado).
+    const archivo = page.getByRole('region', { name: 'El archivo' });
+    const items = archivo.locator('a[href^="/portafolio/"]:visible');
     await expect(items.first()).toBeVisible();
     const total = await items.count();
     // Filtrar por un estilo reduce (o mantiene) la cantidad de piezas.
-    const filtros = page.getByRole('group', { name: /estilo/i }).getByRole('button');
+    const filtros = archivo.getByRole('group', { name: 'Estilo' }).getByRole('button');
     if ((await filtros.count()) > 1) {
       await filtros.nth(1).click();
       await expect.poll(() => items.count()).toBeLessThanOrEqual(total);

@@ -196,10 +196,14 @@ export function Intro({ brand, studio, cities }: { brand: string; studio: string
     let split2: SplitText | null = null;
     let exiting = false;
 
-    const finish = () => {
+    const remember = () => {
       try {
         sessionStorage.setItem(INTRO_KEY, '1');
       } catch {}
+    };
+
+    const finish = () => {
+      remember();
       html.classList.remove('intro');
       html.style.overflow = '';
       window.__ocIntroActive = false;
@@ -210,6 +214,8 @@ export function Intro({ brand, studio, cities }: { brand: string; studio: string
     const exit = (x = window.innerWidth / 2, y = window.innerHeight / 2, quick = false) => {
       if (exiting) return;
       exiting = true;
+      // Se recuerda desde que empieza la salida: si la persona recarga o navega durante el fundido, no vuelve a verla.
+      remember();
       tl?.pause();
       markIntroDone();
       state.ox = x / window.innerWidth;

@@ -4,7 +4,6 @@ import { useId, useRef, useState } from 'react';
 import { createReferenceUploads } from '@/app/actions/quote';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/cn';
-import { browserClient } from '@/lib/supabase/browser';
 import { MAX_REFERENCE_BYTES, MAX_REFERENCES, REFERENCE_TYPES } from '@/lib/validation';
 
 export interface RefItem {
@@ -92,6 +91,8 @@ export function ReferenceUploader({ items, setItems, enabled }: { items: RefItem
       return;
     }
     folder.current = res.folder;
+    // El cliente de Supabase solo se descarga cuando alguien sube una imagen.
+    const { browserClient } = await import('@/lib/supabase/browser');
     const storage = browserClient().storage.from('references');
     await Promise.all(
       res.uploads.map(async (u, i) => {

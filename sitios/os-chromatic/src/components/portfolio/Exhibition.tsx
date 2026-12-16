@@ -51,6 +51,9 @@ export function Exhibition({ works, intro, label }: { works: ExhibitionWork[]; i
           start: 'top top',
           end: () => `+=${distance()}`,
           pin: true,
+          // Aquí el scroll lo mueve Lenis en el mismo cuadro que ScrollTrigger, así que fijar con
+          // transform va sincronizado y, a diferencia de position: fixed, no cuenta como CLS.
+          pinType: 'transform',
           scrub: 0.8,
           invalidateOnRefresh: true,
           onUpdate: (st) => progress.current && (progress.current.style.transform = `scaleX(${st.progress})`),

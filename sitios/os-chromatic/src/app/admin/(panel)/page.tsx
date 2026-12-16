@@ -57,8 +57,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         })}
       </div>
 
-      <div className="mt-14 grid gap-14 xl:grid-cols-2">
-        <section>
+      <div className="mt-14 grid grid-cols-1 gap-14 xl:grid-cols-2">
+        <section className="min-w-0">
           <h2 className="font-display mb-6 text-2xl">Próximos 7 días</h2>
           {upcoming.data?.length ? (
             <ul className="border-t border-line">
@@ -80,7 +80,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <Empty>Sin citas en los próximos 7 días.</Empty>
           )}
         </section>
-        <section>
+        <section className="min-w-0">
           <h2 className="font-display mb-6 text-2xl">Cotizaciones recientes</h2>
           {quotes.data?.length ? (
             <ul className="border-t border-line">
