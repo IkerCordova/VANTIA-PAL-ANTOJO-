@@ -221,7 +221,8 @@ address { font-style: normal; }
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100vh; min-height: 100svh;
   display: flex; flex-direction: column; justify-content: flex-end;
-  padding: calc(var(--top) + 1rem) 0 clamp(2rem, 7vw, 4rem);
+  /* Abajo deja lugar al botón flotante de WhatsApp para que no tape los datos. */
+  padding: calc(var(--top) + 1rem) 0 calc(5.25rem + env(safe-area-inset-bottom));
 }
 .hero-ambiente {
   position: absolute; inset: 0; z-index: -3;
