@@ -1,0 +1,18 @@
+{
+  "name": "chromatic-ink",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio de Chromatic Ink (Tepic, Nayarit): estático, sin framework, pensado primero para celular.",
+  "scripts": {
+    "construir": "node construir.mjs",
+    "docs": "node construir.mjs --docs",
+    "ver": "node herramientas/servir.mjs dist",
+    "imagenes": "node herramientas/generar-imagenes.mjs",
+    "probar": "node herramientas/probar.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "sharp": "0.34.5"
+  }
+}
