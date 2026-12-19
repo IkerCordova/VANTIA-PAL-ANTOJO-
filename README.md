@@ -12,6 +12,7 @@ Plantilla de propuestas interactivas de **Vantia** (webs, IA y redes para negoci
 ## Sitios de clientes
 
 - **Os Chromatic** (`sitios/os-chromatic/`): estudio de tatuaje de Oscar Bautista G. (Tepic y Guadalajara). Aplicación Next.js + Supabase con sitio editorial, cotizador de 10 pasos con rangos calculados por el estudio, reservas reales sin choques de horario, depósitos con Stripe, Google Calendar y panel con roles. Se despliega en Vercel con Root Directory `sitios/os-chromatic`. Ver [sitios/os-chromatic/README.md](sitios/os-chromatic/README.md).
+- **Chromatic Ink** (`sitios/chromatic-ink/`): estudio de tatuajes en Tepic (antes Sepiida Tattoo Studio). Sitio estático "color sobre negro", primero celular, con estilos, artista con portafolio, galería filtrable, flash y rifas, cotizador que arma el mensaje de WhatsApp, Tepic y Guadalajara, cuidados y preguntas frecuentes. Lo no confirmado está marcado y listado en [POR-CONFIRMAR.md](sitios/chromatic-ink/POR-CONFIRMAR.md). Vista previa en `docs/chromatic-ink/` (`npm run docs` dentro de la carpeta). Ver [sitios/chromatic-ink/README.md](sitios/chromatic-ink/README.md).
 - **CHON** (`sitios/chon/`): sitio de CHON con su carta completa, fotos de sus redes y datos de contacto. En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/** (sale de `docs/chon/`, generado con `node --no-warnings sitios/chon/artefacto/construir.mjs --docs`). Ver [sitios/chon/README.md](sitios/chon/README.md).
 
 ## Qué tiene la propuesta
@@ -46,6 +47,7 @@ clientes/pal-antojo/      Todo lo que es de este cliente
   img/                    Fotos del cliente
 marca/                    Logo de Vantia en SVG y el original
 sitios/chon/              Sitio de CHON (Next.js); `npm run publicar` escribe docs/chon/
+sitios/chromatic-ink/     Sitio de Chromatic Ink (estático); `npm run docs` escribe docs/chromatic-ink/
 sitios/catalogo/          Notas del catálogo de servicios VANTIA (lo publicado está en docs/catalogo/)
 docs/                     Lo que se publica (se genera con construir.py y los scripts de sitios/, no se edita a mano)
 ```
