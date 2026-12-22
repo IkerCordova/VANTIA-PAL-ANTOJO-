@@ -243,6 +243,8 @@ test("recupera la contraseña con el enlace del correo y cierra sesión", async 
   const olvidadizo = await cuenta(true);
   await page.goto("/admin/entrar");
   await page.getByRole("link", { name: "Olvidé mi contraseña" }).click();
+  // Las dos pantallas tienen un campo "Correo": hay que estar ya en la segunda.
+  await expect(page.getByRole("heading", { name: "Recupera tu acceso" })).toBeVisible();
   await page.getByLabel("Correo").fill(olvidadizo.correo);
   await page.getByRole("button", { name: "Enviar enlace" }).click();
   await expect(page.getByText("Si ese correo tiene acceso")).toBeVisible();
