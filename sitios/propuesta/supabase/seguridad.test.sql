@@ -22,9 +22,15 @@ begin
 end $$;
 
 insert into auth.users (id, email) values
-  ('00000000-0000-0000-0000-00000000000a', 'admin@prueba.test'),
-  ('00000000-0000-0000-0000-00000000000b', 'intruso@prueba.test');
+  ('00000000-0000-0000-0000-00000000000a', 'admin@rls.invalid'),
+  ('00000000-0000-0000-0000-00000000000b', 'intruso@rls.invalid');
 insert into public.administradores (usuario_id) values ('00000000-0000-0000-0000-00000000000a');
+
+-- Lo que ya había, para que los conteos no dependan de una base vacía.
+create temp table antes as select
+  (select count(*) from public.solicitudes) as total,
+  (select count(*) from public.solicitudes where convertida_en is not null) as convertidas;
+grant select on antes to public;
 
 create temp table datos as select '{
   "nombre":"Ana Pérez","negocio":"Clínica Sol","correo":"ana@sol.mx","whatsapp":"523111234567",
@@ -78,7 +84,7 @@ with x as (delete from public.solicitudes returning 1) select pg_temp.igual('no 
 
 -- ── administrador ──
 set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}';
-select pg_temp.igual('el administrador ve todo', count(*), 11::bigint) from public.solicitudes;
+select pg_temp.igual('el administrador ve todo', count(*), (select total + 11 from antes)) from public.solicitudes;
 select pg_temp.rechaza('no puede alterar respuestas originales', $$update public.solicitudes set respuestas = '{}'$$);
 select pg_temp.rechaza('no puede alterar datos del prospecto', $$update public.solicitudes set correo = 'x@x.mx'$$);
 select pg_temp.igual('la búsqueda ignora acentos', count(*) > 0, true) from public.solicitudes where busqueda like '%clinica%';
@@ -88,7 +94,7 @@ select pg_temp.igual('enviar la propuesta marca el hito', enviada_en is not null
 update public.solicitudes set estado = 'no_interesado' where huella = repeat('a',64);
 select pg_temp.igual('no interesado conserva que sí se envió', enviada_en is not null, true) from public.solicitudes where huella = repeat('a',64);
 update public.solicitudes set estado = 'cliente_convertido' where huella = repeat('a',64);
-select pg_temp.igual('cuenta la conversión', (public.metricas_panel()->>'convertidas')::int, 1);
+select pg_temp.igual('cuenta la conversión', (public.metricas_panel()->>'convertidas')::bigint, (select convertidas + 1 from antes));
 update public.solicitudes set estado = 'nueva' where huella = repeat('a',64);
 select pg_temp.igual('corregir el estado borra los hitos', enviada_en is null and convertida_en is null, true) from public.solicitudes where huella = repeat('a',64);
 select pg_temp.igual('el historial registra cada cambio', count(*), 5::bigint)
@@ -96,9 +102,9 @@ select pg_temp.igual('el historial registra cada cambio', count(*), 5::bigint)
 select pg_temp.igual('doce semanas en la gráfica', jsonb_array_length(public.metricas_panel()->'semanas'), 12);
 
 insert into public.notas (solicitud_id, contenido) select id, 'Llamar el lunes' from public.solicitudes where huella = repeat('a',64);
-select pg_temp.igual('la nota queda a nombre de quien la escribe', autor_id, '00000000-0000-0000-0000-00000000000a'::uuid) from public.notas;
+select pg_temp.igual('la nota queda a nombre de quien la escribe', autor_id, '00000000-0000-0000-0000-00000000000a'::uuid) from public.notas n join public.solicitudes s on s.id = n.solicitud_id where s.huella = repeat('a',64);
 delete from public.solicitudes where huella = repeat('a',64);
-select pg_temp.igual('eliminar la solicitud elimina sus notas', count(*), 0::bigint) from public.notas;
+select pg_temp.igual('eliminar la solicitud elimina sus notas', count(*), 0::bigint) from public.notas where autor_id = '00000000-0000-0000-0000-00000000000a';
 reset role;
 
 \o
