@@ -88,8 +88,8 @@ export function Portada({
         <div className="mt-[min(16vw,13vh)] lg:my-auto lg:py-6">
           <h1 className="max-w-[11ch] text-[clamp(2.4rem,min(12vw,13vh),4.6rem)] font-semibold leading-[0.98] tracking-[-0.045em] lg:max-w-[12ch] lg:text-[clamp(4rem,min(7.4vw,12vh),8.2rem)]">
             {PORTADA.titulo.split(" ").map((palabra, i) => (
-              // El margen compensa el recorte para que no se coman los descendentes.
-              <span key={palabra} className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom">
+              // Los márgenes compensan el recorte para que no se coma los descendentes ni la última letra.
+              <span key={palabra} className="-mb-[0.16em] -mr-[0.08em] inline-block overflow-hidden pb-[0.16em] pr-[0.08em] align-bottom">
                 <m.span
                   className="inline-block"
                   initial={false}
