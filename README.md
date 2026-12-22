@@ -9,6 +9,10 @@ Plantilla de propuestas interactivas de **Vantia** (webs, IA y redes para negoci
 
 - **Catálogo de servicios y precios** (`sitios/catalogo/`): servicios de MesaQR y de la agencia en tres niveles, con paquetes, planes mensuales, extras y cotizador por WhatsApp. En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/catalogo/** (sale de `docs/catalogo/`). Ver [sitios/catalogo/README.md](sitios/catalogo/README.md).
 
+## Solicitud de propuestas web
+
+- **Formulario de propuestas y panel** (`sitios/propuesta/`): formulario por etapas para prospectos de VANTIA, con preguntas según el giro, y panel privado para dar seguimiento. Usa Next.js y Supabase, así que no se publica con GitHub Pages. Ver [sitios/propuesta/README.md](sitios/propuesta/README.md).
+
 ## Sitios de clientes
 
 - **Chromatic Ink** (`sitios/chromatic-ink/`): estudio de tatuajes en Tepic (antes Sepiida Tattoo Studio). Sitio estático "color sobre negro", primero celular, con estilos, artista con portafolio, galería filtrable, flash y rifas, cotizador que arma el mensaje de WhatsApp, Tepic y Guadalajara, cuidados y preguntas frecuentes. Lo no confirmado está marcado y listado en [POR-CONFIRMAR.md](sitios/chromatic-ink/POR-CONFIRMAR.md). En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chromatic-ink/** (sale de `docs/chromatic-ink/`, generado con `npm run docs` dentro de la carpeta). Ver [sitios/chromatic-ink/README.md](sitios/chromatic-ink/README.md).
@@ -47,6 +51,7 @@ clientes/pal-antojo/      Todo lo que es de este cliente
 marca/                    Logo de Vantia en SVG y el original
 sitios/chon/              Sitio de CHON (Next.js); `npm run publicar` escribe docs/chon/
 sitios/chromatic-ink/     Sitio de Chromatic Ink (estático); `npm run docs` escribe docs/chromatic-ink/
+sitios/propuesta/         Formulario de propuestas y panel de VANTIA (Next.js y Supabase); se publica en Vercel, no en docs/
 sitios/catalogo/          Notas del catálogo de servicios VANTIA (lo publicado está en docs/catalogo/)
 docs/                     Lo que se publica (se genera con construir.py y los scripts de sitios/, no se edita a mano)
 ```
