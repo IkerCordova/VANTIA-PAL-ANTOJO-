@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/*
+ * Sistema visual de VANTIA.
+ * La forma sale del logotipo: sus trazos tienen dos esquinas opuestas redondeadas
+ * y una inclinación de 27°. Eso define botones y tarjetas ("hoja"), el progreso
+ * ("sesgo") y las transiciones entre etapas.
+ */
+@theme {
+  --color-*: initial;
+  --color-negro: #000;
+  --color-blanco: #fff;
+  --color-tinta: #0a0a0a;
+  --color-gris-600: #4d4d4d;
+  --color-gris-500: #696969;
+  --color-gris-400: #9a9a9a;
+  --color-gris-300: #c9c9c9;
+  --color-gris-200: #e4e4e4;
+  --color-gris-100: #f4f4f4;
+  /* Único color: solo errores y acciones que no se pueden deshacer. */
+  --color-alerta: #c4122f;
+
+  --font-titulo: var(--fuente-titulo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-texto: var(--fuente-texto), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-vantia: cubic-bezier(0.2, 0.75, 0.15, 1);
+  --ease-corte: cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block: 96px 112px;
+  }
+  body {
+    background: var(--color-blanco);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button, [role="button"], label:has(input), summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--color-tinta); color: var(--color-blanco); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+}
+
+/* Forma de los trazos del logo: esquinas superior derecha e inferior izquierda. */
+@utility hoja { border-radius: 0 16px 0 16px; }
+@utility hoja-sm { border-radius: 0 10px 0 10px; }
+@utility hoja-lg { border-radius: 0 32px 0 32px; }
+/* Inclinación de los trazos del logo. */
+@utility sesgo { transform: skewX(27deg); }
+@utility cifras { font-variant-numeric: tabular-nums lining-nums; }
+@utility sin-barra { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@layer components {
+  /* Campo de texto: una línea que se completa al enfocar. */
+  .campo {
+    width: 100%;
+    background: linear-gradient(var(--color-tinta), var(--color-tinta)) no-repeat 0 100% / 0 2px,
+                linear-gradient(var(--color-gris-300), var(--color-gris-300)) no-repeat 0 100% / 100% 1px;
+    border: 0;
+    border-radius: 0;
+    padding: 10px 0 12px;
+    font-size: 18px;
+    line-height: 1.4;
+    color: inherit;
+    transition: background-size 0.45s var(--ease-vantia);
+  }
+  .campo::placeholder { color: var(--color-gris-400); opacity: 1; }
+  .campo:hover:not(:focus) { background-image: linear-gradient(var(--color-tinta), var(--color-tinta)), linear-gradient(var(--color-gris-500), var(--color-gris-500)); }
+  .campo:focus { outline: none; background-size: 100% 2px, 100% 1px; }
+  .campo[aria-invalid="true"] { background-image: linear-gradient(var(--color-alerta), var(--color-alerta)), linear-gradient(var(--color-alerta), var(--color-alerta)); background-size: 100% 2px, 100% 1px; }
+  textarea.campo { resize: none; field-sizing: content; min-height: 3.6em; display: block; }
+  select.campo {
+    appearance: none;
+    padding-right: 28px;
+    text-overflow: ellipsis;
+  }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 0 16px 0 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, border-radius 0.35s var(--ease-vantia), opacity 0.2s;
+  }
+  .boton:hover:not(:disabled) { border-radius: 16px 0 16px 0; }
+  .boton:disabled { opacity: 0.45; }
+  .boton svg { flex: none; }
+  .boton-negro { background: var(--color-negro); color: var(--color-blanco); border: 1px solid var(--color-negro); }
+  .boton-negro:hover:not(:disabled) { background: #262626; }
+  .boton-blanco { background: var(--color-blanco); color: var(--color-negro); border: 1px solid var(--color-blanco); }
+  .boton-blanco:hover:not(:disabled) { background: var(--color-gris-200); }
+  .boton-linea { border: 1px solid var(--color-gris-300); }
+  .boton-linea:hover:not(:disabled) { border-color: currentColor; }
+  .boton-chico { min-height: 40px; padding: 0 16px; font-size: 14px; border-radius: 0 12px 0 12px; }
+  .boton-chico:hover:not(:disabled) { border-radius: 12px 0 12px 0; }
+
+  .enlace { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .enlace:hover { text-decoration-thickness: 2px; }
+}
+
+/* ───────────── Introducción ─────────────
+   Corre con CSS para arrancar con el primer pintado, sin esperar a React. */
+.intro-trazo-izq { animation: trazo-izq 0.75s 0.2s var(--ease-corte) both; }
+.intro-trazo-der { animation: trazo-der 0.6s 0.72s var(--ease-vantia) both; }
+.intro-marca { animation: aparecer 0.5s 1.15s ease-out both; }
+@keyframes trazo-izq { from { transform: translate(-101px, -197px); } to { transform: none; } }
+@keyframes trazo-der { from { transform: translate(-47px, 91px); } to { transform: none; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes brillo { from { background-position: 180% 0; } to { background-position: -80% 0; } }
+.esqueleto {
+  background: linear-gradient(117deg, var(--color-gris-100) 40%, var(--color-gris-200) 50%, var(--color-gris-100) 60%) 0 0 / 250% 100%;
+  animation: brillo 1.6s linear infinite;
+}
+@keyframes girar { to { transform: rotate(1turn); } }
+.girando { animation: girar 0.9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
