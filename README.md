@@ -7,7 +7,7 @@ Plantilla de propuestas interactivas de **Vantia** (webs, IA y redes para negoci
 
 ## Catálogo de servicios VANTIA
 
-- **Catálogo de servicios y precios** (`sitios/catalogo/`): servicios de MesaQR y de la agencia en tres niveles, con paquetes, planes mensuales, extras y cotizador por WhatsApp. En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/catalogo/** (sale de `docs/catalogo/`). Ver [sitios/catalogo/README.md](sitios/catalogo/README.md).
+Vive en su propio repositorio, [vantia-catalogo](https://github.com/IkerCordova/vantia-catalogo), y está en línea en **https://ikercordova.github.io/vantia-catalogo/**. Aquí solo queda `docs/catalogo/index.html`, que manda el link anterior al nuevo.
 
 ## Sitios de clientes
 
@@ -47,7 +47,6 @@ clientes/pal-antojo/      Todo lo que es de este cliente
 marca/                    Logo de Vantia en SVG y el original
 sitios/chon/              Sitio de CHON (Next.js); `npm run publicar` escribe docs/chon/
 sitios/chromatic-ink/     Sitio de Chromatic Ink (estático); `npm run docs` escribe docs/chromatic-ink/
-sitios/catalogo/          Notas del catálogo de servicios VANTIA (lo publicado está en docs/catalogo/)
 docs/                     Lo que se publica (se genera con construir.py y los scripts de sitios/, no se edita a mano)
 ```
 
