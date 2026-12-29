@@ -14,6 +14,10 @@ Vive en su propio repositorio, [vantia-catalogo](https://github.com/IkerCordova/
 - **Chromatic Ink** (`sitios/chromatic-ink/`): estudio de tatuajes en Tepic (antes Sepiida Tattoo Studio). Sitio estático "color sobre negro", primero celular, con estilos, artista con portafolio, galería filtrable, flash y rifas, cotizador que arma el mensaje de WhatsApp, Tepic y Guadalajara, cuidados y preguntas frecuentes. Lo no confirmado está marcado y listado en [POR-CONFIRMAR.md](sitios/chromatic-ink/POR-CONFIRMAR.md). En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chromatic-ink/** (sale de `docs/chromatic-ink/`, generado con `npm run docs` dentro de la carpeta). Ver [sitios/chromatic-ink/README.md](sitios/chromatic-ink/README.md).
 - **CHON** (`sitios/chon/`): sitio de CHON con su carta completa, fotos de sus redes y datos de contacto. En línea en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/chon/** (sale de `docs/chon/`, generado con `node --no-warnings sitios/chon/artefacto/construir.mjs --docs`). Ver [sitios/chon/README.md](sitios/chon/README.md).
 
+## Centro de ventas VANTIA
+
+`centro-ventas/`: el CRM interno de VANTIA (prospectos, pipeline, agenda, tareas y estadísticas), para computadora y celular. Se publica en **https://ikercordova.github.io/VANTIA-PAL-ANTOJO-/ventas/** (sale de `docs/ventas/`, generado con `npm run publicar` dentro de la carpeta). Ver [centro-ventas/README.md](centro-ventas/README.md).
+
 ## Qué tiene la propuesta
 
 - Portada con el ecosistema del cliente al centro (órbita animada).
@@ -47,6 +51,7 @@ clientes/pal-antojo/      Todo lo que es de este cliente
 marca/                    Logo de Vantia en SVG y el original
 sitios/chon/              Sitio de CHON (Next.js); `npm run publicar` escribe docs/chon/
 sitios/chromatic-ink/     Sitio de Chromatic Ink (estático); `npm run docs` escribe docs/chromatic-ink/
+centro-ventas/            CRM interno de VANTIA (Next.js); `npm run publicar` escribe docs/ventas/
 docs/                     Lo que se publica (se genera con construir.py y los scripts de sitios/, no se edita a mano)
 ```
 

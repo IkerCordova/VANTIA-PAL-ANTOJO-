@@ -13,6 +13,8 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // El SQL de las tablas viaja dentro de la app para copiarlo con un botón
+  webpack: (c) => { c.module.rules.push({ test: /\.sql$/, type: 'asset/source' }); return c; },
   reactStrictMode: true,
   poweredByHeader: false,
 };

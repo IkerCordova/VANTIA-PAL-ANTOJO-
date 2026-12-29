@@ -125,3 +125,20 @@ test('si el guardado falla, avisa y no finge que quedó', async ({ page }) => {
   await page.reload();
   await expect(metric(page, 'Prospectos')).toHaveText('1');
 });
+
+test('si faltan las tablas, da el código para crearlas', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  let empty = true;
+  await page.route('**/rest/v1/**', (r) => (empty
+    ? r.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, json: { code: 'PGRST205', message: 'Could not find the table' } })
+    : r.continue()));
+  await connect(page);
+  await signUp(page, mail());
+  await expect(page.getByRole('heading', { name: 'Falta crear las tablas' })).toBeVisible();
+  await page.getByRole('button', { name: 'Copiar código' }).click();
+  await toast(page, 'Código copiado');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('create table if not exists public.prospects');
+  empty = false;
+  await page.getByRole('button', { name: 'Volver a intentar' }).click();
+  await expect(page.getByText('Lo que tienes que hacer hoy')).toBeVisible();
+});

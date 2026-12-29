@@ -121,6 +121,12 @@ export function refreshIfStale() {
 
 // ───────────────────────── Guardado ─────────────────────────
 
+/** Quita el aviso del último cambio, para que en celular no tape la ventana que se acaba de abrir */
+export function dismissLast() {
+  if (lastToast !== null) toast.dismiss(lastToast);
+  lastToast = null;
+}
+
 export const ctx = (): Ctx => ({ userId: get().user?.id ?? '', now: new Date() });
 
 export interface RunOptions { msg?: string; undo?: boolean; action?: { label: string; onClick: () => void } }
@@ -134,8 +140,7 @@ export function run(ops: Op[], opt: RunOptions = {}): Promise<boolean> {
   set((s) => ({ data, saving: s.saving + 1 }));
   const undo = () => void run(inverse, { msg: 'Cambio deshecho' });
   // Solo el último cambio se puede deshacer: revertir uno anterior podría pisar lo nuevo
-  if (lastToast !== null) toast.dismiss(lastToast);
-  lastToast = null;
+  dismissLast();
   const mine = version;
   const job = queue.then(() => r.apply(ops)).then(
     () => {

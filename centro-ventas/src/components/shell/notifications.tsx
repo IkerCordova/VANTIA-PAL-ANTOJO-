@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Empty, workIcon } from '@/components/crm/bits';
 import { Button } from '@/components/ui/button';
+import { dismissLast } from '@/lib/store';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useCrm } from '@/hooks/use-crm';
 import { openWork } from '@/lib/actions';
@@ -22,7 +23,7 @@ export function Notifications({ className }: { className?: string }) {
   const row = 'flex w-full items-start gap-3 rounded-md px-2.5 py-2.5 text-left transition-colors hover:bg-accent md:py-2';
   const head = 'px-2.5 pt-2.5 pb-1 text-xs text-muted-foreground';
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={(o) => { setOpen(o); if (o) dismissLast(); }}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" className={cn('relative', className)} aria-label={`Notificaciones: ${late.length} vencidas, ${day.length} para hoy`}>
           <Bell className="size-5 md:size-4.5" />

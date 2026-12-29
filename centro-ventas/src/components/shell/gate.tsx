@@ -1,6 +1,8 @@
 'use client';
 
+import { Copy } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -165,13 +167,16 @@ function Recovery() {
 }
 
 function SchemaMissing() {
+  const [sql, setSql] = useState('');
+  useEffect(() => { void import('../../../supabase/migrations/0001_vantia.sql').then((m) => setSql(m.default)); }, []);
   return (
     <Frame title="Falta crear las tablas" text="La conexión funciona, pero tu proyecto de Supabase todavía está vacío.">
       <ol className="grid list-decimal gap-2 pl-5 text-sm">
-        <li>En Supabase abre <b className="font-semibold">SQL Editor</b>.</li>
-        <li>Pega el contenido de <code className="rounded bg-muted px-1 py-0.5 text-xs">centro-ventas/supabase/migrations/0001_vantia.sql</code> y presiona <b className="font-semibold">Run</b>.</li>
+        <li>Copia el código de las tablas.</li>
+        <li>En Supabase abre <b className="font-semibold">SQL Editor</b>, pégalo y presiona <b className="font-semibold">Run</b>.</li>
         <li>Regresa aquí y vuelve a intentar.</li>
       </ol>
+      <Button variant="outline" className="mt-5" disabled={!sql} onClick={() => navigator.clipboard.writeText(sql).then(() => toast.success('Código copiado'), () => toast.error('No se pudo copiar. Está en centro-ventas/supabase/migrations.'))}><Copy />Copiar código</Button>
       <div className="mt-6 flex gap-2"><Button onClick={() => void reload(true)}>Volver a intentar</Button><Button variant="outline" onClick={() => void signOut()}>Cerrar sesión</Button></div>
     </Frame>
   );
